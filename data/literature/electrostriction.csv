@@ -1,0 +1,10 @@
+# electrostriction.csv - electrostrictive shear coefficient of SrTiO3 for the direct polar xz estimate
+# (scripts/estimate_polar_xz.py).
+# Convention: Voigt, engineering shear. x5 = 2 x_xz = Q44 P_x P_z (x5 = h_xz, the engineering shear of this
+# repository); the tensor component is Q_1313 = Q44/4. At fixed strain the free energy contains
+# (1/2) c44 (h_xz - Q44 P_x P_z)^2, so the shear force per unit volume linear in dP_x is lambda = c44 Q44 P_z.
+# Status: no value identified from a source checked against the original. Secondary quotations in the literature
+# differ by about a factor 2, so no value is entered. The estimate is given as a function of Q44, with the value
+# that would make it equal to a reference change (break-even). Enter a value only with a checked primary reference.
+quantity,value,unit,convention,reference,status
+Q44,,m^4 C^-2,"Voigt, engineering shear: h_xz = Q44 P_x P_z",,not identified from a checked source
