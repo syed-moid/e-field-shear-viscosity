@@ -64,7 +64,7 @@ def test_no_splitting_gives_xy_change(xz):
     """Equal gaps: the computed pair-term change equals the classical xy change (the identity used for A = 0)."""
     xy = xz.xy
     k, _ = xy.pair_L_cm2()
-    v = xy.velocities()["Yamada_Shirane_100"][0]
+    v = xy.velocities()["Yamada_Shirane_D"][0]
     measured = xy.measured_parallel_sq()
     for T in (15.0, 40.0):
         g, d0 = xy.gamma_cm1(T), q.omega_cm1(T)

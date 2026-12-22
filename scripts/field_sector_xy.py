@@ -1,6 +1,6 @@
 """Field-induced change of the near-Gamma xy soft sector at low temperature, with a cutoff test on every observable.
 
-xy channel, near-Gamma perpendicular soft pair only, constant L and Gamma, isotropic dispersion; field-induced
+xy channel, near-Gamma perpendicular soft pair only, constant L and Gamma, measured dispersion form; field-induced
 change; a model result with stated inputs, not a material prediction for the full crystal.
 
 Model: src/efshear/sector.py, one branch of degeneracy 2 (the perpendicular pair, split by +-k66 with equal |L| at the
@@ -17,8 +17,11 @@ analytic zone centre) with gap Delta_perp(E, T):
   1 + [R_obs(2) - 1][R_model(T) - 1]/[R_model(2) - 1]); both are modelling choices.
 Fixed inputs: |L| = rms of the two large Gamma-triplet eigenvalues of S. Moid, Eur. Phys. J. B 99, 187 (2026) at
 300 K (mode table); Gamma(T) = Vogt (1995) HWHM in that paper's reading, linearly interpolated, never extrapolated
-(temperatures outside 10.42-298.17 K are skipped and listed in the header); v = C D / hbar from Jacobsen's zero-field
-Fig. 4 fit (central, D = 2.74 A with C fixed) and from Yamada-Shirane [100] (alternative). Kernels: the occupation
+(temperatures outside 10.42-298.17 K are skipped and listed in the header). Dispersion (column dispersion): the form
+of Jacobsen et al. (2024) Eq. (2), hbar omega = Delta/2 + sqrt(Delta^2/4 + C^2 sin^2(D q)), with the zero-field gap
+replaced by Delta_perp; C and D from data/processed/zero_field_dispersion_fits.csv: central "Jacobsen_D_central"
+(Fig. 4 points, C fixed to the TASP zero-field C, D = 2.74 A) and the sensitivity "Yamada_Shirane_D" (Yamada-Shirane
+[100] points with the same C, D = 2.12 A). v = C D/hbar is the slope scale; v_m_s gives it. Kernels: the occupation
 coefficient (paper 1's Eq. (2)) with the occupation time and with the stress-correlator time (the primary xy
 result; model column "occupation_diagonal"), and the quantum Gaussian pair model (kernel "gauss", model
 "gaussian_pair": the doublet as one pair with identical spectra, src/efshear/kernels.py ``pair_quantum``), used for
@@ -26,7 +29,9 @@ any comparison with xz. On gauss rows gauss_over_stress and gauss_over_occupatio
 point (a diagnostic, a ratio of absolute changes).
 Variant columns (sensitivities, reported separately, never combined): a11 with the common zero-field gap fixed at its
 -1 and +1 sigma ends (a11_zero_minus, a11_zero_plus); a11 from each instrument with its own zero (a11_TASP,
-a11_EIGER; sensitivity to fixing the two inferred baselines).
+a11_EIGER; sensitivity to fixing the two inferred baselines); the isotropic dispersion omega^2 = Delta^2 + v^2 q^2
+with hbar v = C D (iso_slope, matching the intermediate slope) and hbar v = sqrt(2) C D (iso_curv, matching the
+small-q curvature).
 
 Cutoff test (applies to every reported observable): with c = q_c/q_ref at 1, 1.5, 2 (q_ref = (1/11)(2 pi/a)), the
 zero-field sector value B(c), the change D(c) = eta(E, c) - eta(0, c) and the fraction R(c) = D(c)/B(c) are computed,
@@ -86,15 +91,34 @@ def pair_L_cm2():
     return float(np.sqrt(np.mean(lam[1:] ** 2))), float(lam[0])
 
 
-def velocities():
-    """{source: (v in m/s, C D in meV A, its error)}: central Jacobsen, alternative Yamada-Shirane [100]."""
+#: Dispersion forms: the central sine form (Jacobsen Eq. (2)) and the two isotropic matches (sensitivities).
+FORMS = ("sine", "iso_slope", "iso_curv")
+
+
+@lru_cache(maxsize=None)
+def dispersions():
+    """{source: (v = C D/hbar in m/s, C D in meV A, its error, C in meV, D in m)}: central Jacobsen Fig. 4 (C fixed to
+    the TASP zero-field C), sensitivity Yamada-Shirane [100] with the same C."""
     fits = pd.read_csv(FITS, comment="#")
     jac = fits[fits.source.str.startswith("Jacobsen") & (fits.fit == "C_fixed")].iloc[0]
-    ys = fits[fits.source.str.startswith("Yamada") & (fits.direction == "q_100_e_010") & (fits.fit == "linear_limit")]
-    ys = ys.iloc[0]
+    ys = fits[fits.source.str.startswith("Yamada") & (fits.direction == "q_100_e_010") & (fits.fit == "C_fixed")
+              & fits.fixed.str.endswith("TASP")].iloc[0]
     to_v = 1e-3 * E_CHARGE * 1e-10 / HBAR
-    return {"Jacobsen_D_central": (jac.C_D_meV_A * to_v, jac.C_D_meV_A, jac.C_D_err_meV_A),
-            "Yamada_Shirane_100": (ys.C_D_meV_A * to_v, ys.C_D_meV_A, ys.C_D_err_meV_A)}
+    return {name: (r.C_D_meV_A * to_v, r.C_D_meV_A, r.C_D_err_meV_A, r.C_meV, r.D_A * 1e-10)
+            for name, r in (("Jacobsen_D_central", jac), ("Yamada_Shirane_D", ys))}
+
+
+def velocities():
+    """{source: (v in m/s, C D in meV A, its error)} for the dispersion sources (slope scale v = C D/hbar)."""
+    return {k: v[:3] for k, v in dispersions().items()}
+
+
+def branch(delta_cm1, v, gamma, degeneracy, label, form="sine", d=None):
+    """Sector branch in the given dispersion form (sine: Jacobsen Eq. (2) with slope scale v and D = d)."""
+    if form == "sine":
+        return Branch(delta_cm1 * CM1_TO_RAD_S, v, gamma * CM1_TO_RAD_S, degeneracy, label, sine_d=d)
+    scale = {"iso_slope": 1.0, "iso_curv": np.sqrt(2.0)}[form]
+    return Branch(delta_cm1 * CM1_TO_RAD_S, scale * v, gamma * CM1_TO_RAD_S, degeneracy, label)
 
 
 @lru_cache(maxsize=None)
@@ -145,14 +169,14 @@ def ratio_sq(field, T, case, a11, measured, calibration=CALIBRATION, a12=None):
 
 
 @lru_cache(maxsize=None)
-def eta(delta_cm1, v, gamma, L, T, kernel, factor):
+def eta(delta_cm1, v, gamma, L, T, kernel, factor, form="sine", d=None):
     """xy sector eta (Pa s): occupation coefficient (kernel occupation or stress, degeneracy 2) or the Gaussian pair
-    model (kernel gauss: one pair with identical spectra)."""
+    model (kernel gauss: one pair with identical spectra); dispersion ``form`` with slope scale v and sine D = d."""
     if kernel == "gauss":
-        one = Branch(delta_cm1 * CM1_TO_RAD_S, v, gamma * CM1_TO_RAD_S, 1, "perpendicular member")
+        one = branch(delta_cm1, v, gamma, 1, "perpendicular member", form, d)
         return sector_eta_gauss(one, one, L * CM1_TO_RAD_S**2, T, q_cut=factor * Q_REF).eta
-    branch = Branch(delta_cm1 * CM1_TO_RAD_S, v, gamma * CM1_TO_RAD_S, 2, "perpendicular pair")
-    return sector_eta([branch], L * CM1_TO_RAD_S**2, T, kernel, q_cut=factor * Q_REF).eta
+    pair = branch(delta_cm1, v, gamma, 2, "perpendicular pair", form, d)
+    return sector_eta([pair], L * CM1_TO_RAD_S**2, T, kernel, q_cut=factor * Q_REF).eta
 
 
 def spread(values):
@@ -204,11 +228,12 @@ def validity(frame, group, quantities, label_cols):
 
 @lru_cache(maxsize=None)
 def variants():
-    """name -> (a11, calibration) for the sensitivity columns (all pure model)."""
+    """name -> (a11, calibration, dispersion form) for the sensitivity columns (all pure model)."""
     common = q.fit_a11_common()
-    return {"a11_zero_minus": (common.a11_zero_minus, CALIBRATION),
-            "a11_zero_plus": (common.a11_zero_plus, CALIBRATION),
-            "a11_TASP": (q.A11_TASP, CALIBRATION), "a11_EIGER": (q.A11_EIGER, CALIBRATION)}
+    return {"a11_zero_minus": (common.a11_zero_minus, CALIBRATION, "sine"),
+            "a11_zero_plus": (common.a11_zero_plus, CALIBRATION, "sine"),
+            "a11_TASP": (q.A11_TASP, CALIBRATION, "sine"), "a11_EIGER": (q.A11_EIGER, CALIBRATION, "sine"),
+            "iso_slope": (q.A11, CALIBRATION, "iso_slope"), "iso_curv": (q.A11, CALIBRATION, "iso_curv")}
 
 
 def ratio_points(temperatures):
@@ -226,8 +251,8 @@ def ratio_points(temperatures):
             m_T = q.shifts(plotted, T, a11=own[inst]).parallel_sq
             m_2 = q.shifts(plotted, T_JAC, a11=own[inst]).parallel_sq
             for transport, r2 in (("draft", r_obs * m_T / m_2), ("excess", 1 + (r_obs - 1) * (m_T - 1) / (m_2 - 1))):
-                for vname, (v, _, _) in velocities().items():
-                    o = observables(lambda d, f: eta(d, v, gamma, L, T, "stress", f), q.omega_cm1(T), r2)
+                for vname, (v, _, _, _, dd) in dispersions().items():
+                    o = observables(lambda d, f: eta(d, v, gamma, L, T, "stress", f, "sine", dd), q.omega_cm1(T), r2)
                     rows.append({"T_K": T, "v_source": vname, "kernel": "stress", "instrument": inst,
                                  "field_nominal_kV_cm": nominal, "field_kV_cm": plotted, "ratio_sq_2K": r_obs,
                                  "transport": transport, "ratio_sq_T": r2, "delta_eta_rel": o["R"], "S_R": o["S_R"]})
@@ -236,7 +261,7 @@ def ratio_points(temperatures):
 
 def table(temperatures, fields, gamma_of, delta0_of):
     L, _ = pair_L_cm2()
-    vs = velocities()
+    vs = dispersions()
     var = variants()
     measured = measured_parallel_sq()
     rows = []
@@ -245,23 +270,24 @@ def table(temperatures, fields, gamma_of, delta0_of):
         if gamma is None:
             continue
         d0 = delta0_of(T)
-        for vname, (v, cd, cd_err) in vs.items():
+        for vname, (v, cd, cd_err, c_mev, dd) in vs.items():
             for kernel in XY_KERNELS:
-                eta_of = lambda d, f, k=kernel: eta(d, v, gamma, L, T, k, f)  # noqa: E731
+                eta_of = lambda d, f, k=kernel, fm="sine": eta(d, v, gamma, L, T, k, f, fm, dd)  # noqa: E731
                 for case in CASES:
                     for field in fields:
                         r2, source = ratio_sq(field, T, case, q.A11, measured)
                         o = observables(eta_of, d0, r2)
                         row = {"T_K": T, "field_kV_cm": field, "case": case, "v_source": vname, "v_m_s": v,
-                               "C_D_meV_A": cd, "C_D_err_meV_A": cd_err, "kernel": kernel, "Gamma_hwhm_cm1": gamma,
+                               "C_D_meV_A": cd, "C_D_err_meV_A": cd_err, "dispersion": "sine", "C_meV": c_mev,
+                               "D_A": dd * 1e10, "kernel": kernel, "Gamma_hwhm_cm1": gamma,
                                "model": "gaussian_pair" if kernel == "gauss" else "occupation_diagonal",
                                "L_pair_cm2": L, "delta_perp0_cm1": d0, "delta_perpE_cm1": d0 * np.sqrt(r2),
                                "calibration": CALIBRATION, "ratio_source": source, "eta_sector0_Pas": o["B"],
                                "delta_eta_Pas": o["D"], "delta_eta_rel": o["R"], "S_B": o["S_B"],
                                "S_D": o["S_D"], "S_R": o["S_R"]}
-                        for name, (a11, cal) in var.items():
+                        for name, (a11, cal, form) in var.items():
                             r2v, _ = ratio_sq(field, T, case, a11, measured, cal)
-                            ov = observables(eta_of, d0, r2v)
+                            ov = observables(lambda d, f, fm=form: eta_of(d, f, fm=fm), d0, r2v)
                             row[f"delta_eta_rel_{name}"] = ov["R"] if passes(ov["S_R"]) else np.nan
                             row[f"S_R_{name}"] = ov["S_R"]
                         rows.append(row)

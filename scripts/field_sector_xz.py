@@ -6,15 +6,15 @@ estimated separately (scripts/estimate_polar_xz.py).
 
 Model: under a [001] field the xz derivative couples the field-parallel singlet (gap Delta_par) to one member of the
 perpendicular pair (gap Delta_perp) through an off-diagonal k44; it has no first-order diagonal shift. The xz sector
-is a pair term of src/efshear/sector.py, one pair per q, both branches with the isotropic dispersion
-omega^2 = Delta^2 + v^2 q^2 and the same Gamma: primary the quantum Gaussian pair (``sector_eta_gauss``, thermal
+is a pair term of src/efshear/sector.py, one pair per q, both branches with the dispersion form of
+scripts/field_sector_xy.py (central: Jacobsen Eq. (2) sine form) and the same Gamma: primary the quantum Gaussian pair (``sector_eta_gauss``, thermal
 weight inside the frequency integral), diagnostic the classical pair (``sector_eta_pair``). The xy channel is
 evaluated in the same statistics: the Gaussian pair with identical spectra (primary) and the classical stress-kernel
 sector (diagnostic). At E = 0 the two gaps are equal and xz equals xy in each model for |k44| = |k66| (tested). This cubic
 equal-gap reference is a consistency limit; the tetragonal reference is treated in scripts/field_sector_tetragonal.py.
 Inputs as in scripts/field_sector_xy.py: |k44| = |k66| = rms of the two large Gamma-triplet eigenvalues of S. Moid,
 Eur. Phys. J. B 99, 187 (2026), held fixed; Delta(0, T) = Omega(T) of the calibrated quantum-paraelectric model;
-Gamma(T) = Vogt (1995) HWHM in that paper's reading, interpolated, not extrapolated; both velocities. Delta_par(E)
+Gamma(T) = Vogt (1995) HWHM in that paper's reading, interpolated, not extrapolated; both dispersion sources. Delta_par(E)
 from the parallel ratio and Delta_perp(E) in the three perpendicular cases, with the calibration choice of
 scripts/field_sector_xy.py applied to both gaps (column calibration; the other choice is a variant column).
 
@@ -44,7 +44,7 @@ from efshear import landau_qpe as q  # noqa: E402
 from efshear.paper1_modes import CM1_TO_RAD_S  # noqa: E402
 from functools import lru_cache  # noqa: E402
 
-from efshear.sector import Branch, sector_eta, sector_eta_gauss, sector_eta_pair  # noqa: E402
+from efshear.sector import sector_eta, sector_eta_gauss, sector_eta_pair  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "data" / "processed" / "field_sector_xz.csv"
@@ -55,27 +55,27 @@ QUANTITIES = tuple(X + sfx for sfx in MODELS.values() for X in BASE)
 
 
 @lru_cache(maxsize=None)
-def eta_xz(d_par, d_perp, v, gamma, k, T, factor, model="classical"):
+def eta_xz(d_par, d_perp, v, gamma, k, T, factor, model="classical", form="sine", d=None):
     """xz pair sector (Pa s): model "classical" (classical pair) or "gauss" (quantum Gaussian pair)."""
-    a = Branch(d_par * CM1_TO_RAD_S, v, gamma * CM1_TO_RAD_S, 1, "parallel singlet")
-    b = Branch(d_perp * CM1_TO_RAD_S, v, gamma * CM1_TO_RAD_S, 1, "perpendicular member")
+    a = xy.branch(d_par, v, gamma, 1, "parallel singlet", form, d)
+    b = xy.branch(d_perp, v, gamma, 1, "perpendicular member", form, d)
     if model == "gauss":
         return sector_eta_gauss(a, b, k * CM1_TO_RAD_S**2, T, q_cut=factor * xy.Q_REF).eta
     return sector_eta_pair(a, b, k * CM1_TO_RAD_S**2, T, q_cut=factor * xy.Q_REF).eta
 
 
 @lru_cache(maxsize=None)
-def eta_xy(d_perp, v, gamma, k, T, factor, classical, model=None):
+def eta_xy(d_perp, v, gamma, k, T, factor, classical, model=None, form="sine", d=None):
     """xy sector (Pa s) in the statistics of ``model``: "gauss" the Gaussian pair with identical spectra; otherwise
     the stress-kernel occupation sector with classical (``classical``) or quantum weights."""
     if model == "gauss":
-        one = Branch(d_perp * CM1_TO_RAD_S, v, gamma * CM1_TO_RAD_S, 1, "perpendicular member")
+        one = xy.branch(d_perp, v, gamma, 1, "perpendicular member", form, d)
         return sector_eta_gauss(one, one, k * CM1_TO_RAD_S**2, T, q_cut=factor * xy.Q_REF).eta
-    branch = Branch(d_perp * CM1_TO_RAD_S, v, gamma * CM1_TO_RAD_S, 2, "perpendicular pair")
-    return sector_eta([branch], k * CM1_TO_RAD_S**2, T, "stress", q_cut=factor * xy.Q_REF, classical=classical).eta
+    pair = xy.branch(d_perp, v, gamma, 2, "perpendicular pair", form, d)
+    return sector_eta([pair], k * CM1_TO_RAD_S**2, T, "stress", q_cut=factor * xy.Q_REF, classical=classical).eta
 
 
-def point(d0, r2_par, r2_perp, v, gamma, k, T, models=MODELS):
+def point(d0, r2_par, r2_perp, v, gamma, k, T, models=MODELS, form="sine", d=None):
     """Observables at the reference cutoff and their S over the cutoff factors, for each model (suffix)."""
     out = {}
     dpar, dperp = d0 * np.sqrt(r2_par), d0 * np.sqrt(r2_perp)
@@ -83,12 +83,13 @@ def point(d0, r2_par, r2_perp, v, gamma, k, T, models=MODELS):
         vals = {X: [] for X in BASE}
         base, base_xz = [], []
         for f in xy.CUTOFF_FACTORS:
-            b_xy = eta_xy(d0, v, gamma, k, T, f, True, model)
-            d_xy = eta_xy(dperp, v, gamma, k, T, f, True, model) - b_xy if r2_perp != 1 else 0.0
+            b_xy = eta_xy(d0, v, gamma, k, T, f, True, model, form, d)
+            d_xy = eta_xy(dperp, v, gamma, k, T, f, True, model, form, d) - b_xy if r2_perp != 1 else 0.0
             if r2_par == r2_perp:  # no detuning: the pair term equals the xy sector (identity, tested), A = 0
                 d_xz = d_xy
             else:
-                d_xz = eta_xz(dpar, dperp, v, gamma, k, T, f, model) - eta_xz(d0, d0, v, gamma, k, T, f, model)
+                d_xz = (eta_xz(dpar, dperp, v, gamma, k, T, f, model, form, d)
+                        - eta_xz(d0, d0, v, gamma, k, T, f, model, form, d))
             base.append(b_xy)
             for X, val in (("D_xz", d_xz), ("D_xy", d_xy), ("A", d_xz - d_xy)):
                 vals[X].append(val)
@@ -102,7 +103,7 @@ def point(d0, r2_par, r2_perp, v, gamma, k, T, models=MODELS):
 
 def table():
     k, _ = xy.pair_L_cm2()
-    vs = xy.velocities()
+    vs = xy.dispersions()
     measured = xy.measured_parallel_sq()
     var = xy.variants()
     rows = []
@@ -111,14 +112,15 @@ def table():
         if gamma is None:
             continue
         d0 = q.omega_cm1(T)
-        for vname, (v, cd, cd_err) in vs.items():
+        for vname, (v, cd, cd_err, c_mev, dd) in vs.items():
             for case in xy.CASES:
                 for field in xy.FIELDS:
                     r2_par, par_src = xy.ratio_sq(field, T, "parallel", q.A11, measured)
                     r2_perp, perp_src = xy.ratio_sq(field, T, case, q.A11, measured)
-                    o = point(d0, r2_par, r2_perp, v, gamma, k, T)
+                    o = point(d0, r2_par, r2_perp, v, gamma, k, T, form="sine", d=dd)
                     row = {"T_K": T, "field_kV_cm": field, "case": case, "v_source": vname, "v_m_s": v,
-                           "C_D_meV_A": cd, "Gamma_hwhm_cm1": gamma, "k_cm2": k, "delta0_cm1": d0,
+                           "C_D_meV_A": cd, "dispersion": "sine", "C_meV": c_mev, "D_A": dd * 1e10,
+                           "Gamma_hwhm_cm1": gamma, "k_cm2": k, "delta0_cm1": d0,
                            "delta_par_cm1": d0 * np.sqrt(r2_par), "delta_perp_cm1": d0 * np.sqrt(r2_perp),
                            "calibration": xy.CALIBRATION, "par_ratio_source": par_src,
                            "perp_ratio_source": perp_src}
@@ -131,10 +133,10 @@ def table():
                                     f"anisotropy{sfx}_rel": o["R_A" + sfx],
                                     f"abs_spread_anisotropy{sfx}_rel": o["abs_spread_R_A" + sfx]})
                     row.update({f"S_{X}": o[f"S_{X}"] for X in QUANTITIES})
-                    for name, (a11, cal) in var.items():
+                    for name, (a11, cal, form) in var.items():
                         r2p, _ = xy.ratio_sq(field, T, "parallel", a11, measured, cal)
                         r2q, _ = xy.ratio_sq(field, T, case, a11, measured, cal)
-                        ov = point(d0, r2p, r2q, v, gamma, k, T, {"gauss": ""})
+                        ov = point(d0, r2p, r2q, v, gamma, k, T, {"gauss": ""}, form, dd)
                         for X, col in (("R_xz", "delta_eta_xz_rel"), ("R_A", "anisotropy_rel")):
                             row[f"{col}_{name}"] = ov[X] if xy.passes(ov[f"S_{X}"]) else np.nan
                             row[f"S_{X}_{name}"] = ov[f"S_{X}"]

@@ -11,10 +11,15 @@ results from different regimes are never mixed or interpolated.
 
 | Regime | Method | File |
 |---|---|---|
-| 15–40 K (10 K: no measured damping, skipped) | near-Γ xy soft sector, valid points only | `field_sector_xy.csv` |
+| 15–30 K (10 K: no measured damping, skipped) | near-Γ xy soft sector, valid points only (window per quantity and dispersion source in `field_sector_xy_validity.csv`) | `field_sector_xy.csv` |
 | 2 K | sector scenario with Γ = 0.2 meV HWHM (fixed in the source's fits, not measured) | `field_sector_xy_2K_scenario.csv` |
-| about 50–250 K | **not determined** | — |
+| about 40–250 K | **not determined** | — |
 | 300 K | upper bound from the finite-mesh model, at fixed L and Γ | `field_bound_mesh.csv` |
+
+**Dispersion.** The sector uses the measured dispersion form of Jacobsen et al. (2024), Eq. (2),
+ħω = Δ/2 + √(Δ²/4 + C² sin²(Dq)), with C and D from `zero_field_dispersion_fits.csv` (central: Jacobsen's D; sensitivity:
+the Yamada–Shirane D). The isotropic form ω² = Δ² + v²q² with ħv = CD (intermediate slope) and ħv = √2·CD (small-q
+curvature) are sensitivity columns; neither is wrong, they match different regions of q.
 
 **Calibration of the field response.** Each curve uses one continuous model over the whole field axis. The central
 a11 comes from one common zero-field gap and one a11 fitted to all six parallel gaps of Jacobsen et al. (2024)
@@ -33,9 +38,9 @@ passing rows are in `field_sector_xy_validity.csv` and `field_sector_xz_validity
 to the integration domain only; it does not validate the dispersion, polarisation, linewidth or coupling. Values that
 fail are left empty ("not determined by the sector model").
 
-**About 50–250 K: not determined.** No method in this repository covers this range:
-- The sector model fails its validity test. With the central velocity it passes up to 40 K and fails at 50 K, and with
-  the alternative velocity it already fails at 30 K. The spread grows to about 200 % at 300 K.
+**About 40–250 K: not determined.** No method in this repository covers this range:
+- The sector model fails its cutoff test. With the central dispersion (Jacobsen Eq. (2) form, Jacobsen's D) the change
+  and the fraction pass up to 30 K and fail at 40 K; with the Yamada–Shirane D they already fail at 25 K.
 - The finite-mesh model of the zero-field study has no stable solution below 250 K.
 - Paper 1 committed per-mode data only at 300 K, so the mesh bound is available only at 300 K, not at 250 K.
 

@@ -1,7 +1,7 @@
 """Continuum soft-sector contribution to the occupation shear viscosity ("A finite soft sector").
 
-For branches b with model dispersion omega_b^2(q) = Delta_b^2 + v_b^2 q^2, constant projected coupling L_b and
-constant angular HWHM Gamma_b, integrated over a sphere |q| < q_c:
+For branches b with model dispersion omega_b(q), constant projected coupling L_b and constant angular HWHM Gamma_b,
+integrated over a sphere |q| < q_c:
 
     eta_S = sum_b g_b int_{|q|<q_c} d^3q/(2 pi)^3 W_b(q) |L_b|^2 / (4 omega_b^4) tau_b,
 
@@ -10,6 +10,15 @@ tau_sigma = 1/(2 Gamma) + 2 Gamma/omega^2, and g_b the branch degeneracy (each b
 Delta, Gamma in rad/s, v in m/s, q_c in 1/m, L = d(omega^2)/dh in rad^2/s^2 per unit engineering shear h = 2s, T in
 K; the result is in Pa s. This is a sector model result, not a full-zone viscosity: a spherical, isotropic model with
 constant L and Gamma per branch.
+
+Dispersion forms (``Branch``): isotropic omega^2 = Delta^2 + v^2 q^2 (default), or, with ``sine_d`` = D (m), the form
+of H. Jacobsen et al., Phys. Rev. B 110, 054302 (2024), Eq. (2),
+
+    omega(q) = Delta/2 + sqrt(Delta^2/4 + c^2 sin^2(D q)),   c = v/D,
+
+so that v = c D is the slope scale C D/hbar of that equation. Its small-q expansion is Delta + v^2 q^2/Delta, which the
+isotropic form matches with v -> sqrt(2) v (curvature), and its intermediate slope is v (the isotropic form with the
+same v).
 
 Pair terms (``sector_eta_pair``): for an off-diagonal derivative k between two branches, one pair per q,
 
@@ -38,19 +47,31 @@ KERNELS = ("occupation", "stress")
 
 @dataclass(frozen=True)
 class Branch:
-    """Model branch: gap Delta (rad/s), isotropic velocity v (m/s), angular HWHM Gamma (rad/s), degeneracy, label."""
+    """Model branch: gap Delta (rad/s), velocity scale v (m/s), angular HWHM Gamma (rad/s), degeneracy, label, and
+    ``sine_d`` (m) for the Jacobsen Eq. (2) form (None: isotropic omega^2 = Delta^2 + v^2 q^2)."""
 
     delta: float
     v: float
     gamma: float
     degeneracy: int = 1
     label: str = ""
+    sine_d: float = None
 
     def __post_init__(self):
         if not (self.delta > 0 and self.v > 0 and self.gamma > 0):
             raise ValueError("Delta, v and Gamma must be positive")
         if int(self.degeneracy) != self.degeneracy or self.degeneracy < 1:
             raise ValueError("degeneracy must be a positive integer")
+        if self.sine_d is not None and not self.sine_d > 0:
+            raise ValueError("sine_d must be positive")
+
+    def omega(self, q):
+        """Angular frequency at |q| (1/m)."""
+        q = np.asarray(q, float)
+        if self.sine_d is None:
+            return np.sqrt(self.delta**2 + (self.v * q) ** 2)
+        c = self.v / self.sine_d
+        return 0.5 * self.delta + np.sqrt(0.25 * self.delta**2 + (c * np.sin(self.sine_d * q)) ** 2)
 
 
 @dataclass(frozen=True)
@@ -78,7 +99,12 @@ def _branch_eta(branch, L, T, kernel, q_cut, n, classical):
     w = 0.5 * theta_max * weights
     q = branch.delta / branch.v * np.tan(theta)
     dq = branch.delta / branch.v / np.cos(theta) ** 2
-    omega = branch.delta / np.cos(theta)  # sqrt(Delta^2 + v^2 q^2)
+    if branch.sine_d is None:
+        omega = branch.delta / np.cos(theta)  # sqrt(Delta^2 + v^2 q^2)
+    else:
+        if branch.sine_d * q_cut > np.pi / 2:
+            raise ValueError("sine dispersion not monotonic below the cutoff (D q_c > pi/2)")
+        omega = branch.omega(q)
     tau = 1.0 / (2.0 * branch.gamma)
     if kernel == "stress":
         tau = tau + 2.0 * branch.gamma / omega**2
@@ -124,8 +150,11 @@ def _pair_eta(a, b, k, T, q_cut, n, model="classical"):
     w = 0.5 * theta_max * weights
     q = scale * np.tan(theta)
     dq = scale / np.cos(theta) ** 2
-    wa2 = a.delta**2 + (a.v * q) ** 2
-    wb2 = b.delta**2 + (b.v * q) ** 2
+    for br in (a, b):
+        if br.sine_d is not None and br.sine_d * q_cut > np.pi / 2:
+            raise ValueError("sine dispersion not monotonic below the cutoff (D q_c > pi/2)")
+    wa2 = a.omega(q) ** 2
+    wb2 = b.omega(q) ** 2
     if model == "classical":
         spectral = pair_integral(np.sqrt(wa2), np.sqrt(wb2), a.gamma, b.gamma) / (wa2 * wb2)
     else:
