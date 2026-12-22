@@ -44,11 +44,11 @@ ETA_PAPER1 = 4.749411e-4
 SOFT = ("imaginary", "gamma_sector")
 
 
-def eta(frame, s, mask, kernel="stress", classical=False, T=T_K):
-    """eta_xyxy with omega^2 -> (1 + s) omega^2 on rows ``mask``, Lambda and Gamma fixed."""
+def eta(frame, s, mask, kernel="stress", classical=False, T=T_K, width_factor=1.0):
+    """eta_xyxy with omega^2 -> (1 + s) omega^2 and Gamma -> width_factor Gamma on rows ``mask``, Lambda fixed."""
     factor = np.where(mask, 1.0 + s, 1.0)
     omega = frame.omega_used_cm1.to_numpy(float) * CM1_TO_RAD_S * np.sqrt(factor)
-    width = frame.Gamma_hwhm_cm1.to_numpy(float) * CM1_TO_RAD_S
+    width = frame.Gamma_hwhm_cm1.to_numpy(float) * CM1_TO_RAD_S * np.where(mask, width_factor, 1.0)
     gamma = frame.gamma_C.to_numpy(float) / factor
     if kernel == "stress":
         tau = 1 / (2 * width) + 2 * width / omega**2

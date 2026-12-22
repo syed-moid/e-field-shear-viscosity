@@ -79,3 +79,13 @@ field-cooled population is not measured; Jacobsen et al. (2024) state that it is
 through the transition and only weakly affected at 9 kV/cm, without a value. At f = 1/3 the zero-field xy and xz
 coefficients are equal (the average restores the cubic pairing). The column share_xy = −Δη_xy/𝒜 gives the part of the
 field-induced anisotropy carried by the xy change. The geometry file is a diagnostic without validity screening.
+
+## Cancellation thresholds
+
+`cancellation.csv` and `cancellation_curve.csv` come from `scripts/cancellation.py`. For each frequency-only change
+R_fixed (L and Γ held fixed) they give the coupling multiplier ℓ = (1 + R_fixed)^(−1/2) and the width ratio
+Γ(E)/Γ(0) that would cancel it, one at a time, and the curve of combined (ℓ, width ratio) pairs that leave η unchanged.
+For the occupation kernel the width ratio is 1 + R_fixed; for the stress-correlator kernel it is recomputed, and a
+second, broadening root in the overdamped range is listed separately. These are thresholds, not predictions: no field
+dependence of L or Γ is computed. Low-temperature rows are reported only where R_fixed and the threshold itself pass
+the cutoff test; 300 K rows are imposed-shift sensitivity calculations on paper 1's finite-mesh mode table.
