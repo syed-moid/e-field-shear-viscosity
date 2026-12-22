@@ -1,4 +1,5 @@
-"""Every file listed in provenance/inputs.csv exists and matches its recorded SHA-256 and size."""
+"""Every file listed in provenance/inputs.csv exists and matches its recorded SHA-256 and size (copies and empty
+digitisation templates alike)."""
 
 import csv
 import hashlib
@@ -12,6 +13,7 @@ COLUMNS = [
     "path", "source_repo", "source_tag", "source_commit", "source_path",
     "sha256", "bytes", "units_note", "role", "status",
 ]
+STATUSES = {"unchanged copy", "template"}
 ROLES = {"zero-field anchor", "mode data", "control", "external measurement", "model input", "documentation"}
 
 
@@ -31,7 +33,7 @@ def test_unique_paths_and_vocabulary():
     assert len(paths) == len(set(paths))
     for row in rows:
         assert row["role"] in ROLES, row["path"]
-        assert row["status"] == "unchanged copy", row["path"]
+        assert row["status"] in STATUSES, row["path"]
 
 
 @pytest.mark.parametrize("row", _rows(), ids=lambda row: row["path"])

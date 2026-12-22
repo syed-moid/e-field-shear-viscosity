@@ -1,0 +1,4 @@
+# Jacobsen et al., Phys. Rev. B 110, 054302 (2024), Fig. 5(a): TO gap Delta (polarisation parallel to E) vs [001] field, T = 2 K.
+# Digitised with WebPlotDigitizer; see README.md in this folder for tool version, calibration, reader and date.
+# delta_err_meV: half length of the plotted error bar (blank if hidden by the marker). instrument: TASP or EIGER (README mapping).
+field_kV_cm,delta_meV,delta_err_meV,instrument,note

@@ -1,0 +1,5 @@
+# Jacobsen et al., Phys. Rev. B 110, 054302 (2024), Fig. 4: TO dispersion, polarisation parallel to E, T = 2 K (points only).
+# Points are approximate peak positions from two-Gaussian fits (figure caption), not the global-fit curves.
+# direction: H0_2 = (H,0,2), lower axis (0, 3.4, 6.8 kV/cm, TASP); HH_2 = (H,H,2), upper axis (9 kV/cm, EIGER). q_rlu = signed H.
+# q_err_rlu: half length of the horizontal error bar (blank if none). Digitisation details in README.md.
+field_kV_cm,direction,q_rlu,energy_meV,q_err_rlu,note

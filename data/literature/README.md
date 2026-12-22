@@ -50,7 +50,8 @@ transport study). Any reader in `efshear` must filter `material == "SrTiO3"` exp
 
 Not extracted yet. Digitised data, when extracted, go here with a per-figure README.
 
-- H. Jacobsen et al., Phys. Rev. B 110, 054302 (2024): gaps and dispersion by polarisation under field
+- H. Jacobsen et al., Phys. Rev. B 110, 054302 (2024): gaps and dispersion by polarisation under field (empty
+  templates and the instrument mapping in `STO/jacobsen_2024/`)
 - J. M. Worlock and P. A. Fleury, Phys. Rev. Lett. 19, 1176 (1967)
 - P. A. Fleury and J. M. Worlock, Phys. Rev. 174, 613 (1968)
 - I. A. Akimov et al., Phys. Rev. Lett. 84, 4625 (2000) (thin films; different mechanical constraints)

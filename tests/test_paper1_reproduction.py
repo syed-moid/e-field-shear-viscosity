@@ -3,7 +3,13 @@
 import numpy as np
 import pytest
 
-from efshear.paper1_modes import mode_contributions, read_mode_table, rounding_bound, total_viscosity
+from efshear.paper1_modes import (
+    mode_contributions,
+    quantity_rounding_bound,
+    read_mode_table,
+    rounding_bound,
+    total_viscosity,
+)
 
 
 @pytest.fixture(scope="module")
@@ -35,6 +41,5 @@ def test_per_mode_within_six_figure_rounding(table):
     eta, tau_ps, nn1 = mode_contributions(frame)
     bound = rounding_bound(frame)
     assert np.all(np.abs(eta / frame["eta_contrib_Pas"] - 1) <= bound)
-    # tau and n(n+1) depend on rounded omega and Gamma (and are themselves rounded): 2e-5 covers 6-figure storage.
-    assert np.max(np.abs(tau_ps / frame["tau_stress_ps"] - 1)) < 2e-5
-    assert np.max(np.abs(nn1 / frame["n_n_plus_1"] - 1)) < 2e-5
+    assert np.all(np.abs(tau_ps / frame["tau_stress_ps"] - 1) <= quantity_rounding_bound(frame, "tau_stress"))
+    assert np.all(np.abs(nn1 / frame["n_n_plus_1"] - 1) <= quantity_rounding_bound(frame, "n_n_plus_1"))

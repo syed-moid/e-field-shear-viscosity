@@ -15,5 +15,12 @@
 | `model input` | computed or model values from the literature or from the zero-field study |
 | `documentation` | README files and extraction logs that describe other rows |
 
-`status` is `unchanged copy` for every file: the bytes match the source at the listed tag, as checked by
-`tests/test_provenance.py`.
+`status` is one of:
+
+| status | meaning |
+|---|---|
+| `unchanged copy` | the bytes match the source at the listed tag |
+| `template` | an empty digitisation template written in this repository (header only, no data rows); `source_path` names the figure panel to be read |
+
+The SHA-256 and size of every row are checked by `tests/test_provenance.py`. When a template is filled, its row gets
+the new checksum and size and a new status.

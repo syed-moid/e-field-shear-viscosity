@@ -34,6 +34,7 @@ __all__ = [
     "mode_contributions",
     "total_viscosity",
     "rounding_bound",
+    "quantity_rounding_bound",
 ]
 
 A_CELL_M = 3.8930e-10
@@ -115,4 +116,28 @@ def rounding_bound(frame, temperature_K=300.0, step=1e-6):
         shifted[column] = shifted[column] * (1.0 + step)
         eta, _, _ = mode_contributions(shifted, temperature_K)
         bound = bound + np.abs(np.log(eta / base) / step) * _half_ulp_6sf(frame[column])
+    return bound
+
+
+_QUANTITY = {
+    # name: (index in mode_contributions output, stored column, inputs it depends on)
+    "tau_stress": (1, "tau_stress_ps", ("omega_used_cm1", "Gamma_hwhm_cm1")),
+    "n_n_plus_1": (2, "n_n_plus_1", ("omega_used_cm1",)),
+}
+
+
+def quantity_rounding_bound(frame, quantity, temperature_K=300.0, step=1e-6):
+    """First-order relative bound for the per-mode tau_stress or n(n+1), as ``rounding_bound`` does for eta.
+
+    Sums |d ln y / d ln x| times the relative half-ulp of each six-figure input x the quantity depends on, plus the
+    half-ulp of the stored value of y itself. ``quantity`` is "tau_stress" or "n_n_plus_1".
+    """
+    index, stored, inputs = _QUANTITY[quantity]
+    base = mode_contributions(frame, temperature_K)[index]
+    bound = _half_ulp_6sf(frame[stored])
+    for column in inputs:
+        shifted = frame.copy()
+        shifted[column] = shifted[column] * (1.0 + step)
+        value = mode_contributions(shifted, temperature_K)[index]
+        bound = bound + np.abs(np.log(value / base) / step) * _half_ulp_6sf(frame[column])
     return bound
