@@ -1,0 +1,117 @@
+"""Tests for the calibrated quantum-paraelectric Landau model."""
+
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from efshear import landau, landau_qpe as q
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+def _calibration_script():
+    spec = importlib.util.spec_from_file_location("calibrate_landau_qpe", REPO / "scripts" / "calibrate_landau_qpe.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_a1_positive_everywhere_for_fitted_parameters():
+    T = np.linspace(0, 1000, 10001)
+    assert np.all(q.a1(T) > 0)
+    assert q.T1 / 2 > q.T0
+
+
+def test_zero_temperature_limit():
+    assert q.barrett(0.0) == pytest.approx(q.T1 / 2 - q.T0, rel=1e-15)
+    assert q.barrett(1e-3) == pytest.approx(q.T1 / 2 - q.T0, rel=1e-12)
+
+
+def test_classical_limit_is_curie_weiss():
+    # (T1/2) coth(T1/2T) = T + T1^2/(12 T) + O(T^-3): a1 -> A (T - T0) for T >> T1
+    for T in (1e4, 1e5, 1e6):
+        assert q.a1(T) / (q.A * (T - q.T0)) == pytest.approx(1 + q.T1**2 / (12 * T * (T - q.T0)), rel=1e-6)
+    slope = (q.a1(2e5) - q.a1(1e5)) / 1e5
+    assert slope == pytest.approx(q.A, rel=1e-6)  # correction -T1^2/(24 T^2) = -4e-8 here
+    assert q.barrett(1e12, 50.0, 10.0) == pytest.approx(1e12 - 10.0, rel=1e-12)
+
+
+def test_field_reversal_symmetry():
+    for T in (2.0, 50.0, 300.0):
+        for f in (0.5, 3.4, 9.0, 50.0):
+            plus, minus = q.shifts(f, T), q.shifts(-f, T)
+            assert minus.P_z == -plus.P_z
+            assert minus.parallel_sq == plus.parallel_sq
+            for case in q.PERPENDICULAR_CASES:
+                assert q.perpendicular_shift_qpe(-f, T, case) == q.perpendicular_shift_qpe(f, T, case)
+
+
+def test_polarisation_solves_equation_of_state():
+    for T in (2.0, 105.0, 300.0):
+        a = q.a1(T)
+        for f in (1e-6, 1.0, 9.0, 50.0):
+            p = q.polarisation(f, a, q.A11)
+            assert 2 * a * p + 4 * q.A11 * p**3 == pytest.approx(f * 1e5, rel=1e-12)
+    assert q.polarisation(0.0, q.a1(2.0), q.A11) == 0.0
+
+
+def test_perpendicular_cases():
+    for T in (2.0, 300.0):
+        s = q.shifts(6.8, T)
+        assert q.perpendicular_shift_qpe(6.8, T, "zero") == 1.0
+        assert q.perpendicular_shift_qpe(6.8, T, "landau") == s.perpendicular_sq
+        assert q.perpendicular_shift_qpe(6.8, T, "parallel") == s.parallel_sq
+        assert 1.0 < s.perpendicular_sq < s.parallel_sq
+    assert q.A12 / q.A11 == pytest.approx(1.37 / 1.70, rel=1e-15)
+    with pytest.raises(ValueError):
+        q.perpendicular_shift_qpe(1.0, 300.0, "other")
+
+
+def test_bai_scale_match():
+    grid = np.arange(150.0, 300.5, 1.0)
+    assert np.mean(q.a1(grid)) == pytest.approx(np.mean([landau.a1(t) for t in grid]), rel=1e-12)
+    assert q.KAPPA == pytest.approx(q.KAPPA_A_CM2_PER_K / q.A, rel=1e-15)
+
+
+def test_synthetic_refit_recovers_parameters():
+    t1, t0, ka = 90.0, 35.0, 30.0
+    T = np.r_[np.linspace(2, 100, 15), np.linspace(110, 300, 20)]
+    w = np.sqrt(ka * q.barrett(T, t1, t0))
+    fit = q.fit_barrett(T, w)
+    assert (fit.t1, fit.t0, fit.kappa_a) == pytest.approx((t1, t0, ka), rel=1e-7)
+    a1_2 = q.match_bai_scale(t1, t0) * q.barrett(2.0, t1, t0)
+    a11 = 2.2e9
+    fields = np.array([3.4, 6.8])
+    delta0 = 1.4
+    gaps = [delta0 * np.sqrt(1 + 6 * a11 * q.polarisation(f, a1_2, a11) ** 2 / a1_2) for f in fields]
+    a11_fit, err = q.fit_a11(fields, gaps, [0.1, 0.1], delta0, a1_2)
+    assert a11_fit == pytest.approx(a11, rel=1e-7)
+    assert err > 0
+
+
+def test_constants_reproduce_calibration():
+    module = _calibration_script()
+    f1u, eu, jac, _ = module.load()
+    zero = jac[np.isclose(jac.field_nominal_kV_cm, 0)].set_index("instrument")
+    fit, _, _ = module.barrett_fit(f1u, eu, float(zero.loc["TASP", "delta_meV"]))
+    assert (fit.t1, fit.t0, fit.kappa_a) == pytest.approx((q.T1, q.T0, q.KAPPA_A_CM2_PER_K), rel=1e-6)
+    assert q.match_bai_scale(fit.t1, fit.t0) == pytest.approx(q.A, rel=1e-6)
+    tasp = jac[(jac.instrument == "TASP") & (jac.field_nominal_kV_cm > 0)]
+    a11, err = q.fit_a11(tasp.field_kV_cm, tasp.delta_meV, tasp.delta_err_meV, float(zero.loc["TASP", "delta_meV"]),
+                         q.a1(2.0))
+    assert (a11, err) == pytest.approx((q.A11, q.A11_ERR), rel=1e-6)
+
+
+def test_calibration_csv_matches_constants():
+    par = pd.read_csv(REPO / "data" / "processed" / "landau_qpe_calibration.csv", comment="#").set_index("parameter")
+    assert par.loc["T1_K", "value"] == pytest.approx(q.T1, rel=1e-5)
+    assert par.loc["T0_K", "value"] == pytest.approx(q.T0, rel=1e-5)
+    assert par.loc["a11_SI", "value"] == pytest.approx(q.A11, rel=1e-5)
+    assert par.loc["a1_min_0_300K_SI", "value"] > 0
+
+
+def test_landau_module_unchanged_values():
+    assert landau.A11 == 1.70e9 and landau.A12 == 1.37e9

@@ -1,0 +1,65 @@
+# Calibrated quantum-paraelectric Landau model (scripts/calibrate_landau_qpe.py).
+# Scope: quantum-paraelectric Barrett form calibrated to measured soft-mode frequencies; single tetragonal domain with axis along the field assumed below about 105 K; antiferrodistortive coupling not included.
+# Fit: Omega^2 = kappa A [(T1/2) coth(T1/2T) - T0] to Vogt (1995) Fig. 6 as read in Moid, Eur. Phys. J. B 99, 187
+# (2026) (F1u at T >= 110 K, Eu below 105 K) and the 2 K zero-field TASP gap of Jacobsen et al.,
+# Phys. Rev. B 110, 054302 (2024), Fig. 5(a); residual ln(Omega^2), unit weights. SI scale A: mean a1 over 150-300 K
+# matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015). a11 from the TASP parallel gaps at 3.4 and 6.8 kV/cm.
+# Model with stated inputs, not a measurement.
+series,role,T_K,field_kV_cm,measured,measured_err,model,unit,reference_zero,model_over_measured,deviation_in_sigma
+Vogt F1u (fit),fit,121.254,0,50.2377,,50.294,cm^-1,,1.00112,
+Vogt F1u (fit),fit,130.662,0,53.1472,,52.9992,cm^-1,,0.997214,
+Vogt F1u (fit),fit,142.16,0,56.2665,,56.1536,cm^-1,,0.997994,
+Vogt F1u (fit),fit,150.523,0,58.7608,,58.3542,cm^-1,,0.99308,
+Vogt F1u (fit),fit,162.021,0,61.6732,,61.2654,cm^-1,,0.993387,
+Vogt F1u (fit),fit,172.474,0,64.5842,,63.8082,cm^-1,,0.987984,
+Vogt F1u (fit),fit,181.881,0,66.4592,,66.0205,cm^-1,,0.993399,
+Vogt F1u (fit),fit,192.334,0,69.1633,,68.4015,cm^-1,,0.988986,
+Vogt F1u (fit),fit,200.697,0,70.83,,70.2526,cm^-1,,0.991848,
+Vogt F1u (fit),fit,208.014,0,72.909,,71.8359,cm^-1,,0.985281,
+Vogt F1u (fit),fit,218.467,0,75.4062,,74.0427,cm^-1,,0.981918,
+Vogt F1u (fit),fit,222.648,0,75.412,,74.9084,cm^-1,,0.993322,
+Vogt F1u (fit),fit,231.011,0,76.8718,,76.612,cm^-1,,0.99662,
+Vogt F1u (fit),fit,240.418,0,78.9537,,78.4867,cm^-1,,0.994085,
+Vogt F1u (fit),fit,248.78,0,80.4136,,80.1182,cm^-1,,0.996326,
+Vogt F1u (fit),fit,262.369,0,83.122,,82.7038,cm^-1,,0.994969,
+Vogt F1u (fit),fit,273.868,0,84.9999,,84.8327,cm^-1,,0.998033,
+Vogt F1u (fit),fit,287.456,0,87.0876,,87.2844,cm^-1,,1.00226,
+Vogt F1u (fit),fit,297.909,0,88.9641,,89.1261,cm^-1,,1.00182,
+Vogt Eu (fit),fit,11.4983,0,9.74,,10.7623,cm^-1,,1.10496,
+Vogt Eu (fit),fit,17.77,0,11.1969,,11.1877,cm^-1,,0.999174,
+Vogt Eu (fit),fit,21.9512,0,12.8579,,12.0446,cm^-1,,0.936747,
+Vogt Eu (fit),fit,28.223,0,14.9355,,14.1847,cm^-1,,0.949728,
+Vogt Eu (fit),fit,35.5401,0,17.4283,,17.4124,cm^-1,,0.999088,
+Vogt Eu (fit),fit,41.8118,0,20.1266,,20.3771,cm^-1,,1.01245,
+Vogt Eu (fit),fit,47.0383,0,22.8235,,22.8417,cm^-1,,1.0008,
+Vogt Eu (fit),fit,53.3101,0,25.5218,,25.7223,cm^-1,,1.00785,
+Vogt Eu (fit),fit,60.6272,0,28.2216,,28.9396,cm^-1,,1.02544,
+Vogt Eu (fit),fit,66.899,0,30.0923,,31.5668,cm^-1,,1.049,
+Vogt Eu (fit),fit,73.1707,0,32.9975,,34.0774,cm^-1,,1.03273,
+Vogt Eu (fit),fit,80.4878,0,35.4903,,36.8691,cm^-1,,1.03885,
+Jacobsen TASP zero-field gap (fit),fit,2,0,11.1202,2.38187,10.7433,cm^-1,,0.966107,-0.158236
+Yamada-Shirane 1969,held out,293,0,87.1079,5.64588,88.2657,cm^-1,,1.01329,0.205076
+Yamada-Shirane 1969,held out,250,0,77.4292,4.83933,80.3534,cm^-1,,1.03777,0.604262
+Yamada-Shirane 1969,held out,225,0,75.0096,4.03277,75.3912,cm^-1,,1.00509,0.0946324
+Yamada-Shirane 1969,held out,200,0,68.5571,2.41966,70.1001,cm^-1,,1.02251,0.637675
+Yamada-Shirane 1969,held out,175,0,62.9112,2.41966,64.409,cm^-1,,1.02381,0.619001
+Yamada-Shirane 1969,held out,150,0,60.4916,2.41966,58.2188,cm^-1,,0.962428,-0.939288
+Yamada-Shirane 1969,held out,130,0,54.0391,2.41966,52.8126,cm^-1,,0.977303,-0.506894
+Yamada-Shirane 1969,held out,120,0,50.0064,2.41966,49.9241,cm^-1,,0.998354,-0.0340186
+Yamada-Shirane 1969,held out,110,0,47.5867,2.41966,46.89,cm^-1,,0.985358,-0.287953
+Yamada-Shirane 1969,held out,100,0,45.167,2.41966,43.6898,cm^-1,,0.967293,-0.610537
+Yamada-Shirane 1969,held out,90,0,43.5539,2.41966,40.2987,cm^-1,,0.925259,-1.34533
+Yamada-Shirane 1969,held out,78,0,37.1015,2.41966,35.9358,cm^-1,,0.96858,-0.481766
+Yamada-Shirane 1969,held out,60,0,27.4228,1.61311,28.6702,cm^-1,,1.04549,0.773282
+Yamada-Shirane 1969,held out,50,0,26.6163,1.61311,24.2148,cm^-1,,0.909773,-1.48874
+Yamada-Shirane 1969,held out,40,0,21.777,1.61311,19.5167,cm^-1,,0.896211,-1.40116
+Yamada-Shirane 1969,held out,24,0,16.9376,1.61311,12.6462,cm^-1,,0.746632,-2.66037
+Yamada-Shirane 1969,held out,20,0,14.518,2.41966,11.58,cm^-1,,0.797632,-1.21421
+Yamada-Shirane 1969,held out,15,0,15.3245,2.41966,10.897,cm^-1,,0.711082,-1.82981
+Yamada-Shirane 1969,held out,4.5,0,15.3245,2.41966,10.7433,cm^-1,,0.701053,-1.89333
+Jacobsen TASP parallel gap,fit,2,3.40912,3.08067,0.107082,3.20204,meV,Delta(0) = TASP zero,1.0394,1.13342
+Jacobsen EIGER parallel gap,held out,2,4.54545,3.59576,0.118052,3.562,meV,Delta(0) = TASP zero,0.990611,-0.285985
+Jacobsen EIGER parallel gap,held out,2,4.54545,3.59576,0.118052,4.5471,meV,Delta(0) = EIGER zero,1.26457,8.05866
+Jacobsen TASP parallel gap,fit,2,6.81817,4.16482,0.0637128,4.13059,meV,Delta(0) = TASP zero,0.991781,-0.537241
+Jacobsen EIGER parallel gap,held out,2,9.09095,4.41052,0.125338,4.58145,meV,Delta(0) = TASP zero,1.03876,1.36378
+Jacobsen EIGER parallel gap,held out,2,9.09095,4.41052,0.125338,5.84849,meV,Delta(0) = EIGER zero,1.32603,11.4728

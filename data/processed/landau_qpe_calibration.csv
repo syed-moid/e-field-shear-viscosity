@@ -1,0 +1,26 @@
+# Calibrated quantum-paraelectric Landau model (scripts/calibrate_landau_qpe.py).
+# Scope: quantum-paraelectric Barrett form calibrated to measured soft-mode frequencies; single tetragonal domain with axis along the field assumed below about 105 K; antiferrodistortive coupling not included.
+# Fit: Omega^2 = kappa A [(T1/2) coth(T1/2T) - T0] to Vogt (1995) Fig. 6 as read in Moid, Eur. Phys. J. B 99, 187
+# (2026) (F1u at T >= 110 K, Eu below 105 K) and the 2 K zero-field TASP gap of Jacobsen et al.,
+# Phys. Rev. B 110, 054302 (2024), Fig. 5(a); residual ln(Omega^2), unit weights. SI scale A: mean a1 over 150-300 K
+# matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015). a11 from the TASP parallel gaps at 3.4 and 6.8 kV/cm.
+# Model with stated inputs, not a measurement.
+parameter,value,error,unit,note
+T1_K,103.251,2.92838,K,"Barrett T1, fitted"
+T0_K,47.9502,1.4566,K,"Barrett T0, fitted"
+T1_half_minus_T0_K,3.67516,0.126094,K,> 0 required (paraelectric to 0 K)
+kappa_A_cm2_per_K,31.4051,0.567499,cm^-2 K^-1,fitted
+rms_ln_omega2,0.0557754,,1,"fit residual, 32 points, errors scaled by it"
+A_SI_per_K,713976,,J m C^-2 K^-1,mean a1 over 150-300 K matched to Bai et al. (2015)
+kappa_cm2_per_SI,4.39862e-05,,cm^-2 / (J m C^-2),(kappa A)/A
+a1_2K_SI,2.62398e+06,91778.9,J m C^-2,"error from the Barrett covariance through T1, T0"
+a1_min_0_300K_SI,2.62398e+06,,J m C^-2,minimum over 0-300 K; > 0 required
+a11_SI,2.7659e+09,2.12876e+08,J m^5 C^-4,TASP 3.4 and 6.8 kV/cm; error from the gap error bars only
+a11_if_delta0_minus_1sigma,1.05789e+10,,J m^5 C^-4,Delta(0) = 1.0834 meV
+a11_if_delta0_plus_1sigma,9.62821e+08,,J m^5 C^-4,Delta(0) = 1.6740 meV
+a11_if_a1_2K_minus_1sigma,2.4857e+09,,J m^5 C^-4,a1(2 K) - 1 sigma
+a11_if_a1_2K_plus_1sigma,3.0664e+09,,J m^5 C^-4,a1(2 K) + 1 sigma
+a11_Bai,1.7e+09,,J m^5 C^-4,"Bai et al. (2015), comparison"
+a12_SI,2.22899e+09,1.71553e+08,J m^5 C^-4,a11 x 1.37/1.70 (Bai ratio)
+T1_K_Mueller_Burkard,84,,K,"Phys. Rev. B 19, 3593 (1979); quoted, not fitted"
+T0_K_Mueller_Burkard,38,,K,"Phys. Rev. B 19, 3593 (1979); quoted, not fitted"
