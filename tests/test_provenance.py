@@ -12,7 +12,7 @@ COLUMNS = [
     "path", "source_repo", "source_tag", "source_commit", "source_path",
     "sha256", "bytes", "units_note", "role", "status",
 ]
-ROLES = {"zero-field anchor", "mode data", "control", "external measurement", "model input"}
+ROLES = {"zero-field anchor", "mode data", "control", "external measurement", "model input", "documentation"}
 
 
 def _rows():

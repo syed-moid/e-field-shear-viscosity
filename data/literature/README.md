@@ -23,6 +23,9 @@ Conventions: the damping column of `STO/vogt_1995/gamma_T.csv` is the plotted γ
 full width; `data/paper1/softmode_inputs_SrTiO3.csv` stores the halved value (HWHM). The two files are independent
 digitisations of the same figure and are not interchangeable without that conversion.
 
+`STO/yamada_shirane_1969/omega_T.csv` also contains BaTiO₃ rows marked "schematic" (copied unchanged from the
+transport study). Any reader in `efshear` must filter `material == "SrTiO3"` explicitly.
+
 ### Licence (from the transport study's `DATA_LICENSE.md`)
 
 > Unless otherwise noted, the generated synthetic datasets, post-processed numerical results, figure data,
