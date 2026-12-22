@@ -33,8 +33,11 @@ rows = []
 
 
 def fmt(value, rule):
-    """Format with rule 'f<n>' (fixed decimals), 'g<n>' (significant figures) or 'pct<n>' (percent, n decimals)."""
-    if rule.startswith("pct"):
+    """Format with rule 'f<n>' (fixed decimals), 'g<n>' (significant figures), 'pct<n>' (percent, n decimals) or
+    'exact' (a grid setting, printed as set)."""
+    if rule == "exact":
+        text = f"{value:g}"
+    elif rule.startswith("pct"):
         text = f"{100 * value:.{int(rule[3:])}f}"
     elif rule.startswith("f"):
         text = f"{value:.{int(rule[1:])}f}"
@@ -353,7 +356,7 @@ def symmetry():
 def grid():
     for name, v in (("E_1", 1.0), ("E_2", 2.0), ("E_3p4", 3.4), ("E_4p5", 4.5), ("E_6p8", 6.8), ("E_9", 9.0),
                     ("E_25", 25.0), ("E_50", 50.0)):
-        add(f"grid_{name}", v, "kV/cm", "g2", "scripts/field_sector_xy.py", "FIELDS (grid value)",
+        add(f"grid_{name}", v, "kV/cm", "exact", "scripts/field_sector_xy.py", "FIELDS (grid value)",
             "scripts/field_sector_xy.py")
     for T in (2, 15, 20, 25, 30, 40, 50, 105, 110, 200, 250, 300):
         add(f"grid_T_{T}", float(T), "K", "f0", "scripts/field_sector_xy.py", "TEMPERATURES (grid value)",
@@ -364,7 +367,7 @@ def grid():
     add("grid_validity_threshold", 0.05, "%", "pct0", "scripts/field_sector_xy.py", "VALID_SPREAD",
         "scripts/field_sector_xy.py")
     for name, v in (("cut_1", 1.0), ("cut_1p5", 1.5), ("cut_2", 2.0)):
-        add(f"grid_{name}", v, "1", "g2", "scripts/field_sector_xy.py", "CUTOFF_FACTORS", "scripts/field_sector_xy.py")
+        add(f"grid_{name}", v, "1", "exact", "scripts/field_sector_xy.py", "CUTOFF_FACTORS", "scripts/field_sector_xy.py")
 
 
 def main():

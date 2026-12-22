@@ -425,14 +425,14 @@ Q44_SI,0.009572,m^4 C^-2,0.009572,f6,data/literature/electrostriction.csv,"Q44, 
 Q_eng,0.01914,m^4 C^-2,0.01914,f5,data/literature/electrostriction.csv,"Q_eng, m^4 C^-2; value","Li et al. (2006) Table II, converted"
 sym_remainder_min,0.0007965095491,%,0.08,pct2,data/paper1/mode_table_SrTiO3_300K_v6.csv,"Gamma triplets, constructions B and C; min remainder",scripts/symmetry_control_paper1.py (gamma_triplets)
 sym_remainder_max,0.007841171023,%,0.78,pct2,data/paper1/mode_table_SrTiO3_300K_v6.csv,"Gamma triplets, constructions B and C; max remainder",scripts/symmetry_control_paper1.py (gamma_triplets)
-grid_E_1,1,kV/cm,1.0,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
-grid_E_2,2,kV/cm,2.0,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
-grid_E_3p4,3.4,kV/cm,3.4,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
-grid_E_4p5,4.5,kV/cm,4.5,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
-grid_E_6p8,6.8,kV/cm,6.8,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
-grid_E_9,9,kV/cm,9.0,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
-grid_E_25,25,kV/cm,25,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
-grid_E_50,50,kV/cm,50,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_1,1,kV/cm,1,exact,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_2,2,kV/cm,2,exact,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_3p4,3.4,kV/cm,3.4,exact,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_4p5,4.5,kV/cm,4.5,exact,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_6p8,6.8,kV/cm,6.8,exact,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_9,9,kV/cm,9,exact,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_25,25,kV/cm,25,exact,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_50,50,kV/cm,50,exact,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
 grid_T_2,2,K,2,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
 grid_T_15,15,K,15,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
 grid_T_20,20,K,20,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
@@ -448,6 +448,6 @@ grid_T_300,300,K,300,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scr
 grid_band_lo,100,cm^-1,100,f0,scripts/sector_weights_300K.py,EDGES (band edge),scripts/sector_weights_300K.py
 grid_band_hi,150,cm^-1,150,f0,scripts/sector_weights_300K.py,EDGES (band edge),scripts/sector_weights_300K.py
 grid_validity_threshold,0.05,%,5,pct0,scripts/field_sector_xy.py,VALID_SPREAD,scripts/field_sector_xy.py
-grid_cut_1,1,1,1.0,g2,scripts/field_sector_xy.py,CUTOFF_FACTORS,scripts/field_sector_xy.py
-grid_cut_1p5,1.5,1,1.5,g2,scripts/field_sector_xy.py,CUTOFF_FACTORS,scripts/field_sector_xy.py
-grid_cut_2,2,1,2.0,g2,scripts/field_sector_xy.py,CUTOFF_FACTORS,scripts/field_sector_xy.py
+grid_cut_1,1,1,1,exact,scripts/field_sector_xy.py,CUTOFF_FACTORS,scripts/field_sector_xy.py
+grid_cut_1p5,1.5,1,1.5,exact,scripts/field_sector_xy.py,CUTOFF_FACTORS,scripts/field_sector_xy.py
+grid_cut_2,2,1,2,exact,scripts/field_sector_xy.py,CUTOFF_FACTORS,scripts/field_sector_xy.py
