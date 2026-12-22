@@ -14,12 +14,14 @@ with omega_perp^2 = kappa a_perp. This is the time 2 Gamma/omega^2 of a directly
 occupation relaxation.
 Inputs: P_z(E, T), a1, a11, a12 and kappa from the calibrated quantum-paraelectric model (src/efshear/landau_qpe.py,
 central a11); a_perp = a1 + a12 P_z^2 (landau), a1 (zero) or a1 + 6 a11 P_z^2 (parallel), the three perpendicular
-cases; Gamma = Vogt (1995) HWHM in the reading of S. Moid, Eur. Phys. J. B 99, 187 (2026) (300 K: that paper's
-11.2969 cm^-1); c44 = rho v_TA[100]^2 from the literature row of data/paper1/sound_velocities.csv (Bell and
-Rupprecht, Phys. Rev. 129, 90 (1963), 300 K), used at all T. Q44 (Voigt, engineering shear): not identified from a
-checked source (data/literature/electrostriction.csv), so the estimate is given per Q44^2
-(eta_polar_per_Q44sq, Pa s per (m^4 C^-2)^2) together with the break-even Q44 that would make eta_polar equal to a
-reference change: the low-T xy sector change |Delta eta_xy| (field_sector_xy.csv, landau case, stress kernel, central
+cases; Gamma = Vogt (1995) HWHM in the reading of S. Moid, Eur. Phys. J. B 99, 187 (2026), interpolated at low T
+(300 K proxy: 11.2969 cm^-1, the last point of that reading, at 298.17 K, which is also the Gamma-point TO1 width of
+that paper's 300 K mode table; used at 300 K without extrapolation); c44 = rho v_TA[100]^2 from the literature row of data/paper1/sound_velocities.csv (Bell and
+Rupprecht, Phys. Rev. 129, 90 (1963), 300 K), used at all T. Q (engineering shear, h_xz = Q P_x P_z): the estimate is
+given per Q^2 (eta_polar_per_Q44sq, Pa s per (m^4 C^-2)^2) with the break-even Q that would make eta_polar equal to a
+reference change, and as a literature scenario with Q_eng = 0.01914 m^4 C^-2 (Li et al., Phys. Rev. B 73, 184112
+(2006), Eq. (7) and Table II; data/literature/electrostriction.csv): eta_polar_Li_Pas and its ratio to the reference,
+polar_over_reference_Li (a ratio of magnitudes, never a fraction of the xz loss). The reference is the low-T xy sector change |Delta eta_xy| (field_sector_xy.csv, landau case, stress kernel, central
 velocity, valid points; the xz pair-term change is not determined) and, at 300 K, the finite-mesh bounds (a) and (b)
 (field_bound_mesh.csv). The comparison is of magnitudes only.
 
@@ -43,6 +45,7 @@ SOUND = REPO / "data" / "paper1" / "sound_velocities.csv"
 XY = REPO / "data" / "processed" / "field_sector_xy.csv"
 BOUND = REPO / "data" / "processed" / "field_bound_mesh.csv"
 OUT = REPO / "data" / "processed" / "polar_xz_estimate.csv"
+LIT = REPO / "data" / "literature" / "electrostriction.csv"
 RHO_LIT = 5110.0  # kg/m^3, density quoted in the header of data/paper1/sound_velocities.csv (Bell and Rupprecht)
 GAMMA_300_CM1 = 11.2969
 LOW_FIELDS = (3.4, 4.5, 6.8, 9.0)
@@ -53,6 +56,13 @@ def c44_pa():
     s = pd.read_csv(SOUND, comment="#")
     row = s[(s.material == "SrTiO3") & (s.direction == "[100]") & (s.branch == "TA")].iloc[0]
     return RHO_LIT * float(row.v_lit_m_s) ** 2
+
+
+def q_eng_li():
+    """Engineering-shear electrostrictive coefficient (m^4 C^-2) of the literature scenario."""
+    lit = pd.read_csv(LIT, comment="#")
+    row = lit[(lit.quantity == "Q_eng") & (lit.unit == "m^4 C^-2")].iloc[0]
+    return float(row.value)
 
 
 def eta_per_q44sq(field, T, case, gamma_cm1, c44):
@@ -66,6 +76,7 @@ def eta_per_q44sq(field, T, case, gamma_cm1, c44):
 
 def main():
     c44 = c44_pa()
+    q_eng = q_eng_li()
     xyt = pd.read_csv(XY, comment="#")
     ref_xy = xyt[(xyt.kernel == "stress") & (xyt.case == "landau") & (xyt.v_source == "Jacobsen_D_central")
                  & xyt.valid_D]
@@ -99,6 +110,8 @@ def main():
             "breakeven_Q44_m4_C2 = Q44 at which eta_polar equals reference_abs_Pas."]
     with OUT.open("w", encoding="utf-8") as handle:
         handle.write("".join("# " + line + "\n" for block in head for line in block.split("\n")))
+        frame["eta_polar_Li_Pas"] = frame.eta_polar_per_Q44sq * q_eng**2
+        frame["polar_over_reference_Li"] = frame.eta_polar_Li_Pas / frame.reference_abs_Pas
         frame.to_csv(handle, index=False, float_format="%.6g")
     with pd.option_context("display.width", 250, "display.max_rows", 200):
         print(f"c44 = {c44:.4e} Pa")

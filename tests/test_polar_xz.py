@@ -4,6 +4,7 @@ import importlib.util
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -47,5 +48,10 @@ def test_output_breakeven_consistent():
     t = pd.read_csv(REPO / "data" / "processed" / "polar_xz_estimate.csv", comment="#")
     # three columns at 6 significant figures (one squared): relative rounding up to 4 x 5e-6
     assert (t.eta_polar_per_Q44sq * t.breakeven_Q44_m4_C2**2 / t.reference_abs_Pas).sub(1).abs().max() < 2.1e-5
-    lit = pd.read_csv(REPO / "data" / "literature" / "electrostriction.csv", comment="#")
-    assert lit.value.isna().all()  # no unchecked value entered
+    lit = pd.read_csv(REPO / "data" / "literature" / "electrostriction.csv", comment="#").set_index("unit")
+    cgs = lit[lit.quantity == "Q44"].loc["cm^4 esu^-2", "value"]
+    si = cgs * 1e-8 / 3.33564095e-10**2
+    assert si == pytest.approx(lit[lit.quantity == "Q44"].loc["m^4 C^-2", "value"], rel=2e-4)
+    assert lit[lit.quantity == "Q_eng"].loc["m^4 C^-2", "value"] == pytest.approx(2 * si, rel=2e-4)
+    assert np.allclose(t.eta_polar_Li_Pas, t.eta_polar_per_Q44sq * 0.01914**2, rtol=2e-5)
+    assert np.allclose(t.polar_over_reference_Li, t.eta_polar_Li_Pas / t.reference_abs_Pas, rtol=3e-5)

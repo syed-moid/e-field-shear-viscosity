@@ -62,7 +62,7 @@ The classical xz change fails the cutoff test at every (T, v) point: the field d
 Boltzmann cutoff. The quantum weight removes most of that tail; see `field_sector_xz_validity.csv` for the window of
 each quantity. The cubic reference is a consistency limit, not the low-temperature material reference.
 
-The direct polar xz term is excluded from all η values. Its scale estimate is in `polar_xz_estimate.csv`.
+The direct polar xz term is excluded from all η values. Its scale estimate is in `polar_xz_estimate.csv`: per Q² with break-even values, and as a literature scenario with Q_eng = 0.01914 m⁴ C⁻² (engineering shear; Li et al., Phys. Rev. B 73, 184112 (2006), Eq. (7) and Table II, a model parameter; conversion in `data/literature/electrostriction.csv`). Its ratio to a reference change is a ratio of magnitudes, never a fraction of the xz loss.
 
 ## Tetragonal zero-field reference with domains
 

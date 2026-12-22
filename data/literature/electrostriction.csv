@@ -1,10 +1,17 @@
 # electrostriction.csv - electrostrictive shear coefficient of SrTiO3 for the direct polar xz estimate
 # (scripts/estimate_polar_xz.py).
-# Convention: Voigt, engineering shear. x5 = 2 x_xz = Q44 P_x P_z (x5 = h_xz, the engineering shear of this
-# repository); the tensor component is Q_1313 = Q44/4. At fixed strain the free energy contains
-# (1/2) c44 (h_xz - Q44 P_x P_z)^2, so the shear force per unit volume linear in dP_x is lambda = c44 Q44 P_z.
-# Status: no value identified from a source checked against the original. Secondary quotations in the literature
-# differ by about a factor 2, so no value is entered. The estimate is given as a function of Q44, with the value
-# that would make it equal to a reference change (break-even). Enter a value only with a checked primary reference.
+# This repository's convention: engineering shear h_xz = 2 eps_13 = Q_eng P_x P_z. At fixed strain the free energy
+# contains (1/2) c44 (h_xz - Q_eng P_x P_z)^2, so the shear force per unit volume linear in dP_x is
+# lambda = c44 Q_eng P_z.
+# Source: Y. L. Li et al., Phys. Rev. B 73, 184112 (2006), a model parameter set, not a measurement reported there.
+# Their Eq. (4) is the tensor transformation strain eps0_ij = Q_ijkl p_k p_l (summed), entering the tensor elastic energy
+# of their Eq. (3); their Eq. (7) gives the tensor shear strain eps_13 = Q44 p_1 p_3 (+ Lambda44 q_1 q_3), with Q44 the
+# Voigt label of Q_ijkl (so Q44 = 2 Q_1313). Their Table II gives Q44 = 1.065e-13 cm^4 esu^-2 in the column citing
+# their Refs. 16 (N. A. Pertsev, A. K. Tagantsev, N. Setter, Phys. Rev. B 61, R825 (2000)) and 22 (A. K. Tagantsev,
+# E. Courtens, L. Arzel, Phys. Rev. B 64, 224107 (2001)). Not attributed to Uwe and Sakudo (1976).
+# Conversion: 1 cm^4 esu^-2 = 1e-8 m^4 / (3.33564e-10 C)^2 = 8.98755e10 m^4 C^-2, so Q44 = 9.572e-3 m^4 C^-2 in
+# eps_13 = Q44 P_1 P_3; engineering value Q_eng = 2 Q44 = 0.01914 m^4 C^-2 (= 4 Q_1313).
 quantity,value,unit,convention,reference,status
-Q44,,m^4 C^-2,"Voigt, engineering shear: h_xz = Q44 P_x P_z",,not identified from a checked source
+Q44,1.065e-13,cm^4 esu^-2,"tensor shear strain: eps_13 = Q44 P_1 P_3 (Li et al. Eq. (7))","Li et al., Phys. Rev. B 73, 184112 (2006), Table II",model parameter (literature scenario)
+Q44,0.009572,m^4 C^-2,"tensor shear strain: eps_13 = Q44 P_1 P_3","converted from the row above",model parameter (literature scenario)
+Q_eng,0.01914,m^4 C^-2,"engineering shear: h_xz = 2 eps_13 = Q_eng P_x P_z","2 x the row above",model parameter (literature scenario)
