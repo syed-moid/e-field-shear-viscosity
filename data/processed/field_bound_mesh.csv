@@ -1,0 +1,28 @@
+# field_bound_mesh - produced by scripts/field_bound_mesh.py
+# High-temperature bound on the field-induced change of eta_xyxy from the finite-mesh model of the zero-field study.
+# Upper bound on the field-induced change at fixed strain derivative and linewidth, from paper 1's finite-mesh model at
+# 300 K; a field-induced change of L is not bounded by this calculation. Paper 1: S. Moid, Eur. Phys. J. B 99, 187
+# (2026); mode table data/paper1/mode_table_SrTiO3_300K_v6.csv (finite-mesh model result, eta_xyxy(300 K) =
+# 4.749411e-4 Pa s, reproduced here before use).
+# Shift: the calibrated quantum-paraelectric model (src/efshear/landau_qpe.py, central a11) gives the parallel-like
+# fractional squared-frequency shift s(E) = 6 a11 P^2/a1 at q = 0 and 300 K, the largest of the three cases. The same s
+# is applied as omega^2 -> (1 + s) omega^2 to
+#   (a) the soft manifold: rows with sector "imaginary" or "gamma_sector";
+#   (b) every mode (most generous case),
+# holding Lambda (so gamma = -Lambda/(2 omega^2) scales as 1/(1 + s)) and the linewidth Gamma fixed per mode, and eta is
+# recomputed with the production stress-correlator time (and, for reference, the occupation time). Both overstate the
+# change: the field shift is largest at q = 0 and nearly absent at the zone boundary (Jacobsen et al., Phys. Rev. B 110,
+# 054302 (2024)), and antiferrodistortive modes have no first-order polar shift. Fields 25 and 50 kV/cm are beyond the
+# measured range (extrapolated_field = true).
+# Analytic check: with classical weights (n(n+1) -> (k_B T / hbar omega)^2) and the occupation time, case (b) is exactly
+# (1 + s)^-2 - 1 = -2 s + O(s^2).
+# 250 K: paper 1 committed per-mode data only at 300 K, so the bound is not available at 250 K without new runs.
+# Reproduced eta_xyxy(300 K) = 4.749411e-04 Pa s. Soft-manifold share of eta: 0.1164.
+# Columns: rel_<case>_<kernel> = Delta eta / eta at zero field; delta_eta_*_Pas use the stress kernel (production) and eta_xyxy(300 K).
+T_K,field_kV_cm,extrapolated_field,frac_omega2_shift,rel_a_soft_stress,rel_b_all_stress,rel_b_all_stress_classical,rel_a_soft_occupation,rel_b_all_occupation,rel_b_all_occupation_classical,analytic_b_classical_occupation,exact_b_classical_occupation,delta_eta_a_soft_stress_Pas,delta_eta_b_all_stress_Pas
+300,0,False,0,0,0,0,0,0,0,-0,0,0,0
+300,3.4,False,7.94629e-05,-1.86623e-05,-0.00016152,-0.000159048,-1.83721e-05,-0.000161379,-0.000158907,-0.000158926,-0.000158907,-8.86351e-09,-7.67126e-08
+300,6.8,False,0.000317801,-7.46106e-05,-0.000645746,-0.000635865,-7.34503e-05,-0.00064518,-0.000635299,-0.000635602,-0.000635299,-3.54356e-08,-3.06691e-07
+300,9,False,0.000556613,-0.00013063,-0.00113058,-0.00111329,-0.000128599,-0.00112959,-0.0011123,-0.00111323,-0.0011123,-6.20414e-08,-5.36961e-07
+300,25,True,0.0042842,-0.000999817,-0.00865331,-0.00852119,-0.000984303,-0.00864578,-0.00851366,-0.00856841,-0.00851366,-4.74854e-07,-4.10981e-06
+300,50,True,0.0169927,-0.00389118,-0.0336779,-0.0331672,-0.00383121,-0.0336492,-0.0331384,-0.0339855,-0.0331384,-1.84808e-06,-1.5995e-05
