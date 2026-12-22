@@ -23,6 +23,14 @@ Conventions: the damping column of `STO/vogt_1995/gamma_T.csv` is the plotted γ
 full width; `data/paper1/softmode_inputs_SrTiO3.csv` stores the halved value (HWHM). The two files are independent
 digitisations of the same figure and are not interchangeable without that conversion.
 
+The zero-field study's reading is the reference wherever a damping enters a calculation. The second reading's
+difference (second/reference HWHM ratio 0.890 on average, range 0.823–1.021 over 11–298 K; computed by
+`scripts/compare_vogt_digitisations.py`, output `data/processed/vogt_digitisation_comparison.csv`) is recorded as a
+digitisation sensitivity, not as an alternative model.
+
+`STO/yamada_shirane_1969/gamma_T.csv` is ħΓ of Yamada and Shirane (1969) Fig. 6, a half width at half maximum
+(their Eq. 7, Lorentzian Γ/[(ω − ω₁)² + Γ²]).
+
 `STO/yamada_shirane_1969/omega_T.csv` also contains BaTiO₃ rows marked "schematic" (copied unchanged from the
 transport study). Any reader in `efshear` must filter `material == "SrTiO3"` explicitly.
 
