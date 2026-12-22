@@ -27,7 +27,7 @@ def ledger():
 
 
 def test_placeholders_and_literals_pass(chk, ledger):
-    text = ("# 1. Introduction\nAny 7 numbers here are not checked.\n"
+    text = ("# 2. Theory\nAny 7 numbers here are not checked.\n"
             "# 5. Results\n## 5.1 Zero field\nThe value is {{eta300}} (Fig. 3, Eq. (8), Sects. 2 and 3) [@ref1].\n"
             "At 15 K the change is {{drop}} %, i.e. it lowers eta by 34 %; $\\eta\\times10^{-3}$, $\\Gamma_{12}$, "
             "xz is {{nd}}. [[note: edited from 42 to fit]]\n# 6. Discussion\nFree 99.\n")
@@ -74,4 +74,12 @@ def test_committed_ledger_is_well_formed():
     assert [printed[f"anchor_eta_{T}K"] for T in (250, 300, 350, 400)] == ["0.325", "0.475", "0.505", "0.504"]
     assert printed["repro_eta_300K"] == "4.749411"
     for _, r in led.iterrows():
-        assert r.source_file.startswith(("data/processed/", "data/paper1/", "scripts/")), r.key
+        assert r.source_file.startswith(("data/processed/", "data/paper1/", "data/literature/", "scripts/")), r.key
+
+
+def test_default_sections_cover_abstract_introduction_conclusions(chk, ledger):
+    text = ("# Abstract\nA [001] field lowers it by 34 % at 15 K.\n# 1 Introduction\nWe find 12.\n"
+            "# 2 Theory\nFree 99.\n# 7 Conclusions\nAbout 13.\n")
+    problems = chk.check(text, ledger)
+    assert len(problems) == 2 and any("'12'" in p for p in problems) and any("'13'" in p for p in problems)
+    assert chk.check("# Results\nAlong [001] and [1-10].\n", ledger) == []
