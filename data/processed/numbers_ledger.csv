@@ -1,0 +1,223 @@
+# numbers_ledger - produced by scripts/build_numbers_ledger.py
+# One row per number the paper quotes; generated only from data/processed and data/paper1.
+# printed = the string as printed (Unicode minus); value = full precision in the stated unit before scaling.
+key,value,unit,printed,rounding,source_file,selector,producer
+anchor_eta_250K,0.0003246717,10^-3 Pa s,0.325,f3,data/paper1/eta_SrTiO3.csv,T_K == 250; eta_total_Pas,paper 1 scripts/compute_eta_SrTiO3.py
+anchor_eta_300K,0.0004749411,10^-3 Pa s,0.475,f3,data/paper1/eta_SrTiO3.csv,T_K == 300; eta_total_Pas,paper 1 scripts/compute_eta_SrTiO3.py
+anchor_eta_350K,0.0005048545,10^-3 Pa s,0.505,f3,data/paper1/eta_SrTiO3.csv,T_K == 350; eta_total_Pas,paper 1 scripts/compute_eta_SrTiO3.py
+anchor_eta_400K,0.000503847,10^-3 Pa s,0.504,f3,data/paper1/eta_SrTiO3.csv,T_K == 400; eta_total_Pas,paper 1 scripts/compute_eta_SrTiO3.py
+repro_eta_300K,0.0004749411041,10^-4 Pa s,4.749411,f6,data/paper1/mode_table_SrTiO3_300K_v6.csv,all rows; efshear.paper1_modes.total_viscosity,efshear.paper1_modes
+share_gamma_triplet,0.00261948,%,0.26,pct2,data/processed/sector_weights_300K.csv,sector_column gamma_sector; share,scripts/sector_weights_300K.py
+share_band_100_150,0.7619681,%,76,pct0,data/processed/sector_weights_300K.csv,omega_r_band_cm1 [100-110) ... [140-150); share summed,scripts/sector_weights_300K.py
+share_soft_manifold,0.11638848,%,11.6,pct1,data/processed/sector_weights_300K.csv,sector_column gamma_sector + imaginary; share,scripts/sector_weights_300K.py
+T1,103.251,K,103.3,f1,data/processed/landau_qpe_calibration.csv,T1_K; value,scripts/calibrate_landau_qpe.py
+T1_err,2.92838,K,2.9,f1,data/processed/landau_qpe_calibration.csv,T1_K; error,scripts/calibrate_landau_qpe.py
+T0,47.9502,K,47.95,f2,data/processed/landau_qpe_calibration.csv,T0_K; value,scripts/calibrate_landau_qpe.py
+T0_err,1.4566,K,1.46,f2,data/processed/landau_qpe_calibration.csv,T0_K; error,scripts/calibrate_landau_qpe.py
+a11_TASP,2765900000,10^9 J m^5 C^-4,2.77,f2,data/processed/landau_qpe_calibration.csv,a11_SI; value,scripts/calibrate_landau_qpe.py
+a11_TASP_err,212876000,10^9 J m^5 C^-4,0.21,f2,data/processed/landau_qpe_calibration.csv,a11_SI; error,scripts/calibrate_landau_qpe.py
+a11_EIGER,661471000,10^9 J m^5 C^-4,0.66,f2,data/processed/landau_qpe_calibration.csv,a11_EIGER_SI; value,scripts/calibrate_landau_qpe.py
+a11_EIGER_err,76587700,10^9 J m^5 C^-4,0.08,f2,data/processed/landau_qpe_calibration.csv,a11_EIGER_SI; error,scripts/calibrate_landau_qpe.py
+a11_ratio,4.18144,1,4.2,f1,data/processed/landau_qpe_calibration.csv,a11_TASP_over_EIGER; value,scripts/calibrate_landau_qpe.py
+a11_ratio_err,0.581347,1,0.6,f1,data/processed/landau_qpe_calibration.csv,a11_TASP_over_EIGER; error,scripts/calibrate_landau_qpe.py
+T1_half_minus_T0,3.67516,K,3.68,f2,data/processed/landau_qpe_calibration.csv,T1_half_minus_T0_K,scripts/calibrate_landau_qpe.py
+a11_Bai,1700000000,10^9 J m^5 C^-4,1.70,f2,data/processed/landau_qpe_calibration.csv,a11_Bai,scripts/calibrate_landau_qpe.py
+a11_TASP_zero_minus,1.05789e+10,10^9 J m^5 C^-4,10.6,f1,data/processed/landau_qpe_calibration.csv,a11_if_delta0_minus_1sigma,scripts/calibrate_landau_qpe.py
+a11_TASP_zero_plus,962821000,10^9 J m^5 C^-4,0.96,f2,data/processed/landau_qpe_calibration.csv,a11_if_delta0_plus_1sigma,scripts/calibrate_landau_qpe.py
+ys_ratio_min_ge60K,0.925259,1,0.93,f2,data/processed/landau_qpe_checks.csv,"Yamada-Shirane rows, T_K >= 60; min model_over_measured",scripts/calibrate_landau_qpe.py
+ys_ratio_max_ge60K,1.04549,1,1.05,f2,data/processed/landau_qpe_checks.csv,"Yamada-Shirane rows, T_K >= 60; max model_over_measured",scripts/calibrate_landau_qpe.py
+ys_ratio_min_le24K,0.701053,1,0.70,f2,data/processed/landau_qpe_checks.csv,"Yamada-Shirane rows, T_K <= 24; min",scripts/calibrate_landau_qpe.py
+ys_ratio_max_le24K,0.797632,1,0.80,f2,data/processed/landau_qpe_checks.csv,"Yamada-Shirane rows, T_K <= 24; max",scripts/calibrate_landau_qpe.py
+D_jacobsen,2.73945,Angstrom,2.74,f2,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; D_A,scripts/fit_zero_field_dispersion.py
+D_jacobsen_err,0.128884,Angstrom,0.13,f2,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; D_err_A,scripts/fit_zero_field_dispersion.py
+CD_jacobsen,56.7358,meV Angstrom,56.7,f1,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; C_D_meV_A,scripts/fit_zero_field_dispersion.py
+CD_ys_100,43.277,meV Angstrom,43.3,f1,data/processed/zero_field_dispersion_fits.csv,Yamada-Shirane q_100 linear_limit; C_D_meV_A,scripts/fit_zero_field_dispersion.py
+CD_ys_100_err,1.23393,meV Angstrom,1.2,f1,data/processed/zero_field_dispersion_fits.csv,Yamada-Shirane q_100 linear_limit; err,scripts/fit_zero_field_dispersion.py
+D_ys_100_Ctasp,2.12429,Angstrom,2.12,f2,data/processed/zero_field_dispersion_fits.csv,Yamada-Shirane q_100 C_fixed TASP; D_A,scripts/fit_zero_field_dispersion.py
+D_ys_100_Ctasp_err,0.0720088,Angstrom,0.07,f2,data/processed/zero_field_dispersion_fits.csv,Yamada-Shirane q_100 C_fixed TASP; D_err_A,scripts/fit_zero_field_dispersion.py
+v_J,8619.69,km/s,8.6,f1,data/processed/field_sector_xy.csv,v_source == Jacobsen_D_central; v_m_s,scripts/field_sector_xy.py
+v_YS,6574.93,km/s,6.6,f1,data/processed/field_sector_xy.csv,v_source == Yamada_Shirane_100; v_m_s,scripts/field_sector_xy.py
+xy_valid_Tmax_J,40,K,40,f0,data/processed/field_sector_xy.csv,v_source == Jacobsen_D_central; max T_K with valid,scripts/field_sector_xy.py
+xy_spread_15K_J,0.00211628,%,0.2,pct1,data/processed/field_sector_xy.csv,"v_source == Jacobsen_D_central, T_K == 15; point_spread",scripts/field_sector_xy.py
+xy_spread_20K_J,0.00635771,%,0.6,pct1,data/processed/field_sector_xy.csv,"v_source == Jacobsen_D_central, T_K == 20; point_spread",scripts/field_sector_xy.py
+xy_spread_25K_J,0.0125545,%,1.3,pct1,data/processed/field_sector_xy.csv,"v_source == Jacobsen_D_central, T_K == 25; point_spread",scripts/field_sector_xy.py
+xy_spread_30K_J,0.0203335,%,2.0,pct1,data/processed/field_sector_xy.csv,"v_source == Jacobsen_D_central, T_K == 30; point_spread",scripts/field_sector_xy.py
+xy_spread_40K_J,0.0389736,%,3.9,pct1,data/processed/field_sector_xy.csv,"v_source == Jacobsen_D_central, T_K == 40; point_spread",scripts/field_sector_xy.py
+xy_spread_50K_J,0.0613718,%,6.1,pct1,data/processed/field_sector_xy.csv,"v_source == Jacobsen_D_central, T_K == 50; point_spread",scripts/field_sector_xy.py
+xy_15K_J_3p4_landau,-0.339916,%,−34,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 15, field 3.4, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_3p4_parallel,-0.823995,%,−82,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 15, field 3.4, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_6p8_landau,-0.493622,%,−49,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 15, field 6.8, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_6p8_parallel,-0.932841,%,−93,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 15, field 6.8, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_9_landau,-0.555427,%,−56,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 15, field 9.0, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_9_landau_a11_zero_minus,-0.693088,%,−69,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_15K_J_9_landau_a11_zero_plus,-0.438342,%,−44,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_15K_J_9_landau_a11_EIGER,-0.396495,%,−40,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_15K_J_9_parallel,-0.874805,%,−87,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 15, field 9.0, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_9_parallel_a11_zero_minus,-0.874939,%,−87,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_15K_J_9_parallel_a11_zero_plus,-0.874676,%,−87,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_15K_J_9_parallel_a11_EIGER,-0.87463,%,−87,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_15K_J_9_parallel_parallel_model,-0.952416,%,−95,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_parallel_model,scripts/field_sector_xy.py
+xy_20K_J_3p4_landau,-0.27829,%,−28,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 20, field 3.4, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_3p4_parallel,-0.749731,%,−75,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 20, field 3.4, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_6p8_landau,-0.421153,%,−42,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 20, field 6.8, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_6p8_parallel,-0.887245,%,−89,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 20, field 6.8, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_9_landau,-0.480773,%,−48,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 20, field 9.0, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_9_landau_a11_zero_minus,-0.618867,%,−62,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_20K_J_9_landau_a11_zero_plus,-0.368907,%,−37,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_20K_J_9_landau_a11_EIGER,-0.330006,%,−33,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_20K_J_9_parallel,-0.812474,%,−81,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 20, field 9.0, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_9_parallel_a11_zero_minus,-0.813383,%,−81,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_20K_J_9_parallel_a11_zero_plus,-0.811625,%,−81,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_20K_J_9_parallel_a11_EIGER,-0.811332,%,−81,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_20K_J_9_parallel_parallel_model,-0.91497,%,−91,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_parallel_model,scripts/field_sector_xy.py
+xy_25K_J_3p4_landau,-0.209348,%,−21,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 25, field 3.4, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_3p4_parallel,-0.654695,%,−65,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 25, field 3.4, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_6p8_landau,-0.341501,%,−34,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 25, field 6.8, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_6p8_parallel,-0.830004,%,−83,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 25, field 6.8, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_9_landau,-0.3994,%,−40,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 25, field 9.0, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_9_landau_a11_zero_minus,-0.539358,%,−54,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_25K_J_9_landau_a11_zero_plus,-0.292043,%,−29,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_25K_J_9_landau_a11_EIGER,-0.256036,%,−26,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_25K_J_9_parallel,-0.734922,%,−73,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 25, field 9.0, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_9_parallel_a11_zero_minus,-0.737965,%,−74,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_25K_J_9_parallel_a11_zero_plus,-0.73229,%,−73,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_25K_J_9_parallel_a11_EIGER,-0.7315,%,−73,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_25K_J_9_parallel_parallel_model,-0.867633,%,−87,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_parallel_model,scripts/field_sector_xy.py
+xy_30K_J_3p4_landau,-0.143396,%,−14,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 30, field 3.4, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_3p4_parallel,-0.532437,%,−53,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 30, field 3.4, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_6p8_landau,-0.260765,%,−26,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 30, field 6.8, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_6p8_parallel,-0.755479,%,−76,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 30, field 6.8, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_9_landau,-0.315588,%,−32,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 30, field 9.0, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_9_landau_a11_zero_minus,-0.455083,%,−46,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_30K_J_9_landau_a11_zero_plus,-0.215449,%,−22,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_30K_J_9_landau_a11_EIGER,-0.183447,%,−18,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_30K_J_9_parallel,-0.633842,%,−63,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 30, field 9.0, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_9_parallel_a11_zero_minus,-0.64084,%,−64,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_30K_J_9_parallel_a11_zero_plus,-0.628848,%,−63,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_30K_J_9_parallel_a11_EIGER,-0.627947,%,−63,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_30K_J_9_parallel_parallel_model,-0.805943,%,−81,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_parallel_model,scripts/field_sector_xy.py
+xy_40K_J_3p4_landau,-0.0560552,%,−6,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 40, field 3.4, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_3p4_parallel,-0.261565,%,−26,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 40, field 3.4, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_6p8_landau,-0.134108,%,−13,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 40, field 6.8, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_6p8_parallel,-0.561056,%,−56,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 40, field 6.8, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_9_landau,-0.177496,%,−18,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 40, field 9.0, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_9_landau_a11_zero_minus,-0.302924,%,−30,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_40K_J_9_landau_a11_zero_plus,-0.1013,%,−10,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_40K_J_9_landau_a11_EIGER,-0.0800548,%,−8,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_40K_J_9_parallel,-0.365251,%,−37,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T_K == 40, field 9.0, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_9_parallel_a11_zero_minus,-0.381128,%,−38,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_40K_J_9_parallel_a11_zero_plus,-0.369043,%,−37,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_40K_J_9_parallel_a11_EIGER,-0.378664,%,−38,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_40K_J_9_parallel_parallel_model,-0.640573,%,−64,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_parallel_model,scripts/field_sector_xy.py
+xy_valid_Tmax_YS,25,K,25,f0,data/processed/field_sector_xy.csv,v_source == Yamada_Shirane_100; max T_K with valid,scripts/field_sector_xy.py
+xy_spread_15K_YS,0.0112783,%,1.1,pct1,data/processed/field_sector_xy.csv,"v_source == Yamada_Shirane_100, T_K == 15; point_spread",scripts/field_sector_xy.py
+xy_spread_20K_YS,0.0241224,%,2.4,pct1,data/processed/field_sector_xy.csv,"v_source == Yamada_Shirane_100, T_K == 20; point_spread",scripts/field_sector_xy.py
+xy_spread_25K_YS,0.0393131,%,3.9,pct1,data/processed/field_sector_xy.csv,"v_source == Yamada_Shirane_100, T_K == 25; point_spread",scripts/field_sector_xy.py
+xy_spread_30K_YS,0.0565542,%,5.7,pct1,data/processed/field_sector_xy.csv,"v_source == Yamada_Shirane_100, T_K == 30; point_spread",scripts/field_sector_xy.py
+xy_spread_40K_YS,0.0949099,%,9.5,pct1,data/processed/field_sector_xy.csv,"v_source == Yamada_Shirane_100, T_K == 40; point_spread",scripts/field_sector_xy.py
+xy_spread_50K_YS,0.138905,%,13.9,pct1,data/processed/field_sector_xy.csv,"v_source == Yamada_Shirane_100, T_K == 50; point_spread",scripts/field_sector_xy.py
+xy_15K_YS_3p4_landau,-0.343612,%,−34,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 15, field 3.4, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_3p4_parallel,-0.830006,%,−83,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 15, field 3.4, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_6p8_landau,-0.49868,%,−50,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 15, field 6.8, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_6p8_parallel,-0.937161,%,−94,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 15, field 6.8, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_9_landau,-0.560935,%,−56,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 15, field 9.0, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_9_landau_a11_zero_minus,-0.699262,%,−70,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_15K_YS_9_landau_a11_zero_plus,-0.442944,%,−44,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_15K_YS_9_landau_a11_EIGER,-0.400725,%,−40,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_15K_YS_9_parallel,-0.880322,%,−88,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 15, field 9.0, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_9_parallel_a11_zero_minus,-0.880454,%,−88,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_15K_YS_9_parallel_a11_zero_plus,-0.880195,%,−88,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_15K_YS_9_parallel_a11_EIGER,-0.88015,%,−88,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_15K_YS_9_parallel_parallel_model,-0.956053,%,−96,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_parallel_model,scripts/field_sector_xy.py
+xy_20K_YS_3p4_landau,-0.284927,%,−28,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 20, field 3.4, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_3p4_parallel,-0.762684,%,−76,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 20, field 3.4, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_6p8_landau,-0.430697,%,−43,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 20, field 6.8, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_6p8_parallel,-0.897782,%,−90,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 20, field 6.8, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_9_landau,-0.491366,%,−49,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 20, field 9.0, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_9_landau_a11_zero_minus,-0.631314,%,−63,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_20K_YS_9_landau_a11_zero_plus,-0.377444,%,−38,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_20K_YS_9_landau_a11_EIGER,-0.337749,%,−34,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_20K_YS_9_parallel,-0.824889,%,−82,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 20, field 9.0, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_9_parallel_a11_zero_minus,-0.825784,%,−83,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_20K_YS_9_parallel_a11_zero_plus,-0.824052,%,−82,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_20K_YS_9_parallel_a11_EIGER,-0.823763,%,−82,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_20K_YS_9_parallel_parallel_model,-0.924248,%,−92,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_parallel_model,scripts/field_sector_xy.py
+xy_25K_YS_3p4_landau,-0.217531,%,−22,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 25, field 3.4, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_3p4_parallel,-0.674501,%,−67,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 25, field 3.4, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_6p8_landau,-0.35426,%,−35,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 25, field 6.8, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_6p8_parallel,-0.848097,%,−85,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 25, field 6.8, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_9_landau,-0.413953,%,−41,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 25, field 9.0, case landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_9_landau_a11_zero_minus,-0.557472,%,−56,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_25K_YS_9_landau_a11_zero_plus,-0.30316,%,−30,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_25K_YS_9_landau_a11_EIGER,-0.265902,%,−27,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_25K_YS_9_parallel,-0.754825,%,−75,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_100, T_K == 25, field 9.0, case parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_9_parallel_a11_zero_minus,-0.757848,%,−76,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_25K_YS_9_parallel_a11_zero_plus,-0.752209,%,−75,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_25K_YS_9_parallel_a11_EIGER,-0.751423,%,−75,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_25K_YS_9_parallel_parallel_model,-0.884101,%,−88,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_parallel_model,scripts/field_sector_xy.py
+xy_2K_scenario_J_3p4_landau,-0.881008,%,−88,pct0,data/processed/field_sector_xy_2K_scenario.csv,"stress, Jacobsen, landau, 3.4 kV/cm; delta_eta_rel",scripts/field_sector_xy.py
+xz_n_valid_points,0,1,0,f0,data/processed/field_sector_xz.csv,"number of valid (T, v) points",scripts/field_sector_xz.py
+xz_spread_min,0.121136,%,12,pct0,data/processed/field_sector_xz.csv,"min point_spread over (T, v)",scripts/field_sector_xz.py
+xz_spread_max,0.313625,%,31,pct0,data/processed/field_sector_xz.csv,"max point_spread over (T, v)",scripts/field_sector_xz.py
+xz_15K_J_3p4_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_15K_J_3p4_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_J_3p4_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_J_3p4_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_15K_YS_3p4_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_15K_YS_3p4_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_YS_3p4_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_YS_3p4_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_15K_J_6p8_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_15K_J_6p8_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_J_6p8_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_J_6p8_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_15K_YS_6p8_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_15K_YS_6p8_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_YS_6p8_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_YS_6p8_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_15K_J_9_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_15K_J_9_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_J_9_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_J_9_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_15K_YS_9_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_15K_YS_9_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_YS_9_landau,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+xz_40K_YS_9_parallel,,%,not determined,text,data/processed/field_sector_xz.csv,valid == False,scripts/field_sector_xz.py
+q_ratio_min,0.71764,1,0.72,f2,data/processed/field_sector_xz.csv,q_ratio_valid rows; min q_ratio,scripts/field_sector_xz.py
+q_ratio_max,0.937249,1,0.94,f2,data/processed/field_sector_xz.csv,q_ratio_valid rows; max q_ratio,scripts/field_sector_xz.py
+q_ratio_n_flagged,5,1,5,f0,data/processed/field_sector_xz.csv,q_ratio_valid rows; classical_flag,scripts/field_sector_xz.py
+bound_a_9,-0.00013063,%,−0.013,f3,data/processed/field_bound_mesh.csv,field 9.0; rel_a_soft_stress,scripts/field_bound_mesh.py
+bound_b_9,-0.00113058,%,−0.11,f2,data/processed/field_bound_mesh.csv,field 9.0; rel_b_all_stress,scripts/field_bound_mesh.py
+bound_s_9,0.000556613,1,0.00056,g2,data/processed/field_bound_mesh.csv,field 9.0; frac_omega2_shift,scripts/field_bound_mesh.py
+bound_a_50,-0.00389118,%,−0.39,f2,data/processed/field_bound_mesh.csv,field 50.0; rel_a_soft_stress,scripts/field_bound_mesh.py
+bound_b_50,-0.0336779,%,−3.4,f1,data/processed/field_bound_mesh.csv,field 50.0; rel_b_all_stress,scripts/field_bound_mesh.py
+bound_s_50,0.0169927,1,0.017,g2,data/processed/field_bound_mesh.csv,field 50.0; frac_omega2_shift,scripts/field_bound_mesh.py
+bound_b_9_Pas,-5.36961e-07,10^-7 Pa s,−5.4,f1,data/processed/field_bound_mesh.csv,field 9; delta_eta_b_all_stress_Pas,scripts/field_bound_mesh.py
+polar_breakeven_lowT_min,0.0342318,m^4 C^-2,0.034,f3,data/processed/polar_xz_estimate.csv,"T_K < 300, landau; min breakeven_Q44_m4_C2",scripts/estimate_polar_xz.py
+polar_breakeven_lowT_max,0.0436719,m^4 C^-2,0.044,f3,data/processed/polar_xz_estimate.csv,"T_K < 300, landau; max breakeven_Q44_m4_C2",scripts/estimate_polar_xz.py
+polar_breakeven_300K_a,0.127269,m^4 C^-2,0.13,f2,data/processed/polar_xz_estimate.csv,"300 K, landau, 9 kV/cm, reference (a)",scripts/estimate_polar_xz.py
+polar_breakeven_300K_b,0.374416,m^4 C^-2,0.37,f2,data/processed/polar_xz_estimate.csv,"300 K, landau, 9 kV/cm, reference (b)",scripts/estimate_polar_xz.py
+c44,1.23499e+11,GPa,123.5,f1,data/processed/polar_xz_estimate.csv,c44_Pa,scripts/estimate_polar_xz.py
+sym_remainder_min,0.0007965095491,%,0.08,pct2,data/paper1/mode_table_SrTiO3_300K_v6.csv,"Gamma triplets, constructions B and C; min remainder",scripts/symmetry_control_paper1.py (gamma_triplets)
+sym_remainder_max,0.007841171023,%,0.78,pct2,data/paper1/mode_table_SrTiO3_300K_v6.csv,"Gamma triplets, constructions B and C; max remainder",scripts/symmetry_control_paper1.py (gamma_triplets)
+grid_E_3p4,3.4,kV/cm,3.4,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_4p5,4.5,kV/cm,4.5,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_6p8,6.8,kV/cm,6.8,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_9,9,kV/cm,9.0,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_25,25,kV/cm,25,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_E_50,50,kV/cm,50,g2,scripts/field_sector_xy.py,FIELDS (grid value),scripts/field_sector_xy.py
+grid_T_2,2,K,2,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
+grid_T_15,15,K,15,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
+grid_T_20,20,K,20,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
+grid_T_25,25,K,25,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
+grid_T_30,30,K,30,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
+grid_T_40,40,K,40,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
+grid_T_50,50,K,50,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
+grid_T_105,105,K,105,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
+grid_T_250,250,K,250,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
+grid_T_300,300,K,300,f0,scripts/field_sector_xy.py,TEMPERATURES (grid value),scripts/field_sector_xy.py
+grid_band_lo,100,cm^-1,100,f0,scripts/sector_weights_300K.py,EDGES (band edge),scripts/sector_weights_300K.py
+grid_band_hi,150,cm^-1,150,f0,scripts/sector_weights_300K.py,EDGES (band edge),scripts/sector_weights_300K.py
+grid_q_ratio_lo,0.8,1,0.8,f1,scripts/field_sector_xz.py,Q_RATIO_BAND[0],scripts/field_sector_xz.py
+grid_q_ratio_hi,1.25,1,1.25,f2,scripts/field_sector_xz.py,Q_RATIO_BAND[1],scripts/field_sector_xz.py
+grid_validity_threshold,0.05,%,5,pct0,scripts/field_sector_xy.py,VALID_SPREAD,scripts/field_sector_xy.py
