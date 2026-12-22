@@ -1,0 +1,15 @@
+source,panel,axis,ticks,residual_frac_span,label_source,glyph_signature,points
+arXiv,5(a),x,5,3.06e-06,glyph outlines; values read from render,21 22 14 27 33,6
+arXiv,5(a),y,4,6.15e-06,glyph outlines; values read from render,21 22 14 27,6
+arXiv,5(b),x,5,5.11e-06,glyph outlines; values read from render,21 22 14 27 33,6
+arXiv,5(b),y,5,1.22e-05,glyph outlines; values read from render,28 51 43 43,6
+arXiv,4,x,3,2.78e-16,text,,32
+arXiv,4,y,4,2.37e-16,text,,32
+arXiv,4,"x upper (H,H,2)",3,,none (0 labels),tick positions equal lower axis,0
+published,5(a),x,5,2.48e-06,glyph outlines; values read from render,21 22 14 27 33,6
+published,5(a),y,4,4.98e-06,glyph outlines; values read from render,21 22 14 27,6
+published,5(b),x,5,5.79e-06,glyph outlines; values read from render,21 22 14 27 33,6
+published,5(b),y,5,7.43e-06,glyph outlines; values read from render,28 51 43 43,6
+published,4,x,3,4.33e-06,text,,32
+published,4,y,4,4.74e-16,text,,32
+published,4,"x upper (H,H,2)",3,,none (0 labels),tick positions equal lower axis,0

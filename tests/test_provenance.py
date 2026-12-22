@@ -13,7 +13,7 @@ COLUMNS = [
     "path", "source_repo", "source_tag", "source_commit", "source_path",
     "sha256", "bytes", "units_note", "role", "status",
 ]
-STATUSES = {"unchanged copy", "template"}
+STATUSES = {"unchanged copy", "template", "extracted"}
 ROLES = {"zero-field anchor", "mode data", "control", "external measurement", "model input", "documentation"}
 
 

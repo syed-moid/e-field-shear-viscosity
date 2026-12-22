@@ -26,3 +26,8 @@ module-name = ["efshear", "latvisc"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[dependency-groups]
+extract = [
+    "pymupdf>=2.3",
+]

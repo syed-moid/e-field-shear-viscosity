@@ -65,12 +65,18 @@ def _row(source, direction, kind, fixed, fit, n):
     }
 
 
+def _zero(frame):
+    """Zero-field rows: by the nominal field where the file has it (the plotted zero is not exactly 0)."""
+    column = "field_nominal_kV_cm" if "field_nominal_kV_cm" in frame else "field_kV_cm"
+    return np.isclose(frame[column].astype(float), 0.0)
+
+
 def main():
     ys = pd.read_csv(YS)
     ys = ys[(ys["material"] == "SrTiO3") & (ys["T_K"] == 4)]
     rows = []
     jac_c = _data_rows(JAC / "fig5b_C_vs_field.csv")
-    jac_c0 = jac_c[jac_c["field_kV_cm"] == 0] if len(jac_c) else jac_c
+    jac_c0 = jac_c[_zero(jac_c)] if len(jac_c) else jac_c
     for direction in ("q_100_e_010", "q_110_e_1-10"):
         series = ys[ys["condition_direction"] == direction].sort_values("q_inv_angstrom")
         delta = float(series.loc[series["q_inv_angstrom"] == 0, "omega_meV"].iloc[0])
@@ -98,12 +104,17 @@ def main():
             q = q_rlu_to_inv_angstrom(group["q_rlu"].to_numpy(float), direction)
             points = np.column_stack([q, group["energy_meV"].to_numpy(float)])
             instrument = "TASP" if direction == "H0_2" else "EIGER"
-            match = gaps[(gaps["field_kV_cm"] == 0) & gaps["instrument"].astype(str).str.startswith(instrument)] \
+            match = gaps[_zero(gaps) & gaps["instrument"].astype(str).str.startswith(instrument)] \
                 if len(gaps) else gaps
             fix = {"delta": float(match["delta_meV"].iloc[0])} if len(match) == 1 else None
+            source = "Jacobsen 2024 Fig. 4 points, 2 K"
             fit = fit_dispersion(points, fix=fix)
-            rows.append(_row("Jacobsen 2024 Fig. 4, 2 K", direction, "free", "delta" if fix else "none", fit,
-                             len(points)))
+            rows.append(_row(source, direction, "free", "delta" if fix else "none", fit, len(points)))
+            same = jac_c0[jac_c0["instrument"].astype(str).str.startswith(instrument)] if len(jac_c0) else jac_c0
+            if fix and len(same) == 1:
+                fit = fit_dispersion(points, fix={**fix, "C": float(same["C_meV"].iloc[0])})
+                rows.append(_row(source, direction, "C_fixed", f"delta; C = Fig. 5(b) 0 kV/cm {instrument}", fit,
+                                 len(points)))
     else:
         print("Jacobsen Fig. 4 is still a template: Jacobsen zero-field fit skipped")
 

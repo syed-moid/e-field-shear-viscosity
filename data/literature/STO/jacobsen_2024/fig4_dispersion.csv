@@ -1,5 +1,39 @@
 # Jacobsen et al., Phys. Rev. B 110, 054302 (2024), Fig. 4: TO dispersion, polarisation parallel to E, T = 2 K (points only).
+# Read from the vector drawing of the arXiv figure file by scripts/extract_jacobsen_vector.py;
+# verified_against_published: same extraction on the published PDF (README.md).
 # Points are approximate peak positions from two-Gaussian fits (figure caption), not the global-fit curves.
-# direction: H0_2 = (H,0,2), lower axis (0, 3.4, 6.8 kV/cm, TASP); HH_2 = (H,H,2), upper axis (9 kV/cm, EIGER). q_rlu = signed H.
-# q_err_rlu: half length of the horizontal error bar (blank if none). Digitisation details in README.md.
-field_kV_cm,direction,q_rlu,energy_meV,q_err_rlu,note
+# direction: H0_2 = (H,0,2) (0, 3.4, 6.8 kV/cm, TASP); HH_2 = (H,H,2) (9 kV/cm, EIGER), read on the
+# lower-axis scale because the upper axis is unlabelled (see note). q_err_rlu: half length of the error bar.
+field_kV_cm,direction,q_rlu,energy_meV,q_err_rlu,note,method,verified_against_published
+0,H0_2,-0.0241084,3.99981,0.00489402,,vector_extraction,vector_match
+0,H0_2,0.0346643,3.99981,0.00598633,,vector_extraction,vector_match
+0,H0_2,-0.0363224,5.00026,0.00257882,,vector_extraction,vector_match
+0,H0_2,0.0412461,5.00026,0.00370639,,vector_extraction,vector_match
+0,H0_2,-0.0517339,6.00046,0.00215997,,vector_extraction,vector_match
+0,H0_2,0.048526,6.00046,0.00401422,,vector_extraction,vector_match
+0,H0_2,-0.0666972,6.99946,0.00283378,,vector_extraction,vector_match
+0,H0_2,0.0824452,6.99946,0.00820588,,vector_extraction,vector_match
+0,H0_2,-0.0804589,8.00039,0.00204096,,vector_extraction,vector_match
+0,H0_2,0.0923256,8.00039,0.0032424,,vector_extraction,vector_match
+3.4,H0_2,-0.0400578,6.00036,0.00307144,,vector_extraction,vector_match
+3.4,H0_2,0.0460186,6.00036,0.00363338,,vector_extraction,vector_match
+3.4,H0_2,-0.0636058,6.99948,0.00262836,,vector_extraction,vector_match
+3.4,H0_2,0.072885,6.99948,0.00250236,,vector_extraction,vector_match
+3.4,H0_2,-0.075207,8.00023,0.00246551,,vector_extraction,vector_match
+3.4,H0_2,0.0856217,8.00023,0.00375305,,vector_extraction,vector_match
+6.8,H0_2,-0.0365438,6.00012,0.0035332,,vector_extraction,vector_match
+6.8,H0_2,0.0264503,6.00012,0.0090878,,vector_extraction,vector_match
+6.8,H0_2,-0.0543558,6.99955,0.00266055,,vector_extraction,vector_match
+6.8,H0_2,0.0657943,6.99955,0.00381512,,vector_extraction,vector_match
+6.8,H0_2,-0.0684697,8.00005,0.00682591,,vector_extraction,vector_match
+6.8,H0_2,0.0739751,8.00005,0.0135288,,vector_extraction,vector_match
+9,HH_2,-0.0852042,9.00151,0.0292765,"upper (H,H,2) axis has ticks at the lower-axis positions but no labels; q_rlu is the reading on the lower (H,0,2) axis scale; the (H,H,2) scale is not stated in the figure",vector_extraction,vector_match
+9,HH_2,0.07802,9.00151,0.0129913,"upper (H,H,2) axis has ticks at the lower-axis positions but no labels; q_rlu is the reading on the lower (H,0,2) axis scale; the (H,H,2) scale is not stated in the figure",vector_extraction,vector_match
+9,HH_2,-0.108949,9.99625,0.0134308,"upper (H,H,2) axis has ticks at the lower-axis positions but no labels; q_rlu is the reading on the lower (H,0,2) axis scale; the (H,H,2) scale is not stated in the figure",vector_extraction,vector_match
+9,HH_2,0.0908058,9.99625,0.00324235,"upper (H,H,2) axis has ticks at the lower-axis positions but no labels; q_rlu is the reading on the lower (H,0,2) axis scale; the (H,H,2) scale is not stated in the figure",vector_extraction,vector_match
+9,HH_2,-0.0960511,9.99811,0.00915273,"upper (H,H,2) axis has ticks at the lower-axis positions but no labels; q_rlu is the reading on the lower (H,0,2) axis scale; the (H,H,2) scale is not stated in the figure",vector_extraction,vector_match
+9,HH_2,0.0843062,9.99811,0.00294465,"upper (H,H,2) axis has ticks at the lower-axis positions but no labels; q_rlu is the reading on the lower (H,0,2) axis scale; the (H,H,2) scale is not stated in the figure",vector_extraction,vector_match
+9,HH_2,-0.122175,11.9966,0.00293651,"upper (H,H,2) axis has ticks at the lower-axis positions but no labels; q_rlu is the reading on the lower (H,0,2) axis scale; the (H,H,2) scale is not stated in the figure",vector_extraction,vector_match
+9,HH_2,0.116469,11.9966,0.0018352,"upper (H,H,2) axis has ticks at the lower-axis positions but no labels; q_rlu is the reading on the lower (H,0,2) axis scale; the (H,H,2) scale is not stated in the figure",vector_extraction,vector_match
+9,HH_2,-0.163517,14.001,0.00249612,"upper (H,H,2) axis has ticks at the lower-axis positions but no labels; q_rlu is the reading on the lower (H,0,2) axis scale; the (H,H,2) scale is not stated in the figure",vector_extraction,vector_match
+9,HH_2,0.154548,14.001,0.00140681,"upper (H,H,2) axis has ticks at the lower-axis positions but no labels; q_rlu is the reading on the lower (H,0,2) axis scale; the (H,H,2) scale is not stated in the figure",vector_extraction,vector_match

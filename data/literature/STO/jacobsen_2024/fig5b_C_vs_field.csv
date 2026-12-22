@@ -1,4 +1,12 @@
 # Jacobsen et al., Phys. Rev. B 110, 054302 (2024), Fig. 5(b): dispersion amplitude C of Eq. (2) vs [001] field, T = 2 K.
-# Digitised with WebPlotDigitizer; see README.md in this folder for tool version, calibration, reader and date.
-# C_err_meV: half length of the plotted error bar (blank if hidden by the marker). instrument: TASP or EIGER (README mapping).
-field_kV_cm,C_meV,C_err_meV,instrument,note
+# Read from the vector drawing of the arXiv figure file by scripts/extract_jacobsen_vector.py;
+# verified_against_published: same extraction on the published PDF (README.md).
+# field_kV_cm: plotted abscissa (V/d); field_nominal_kV_cm: value named in the text.
+# C_err_meV: half length of the plotted error bar. instrument: README mapping; zero-field rows inferred (see note).
+field_kV_cm,field_nominal_kV_cm,C_meV,C_err_meV,instrument,note,method,verified_against_published
+1.6328e-05,0,19.3473,0.592033,EIGER,"EIGER? zero-field instrument inferred, not stated: the connecting line of Fig. 5(b) starts at this point as the line of Fig. 5(a) starts at the inferred TASP point; see also data/processed/jacobsen_fig4_curve_fits.csv",vector_extraction,vector_match
+1.6328e-05,0,20.7106,0.782493,TASP,"TASP? zero-field instrument inferred, not stated: the connecting line of Fig. 5(b) starts at this point as the line of Fig. 5(a) starts at the inferred TASP point; see also data/processed/jacobsen_fig4_curve_fits.csv; upper half of error bar clipped at axis frame; error from the lower half",vector_extraction,vector_match
+3.40911,3.4,19.638,0.621549,TASP,,vector_extraction,vector_match
+4.54552,4.5,17.9387,0.146737,EIGER,,vector_extraction,vector_match
+6.8182,6.8,18.1966,0.437659,TASP,,vector_extraction,vector_match
+9.0909,9,17.5765,0.28287,EIGER,,vector_extraction,vector_match

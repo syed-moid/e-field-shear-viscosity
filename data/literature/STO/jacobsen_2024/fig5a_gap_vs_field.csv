@@ -1,4 +1,12 @@
 # Jacobsen et al., Phys. Rev. B 110, 054302 (2024), Fig. 5(a): TO gap Delta (polarisation parallel to E) vs [001] field, T = 2 K.
-# Digitised with WebPlotDigitizer; see README.md in this folder for tool version, calibration, reader and date.
-# delta_err_meV: half length of the plotted error bar (blank if hidden by the marker). instrument: TASP or EIGER (README mapping).
-field_kV_cm,delta_meV,delta_err_meV,instrument,note
+# Read from the vector drawing of the arXiv figure file by scripts/extract_jacobsen_vector.py;
+# verified_against_published: same extraction on the published PDF (README.md).
+# field_kV_cm: plotted abscissa (V/d); field_nominal_kV_cm: value named in the text.
+# delta_err_meV: half length of the plotted error bar. instrument: README mapping; zero-field rows inferred (see note).
+field_kV_cm,field_nominal_kV_cm,delta_meV,delta_err_meV,instrument,note,method,verified_against_published
+-3.82042e-05,0,1.37873,0.295314,TASP,"TASP? zero-field instrument inferred, not stated: the 0 kV/cm curve of Fig. 4 (TASP points) has its minimum at the lower value",vector_extraction,vector_match
+-3.82042e-05,0,1.76003,0.473968,EIGER,"EIGER? zero-field instrument inferred, not stated: the 0 kV/cm curve of Fig. 4 (TASP points) has its minimum at the lower value",vector_extraction,vector_match
+3.40912,3.4,3.08067,0.107082,TASP,,vector_extraction,vector_match
+4.54545,4.5,3.59576,0.118052,EIGER,,vector_extraction,vector_match
+6.81817,6.8,4.16482,0.0637128,TASP,,vector_extraction,vector_match
+9.09095,9,4.41052,0.125338,EIGER,,vector_extraction,vector_match
