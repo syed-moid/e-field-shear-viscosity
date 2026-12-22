@@ -125,3 +125,22 @@ def test_forbidden_fraction():
     assert np.isclose(forbidden_fraction(noisy, O_H, "xy"), np.linalg.norm(noisy - k) / np.linalg.norm(noisy))
     with pytest.raises(ValueError):
         project(np.arange(9.0).reshape(3, 3), O_H, "xy")
+
+
+def test_tetragonal_domain_groups():
+    from efshear.symmetry import C2V_CX_EZ, C4V_Z, allowed_form, field_group, strain_unit
+    assert len(field_group(c_axis=2)) == 8 and len(C2V_CX_EZ) == 4
+    assert all(any(np.allclose(m, n) for n in C4V_Z) for m in field_group(c_axis=2))
+    for channel in ("xy", "xz", "yz"):
+        basis = allowed_form(C2V_CX_EZ, channel)
+        assert len(basis) == 1  # one independent element per channel, the same off-diagonal form as in C4v
+        assert np.allclose(np.abs(basis[0]) * np.sqrt(2), strain_unit(channel))
+
+
+def test_c2v_does_not_relate_xz_and_yz():
+    from efshear.symmetry import C2V_CX_EZ, C4V_Z, strain_unit
+
+    def relates(group):
+        e_xz, e_yz = strain_unit("xz"), strain_unit("yz")
+        return any(np.allclose(np.abs(r @ e_xz @ r.T), e_yz) for r in group)
+    assert relates(C4V_Z) and not relates(C2V_CX_EZ)

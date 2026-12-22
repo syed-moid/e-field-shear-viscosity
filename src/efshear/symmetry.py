@@ -12,6 +12,12 @@ For a polar (vector) triplet under C4v the allowed blocks are k66 [[0,1,0],[1,0,
 k44 [[0,0,1],[0,0,0],[1,0,0]] for xz; the same forms hold under O_h, where the two channels are related by a
 fourfold rotation about x. The forms apply to any triplet whose representation is the vector representation times a
 one-dimensional character (T1u, T2u), because that character cancels in R K R^T.
+
+Tetragonal domains under a [001] field (``field_group``): the operations of O_h that keep the tetragonal axis c on
+itself (up to sign) and the field vector fixed. For c along the field (c = z) this is C4v; for c perpendicular to the
+field (c = x or y) it is C2v (mm2) with the twofold axis along the field. In C2v the shear derivative blocks keep the
+off-diagonal forms of C4v, but the two coupled polar modes are no longer degenerate (x and y belong to different
+tetragonal branches), and xz and yz are no longer related by symmetry.
 """
 
 from itertools import permutations, product
@@ -21,6 +27,8 @@ import numpy as np
 __all__ = [
     "O_H",
     "C4V_Z",
+    "field_group",
+    "C2V_CX_EZ",
     "CHANNELS",
     "strain_unit",
     "stabiliser",
@@ -48,6 +56,23 @@ def _signed_permutations():
 O_H = _signed_permutations()
 #: The 8 operations of C4v with the fourfold axis along z: elements of O_h that leave the z axis and its sign fixed.
 C4V_Z = [m for m in O_H if np.allclose(m @ np.array([0.0, 0.0, 1.0]), [0.0, 0.0, 1.0])]
+
+
+def field_group(c_axis=None, field_axis=2):
+    """Operations of O_h that fix the field vector (along ``field_axis``) and, if ``c_axis`` is given, map the
+    tetragonal axis onto itself up to sign."""
+    e = np.zeros(3)
+    e[field_axis] = 1.0
+    ops = [m for m in O_H if np.allclose(m @ e, e)]
+    if c_axis is None:
+        return ops
+    c = np.zeros(3)
+    c[c_axis] = 1.0
+    return [m for m in ops if np.allclose(np.abs(m @ c), c)]
+
+
+#: Tetragonal domain with c along x under a field along z: C2v (mm2), twofold axis along z.
+C2V_CX_EZ = field_group(c_axis=0, field_axis=2)
 
 
 def strain_unit(channel):

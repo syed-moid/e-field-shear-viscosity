@@ -63,3 +63,19 @@ Boltzmann cutoff. The quantum weight removes most of that tail; see `field_secto
 each quantity. The cubic reference is a consistency limit, not the low-temperature material reference.
 
 The direct polar xz term is excluded from all η values. Its scale estimate is in `polar_xz_estimate.csv`.
+
+## Tetragonal zero-field reference with domains
+
+`field_sector_tetragonal.csv`, `field_sector_tetragonal_validity.csv` and `field_sector_tetragonal_geometry.csv` come
+from `scripts/field_sector_tetragonal.py` and `src/efshear/tetragonal.py`. Below the antiferrodistortive transition the
+zero-field polar branches are Vogt's E_u (perpendicular to the tetragonal axis c) and A_2u (along c), interpolated and
+never extrapolated (E_u 11.5–80.5 K, A_2u 11.1–79.9 K). With c along the field (4mm) the field-parallel mode is A_2u;
+with c perpendicular to the field (mm2) it is E_u-like, and the shear channels xz and yz are no longer equivalent within
+one domain. a11 is re-fitted per geometry with the common-gap fit at the 2 K stiffness of the field-parallel mode; the
+A_2u value at 2 K is a Barrett-model value. All channels use the quantum Gaussian pair statistics.
+
+The domain-averaged coefficients use a fraction f of c-along-field domains: f = 1/3 (unbiased), 0 and 1. The
+field-cooled population is not measured; Jacobsen et al. (2024) state that it is not affected by the field when cooling
+through the transition and only weakly affected at 9 kV/cm, without a value. At f = 1/3 the zero-field xy and xz
+coefficients are equal (the average restores the cubic pairing). The column share_xy = −Δη_xy/𝒜 gives the part of the
+field-induced anisotropy carried by the xy change. The geometry file is a diagnostic without validity screening.
