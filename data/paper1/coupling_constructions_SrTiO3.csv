@@ -1,0 +1,23 @@
+# produced by scripts/export_coupling_constructions.py; SrTiO3, 300 K, 11^3 outer mesh, stress-correlator kernel,
+# Vogt Gamma exception; A = transferred coupling (retired), B = projected harmonic coupling, C = projected SCPH coupling;
+# surface hybrid = example harmonic set + QE strain perturbation (production); diagnostic = own QE-PBEsol harmonic set;
+# correction mesh (KMESH_INTERPOLATE) 2^3, inner mesh (KMESH_SCPH) as listed; linewidths consistent (own RTA of each
+# surface) or fixed at the 2^3/2^3 values of the same input model. Finite-mesh model results; no converged limit implied.
+# Harmonic strained sets (A, B) in the ALAMODE convention (dipole term subtracted and restored in real space; Hermitian,
+# translationally invariant strain derivative). A takes the bare coupling of the maximum-overlap bare partner; inside an
+# exactly degenerate bare multiplet that partner depends on the eigenvector basis (sensitivity of eta_A about 1 %).
+surface,correction_mesh,inner_mesh,linewidths,eta_A_Pas,eta_B_Pas,eta_C_Pas
+hybrid,2,2,consistent,0.0009952502135,0.0006939766947,0.0004748165017
+hybrid,2,4,consistent,0.0009309405873,0.000677152143,0.0004485127218
+hybrid,2,4,fixed_at_2x2x2,0.001138258333,0.0008275043495,0.0005462818574
+hybrid,2,8,consistent,0.0009089240059,0.0006798765063,0.000450277196
+hybrid,2,8,fixed_at_2x2x2,0.001229214812,0.0009202750238,0.0006093073596
+hybrid,2,12,consistent,0.0009200385072,0.0006938524197,0.0004749411342
+hybrid,2,12,fixed_at_2x2x2,0.001257527722,0.0009445306335,0.0006437382321
+diagnostic,2,2,consistent,0.001875662299,0.0008185093358,0.0005733248623
+diagnostic,2,4,consistent,0.001734481335,0.0007793203079,0.0004986692678
+diagnostic,2,4,fixed_at_2x2x2,0.002104203251,0.0009982725486,0.000649444095
+diagnostic,2,8,consistent,0.001475882229,0.0007316198951,0.0004132564951
+diagnostic,2,8,fixed_at_2x2x2,0.002268892538,0.001152646079,0.0006693226473
+diagnostic,2,12,consistent,0.001228532917,0.0006397749516,0.0003492292128
+diagnostic,2,12,fixed_at_2x2x2,0.002322847021,0.001205079784,0.0006714007098
