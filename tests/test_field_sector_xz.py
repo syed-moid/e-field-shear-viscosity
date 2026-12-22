@@ -75,7 +75,7 @@ def test_no_splitting_gives_xy_change(xz):
             d_xy = xz.eta_xy(d, v, g, k, T, 1.0, True) - xz.eta_xy(d0, v, g, k, T, 1.0, True)
             assert d_xz == pytest.approx(d_xy, rel=1e-9)
             o = xz.point(d0, r2, r2, v, g, k, T)
-            assert o["A"] == 0.0 and o["D_xz"] == o["D_xy"]
+            assert o["A"] == 0.0 and o["D_xz"] == o["D_xy"] and o["A_cl"] == 0.0
 
 
 @pytest.mark.parametrize("detune", [0.0, 0.3, 1.0, 3.0])
@@ -94,12 +94,14 @@ def test_pair_integral_degenerate_is_half_stress_time():
 
 def test_csv_validity_and_blanks():
     t = pd.read_csv(REPO / "data" / "processed" / "field_sector_xz.csv", comment="#")
-    for X, col in (("D_xz", "delta_eta_xz_Pas"), ("A", "anisotropy_Pas"), ("R_xz", "delta_eta_xz_rel"),
-                   ("R_A", "anisotropy_rel")):
-        assert (t[f"valid_{X}"] == (t[f"point_S_{X}"] <= 0.05)).all()
-        assert t[~t[f"valid_{X}"]][col].isna().all()
-    finite = t.dropna(subset=["anisotropy_Pas", "delta_eta_xz_Pas", "delta_eta_xy_cl_Pas"])
-    assert np.allclose(finite.anisotropy_Pas, finite.delta_eta_xz_Pas - finite.delta_eta_xy_cl_Pas, rtol=1e-5)
+    for sfx in ("", "_cl"):
+        for X, col in (("D_xz", "delta_eta_xz{}_Pas"), ("A", "anisotropy{}_Pas"), ("R_xz", "delta_eta_xz{}_rel"),
+                       ("R_A", "anisotropy{}_rel")):
+            assert (t[f"valid_{X}{sfx}"] == (t[f"point_S_{X}{sfx}"] <= 0.05)).all()
+            assert t[~t[f"valid_{X}{sfx}"]][col.format(sfx)].isna().all()
+        cols = [f"anisotropy{sfx}_Pas", f"delta_eta_xz{sfx}_Pas", f"delta_eta_xy{sfx}_Pas"]
+        finite = t.dropna(subset=cols)
+        assert np.allclose(finite[cols[0]], finite[cols[1]] - finite[cols[2]], rtol=1e-5, atol=1e-12)
 
 
 def test_anisotropy_uses_common_denominator(xz):
@@ -108,5 +110,6 @@ def test_anisotropy_uses_common_denominator(xz):
     v = xy.velocities()["Jacobsen_D_central"][0]
     g, d0 = xy.gamma_cm1(15.0), q.omega_cm1(15.0)
     o = xz.point(d0, 1.6, 1.1, v, g, k, 15.0)
-    assert o["R_A"] == pytest.approx((o["D_xz"] - o["D_xy"]) / o["B_xy"], rel=1e-12)
-    assert o["R_xz"] == pytest.approx(o["D_xz"] / o["B_xy"], rel=1e-12)
+    for sfx in ("", "_cl"):
+        assert o["R_A" + sfx] == pytest.approx((o["D_xz" + sfx] - o["D_xy" + sfx]) / o["B_xy" + sfx], rel=1e-12)
+        assert o["R_xz" + sfx] == pytest.approx(o["D_xz" + sfx] / o["B_xy" + sfx], rel=1e-12)

@@ -49,6 +49,11 @@ def test_zero_case_gives_no_change_at_any_field(table):
         assert (rows[f"delta_eta_rel_{name}"] == 0).all()
 
 
+def test_gauss_xy_close_to_stress_kernel(table):
+    g = table[(table.kernel == "gauss") & table.gauss_over_stress.notna()]
+    assert len(g) > 0 and np.allclose(g.gauss_over_stress, 1.0, atol=0.005)
+
+
 def test_hardening_alone_lowers_the_sector(table):
     rows = table[table.valid_D & (table.case != "zero") & (table.field_kV_cm > 0)]
     assert len(rows) > 0
@@ -69,16 +74,17 @@ def test_invalid_points_have_no_numbers(table):
 
 def test_validity_per_quantity_windows(table):
     """R is the stricter test: its window is contained in the window for D."""
-    for v in table.v_source.unique():
-        sub = table[table.v_source == v].groupby("T_K")[["valid_D", "valid_R"]].first()
+    for (v, m), part in table.groupby(["v_source", "model"]):
+        sub = part.groupby("T_K")[["valid_D", "valid_R"]].first()
         assert (~sub.valid_R | sub.valid_D).all()
 
 
 def test_validity_summary_matches_rows(table):
     summary = pd.read_csv(REPO / "data" / "processed" / "field_sector_xy_validity.csv", comment="#")
-    for (T, v), part in table.groupby(["T_K", "v_source"]):
+    for (T, v, m), part in table.groupby(["T_K", "v_source", "model"]):
         for X in ("B", "D", "R"):
-            row = summary[(summary.T_K == T) & (summary.v_source == v) & (summary.quantity == X)].iloc[0]
+            row = summary[(summary.T_K == T) & (summary.v_source == v) & (summary.model == m)
+                          & (summary.quantity == X)].iloc[0]
             s = part[f"S_{X}"]
             assert row.n_rows == len(part) and row.n_pass == int((~(s > 0.05)).sum())
             assert row.worst_S == pytest.approx(s.max(), rel=1e-5)

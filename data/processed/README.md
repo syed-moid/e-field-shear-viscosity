@@ -37,13 +37,17 @@ interpolated.
 
 ## xz channel (pair term) and shear anisotropy
 
-`field_sector_xz.csv` evaluates the classical pair term of the xz sector: the field-parallel singlet coupled to one
-member of the perpendicular pair, with a cubic (equal-gap) zero-field reference. At zero field it equals the classical
-xy sector exactly (tested). The field-induced anisotropy is A(E) = [η_xz(E) − η_xz(0)] − [η_xy(E) − η_xy(0)], with
-both channels in the same (classical) statistics and one common denominator η_xy(0).
+`field_sector_xz.csv` evaluates the xz sector as a pair term: the field-parallel singlet coupled to one member of the
+perpendicular pair, with a cubic (equal-gap) zero-field reference. Both channels use the same statistics. The primary
+model is the quantum Gaussian pair (`efshear.kernels.pair_quantum`: independent oscillators with Ohmic damping, thermal
+weight inside the frequency integral); for xy it is the doublet as one pair with identical spectra, which differs from
+the occupation coefficient by less than 0.5 % in the change (`gauss_over_stress` in `field_sector_xy.csv`). The
+classical pair term is kept as a diagnostic (suffix `_cl`). At zero field xz equals xy in each model (tested). The
+field-induced anisotropy is A(E) = [η_xz(E) − η_xz(0)] − [η_xy(E) − η_xy(0)], with one common denominator η_xy(0).
 
-Under field the classical xz change fails the cutoff test at every (T, v) point: the field detunes the pair by
-(Δ∥² − Δ⊥²)/(2vq), which stays much larger than the linewidth up to the cutoff, so the change follows the
-cutoff-dependent classical zero-field integral. The worst row is always the zero-hardening case at 6.8 kV/cm.
+The classical xz change fails the cutoff test at every (T, v) point: the field detunes the pair by
+(Δ∥² − Δ⊥²)/(2vq), which stays much larger than the linewidth up to the cutoff, and classical weights have no
+Boltzmann cutoff. The quantum weight removes most of that tail; see `field_sector_xz_validity.csv` for the window of
+each quantity. The cubic reference is a consistency limit, not the low-temperature material reference.
 
 The direct polar xz term is excluded from all η values. Its scale estimate is in `polar_xz_estimate.csv`.

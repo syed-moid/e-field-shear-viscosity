@@ -17,15 +17,20 @@ analytic zone centre) with gap Delta_perp(E, T):
 Fixed inputs: |L| = rms of the two large Gamma-triplet eigenvalues of S. Moid, Eur. Phys. J. B 99, 187 (2026) at
 300 K (mode table); Gamma(T) = Vogt (1995) HWHM in that paper's reading, linearly interpolated, never extrapolated
 (temperatures outside 10.42-298.17 K are skipped and listed in the header); v = C D / hbar from Jacobsen's zero-field
-Fig. 4 fit (central, D = 2.74 A with C fixed) and from Yamada-Shirane [100] (alternative); both kernels.
+Fig. 4 fit (central, D = 2.74 A with C fixed) and from Yamada-Shirane [100] (alternative). Kernels: the occupation
+coefficient (paper 1's Eq. (2)) with the occupation time and with the stress-correlator time (the primary xy
+result; model column "occupation_diagonal"), and the quantum Gaussian pair model (kernel "gauss", model
+"gaussian_pair": the doublet as one pair with identical spectra, src/efshear/kernels.py ``pair_quantum``), used for
+any comparison with xz. On gauss rows gauss_over_stress and gauss_over_occupation are D(gauss)/D(kernel) at the same
+point (a diagnostic, a ratio of absolute changes).
 Variant columns (sensitivities, reported separately, never combined): a11 at the -1 and +1 sigma ends of the TASP
 zero-field gap; a11(EIGER) with its own zero; the other calibration choice.
 
 Cutoff test (applies to every reported observable): with c = q_c/q_ref at 1, 1.5, 2 (q_ref = (1/11)(2 pi/a)), the
 zero-field sector value B(c), the change D(c) = eta(E, c) - eta(0, c) and the fraction R(c) = D(c)/B(c) are computed,
 and S[X] = (max X - min X)/|X(1)| over c. A row passes for X if S[X] <= 5 %; an exactly vanishing change (zero field,
-zero case) is zero by identity and passes. A (T, v) point is valid for X if every row of that point (fields, cases,
-occupation and stress kernels) passes; the worst row and the number of passing rows are written to
+zero case) is zero by identity and passes. A (T, v) point is valid for X if every row of that point (fields, cases and,
+for the occupation coefficient, both kernels; the Gaussian pair model separately) passes; the worst row and the number of passing rows are written to
 data/processed/field_sector_xy_validity.csv. B is a diagnostic (its validity is reported, not required). This tests
 sensitivity to the integration domain only; it does not validate the dispersion, polarisation, width or coupling.
 Reported values: delta_eta_Pas (D) is left empty where the point is not valid for D, delta_eta_rel (R) where it is
@@ -46,7 +51,7 @@ from scipy.constants import hbar as HBAR
 
 from efshear import landau_qpe as q
 from efshear.paper1_modes import A_CELL_M, CM1_TO_RAD_S, MESH_N, read_mode_table
-from efshear.sector import KERNELS, Branch, sector_eta
+from efshear.sector import KERNELS, Branch, sector_eta, sector_eta_gauss
 
 REPO = Path(__file__).resolve().parents[1]
 VOGT = REPO / "data" / "paper1" / "softmode_inputs_SrTiO3.csv"
@@ -58,6 +63,7 @@ OUT_2K = REPO / "data" / "processed" / "field_sector_xy_2K_scenario.csv"
 TEMPERATURES = (10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0)
 FIELDS = (0.0, 1.0, 2.0, 3.4, 4.5, 6.8, 9.0)
 CASES = q.PERPENDICULAR_CASES
+XY_KERNELS = KERNELS + ("gauss",)
 CALIBRATIONS = ("stitched", "pure_model")
 CALIBRATION = "stitched"
 Q_REF = 2 * np.pi / A_CELL_M / MESH_N
@@ -137,6 +143,11 @@ def ratio_sq(field, T, case, a11, measured, calibration=CALIBRATION, a12=None):
 
 @lru_cache(maxsize=None)
 def eta(delta_cm1, v, gamma, L, T, kernel, factor):
+    """xy sector eta (Pa s): occupation coefficient (kernel occupation or stress, degeneracy 2) or the Gaussian pair
+    model (kernel gauss: one pair with identical spectra)."""
+    if kernel == "gauss":
+        one = Branch(delta_cm1 * CM1_TO_RAD_S, v, gamma * CM1_TO_RAD_S, 1, "perpendicular member")
+        return sector_eta_gauss(one, one, L * CM1_TO_RAD_S**2, T, q_cut=factor * Q_REF).eta
     branch = Branch(delta_cm1 * CM1_TO_RAD_S, v, gamma * CM1_TO_RAD_S, 2, "perpendicular pair")
     return sector_eta([branch], L * CM1_TO_RAD_S**2, T, kernel, q_cut=factor * Q_REF).eta
 
@@ -208,7 +219,7 @@ def table(temperatures, fields, gamma_of, delta0_of):
             continue
         d0 = delta0_of(T)
         for vname, (v, cd, cd_err) in vs.items():
-            for kernel in KERNELS:
+            for kernel in XY_KERNELS:
                 eta_of = lambda d, f, k=kernel: eta(d, v, gamma, L, T, k, f)  # noqa: E731
                 for case in CASES:
                     for field in fields:
@@ -216,6 +227,7 @@ def table(temperatures, fields, gamma_of, delta0_of):
                         o = observables(eta_of, d0, r2)
                         row = {"T_K": T, "field_kV_cm": field, "case": case, "v_source": vname, "v_m_s": v,
                                "C_D_meV_A": cd, "C_D_err_meV_A": cd_err, "kernel": kernel, "Gamma_hwhm_cm1": gamma,
+                               "model": "gaussian_pair" if kernel == "gauss" else "occupation_diagonal",
                                "L_pair_cm2": L, "delta_perp0_cm1": d0, "delta_perpE_cm1": d0 * np.sqrt(r2),
                                "calibration": CALIBRATION, "ratio_source": source, "eta_sector0_Pas": o["B"],
                                "delta_eta_Pas": o["D"], "delta_eta_rel": o["R"], "S_B": o["S_B"],
@@ -227,7 +239,13 @@ def table(temperatures, fields, gamma_of, delta0_of):
                             row[f"S_R_{name}"] = ov["S_R"]
                         rows.append(row)
     frame = pd.DataFrame(rows)
-    summary = validity(frame, ["T_K", "v_source"], ("B", "D", "R"), ("kernel", "case", "field_kV_cm"))
+    key = ["T_K", "v_source", "case", "field_kV_cm"]
+    ref = frame[frame.kernel != "gauss"].pivot_table(index=key, columns="kernel", values="delta_eta_Pas")
+    gauss = frame.kernel == "gauss"
+    for k in KERNELS:
+        d = frame[gauss].join(ref[k].rename("_ref"), on=key)
+        frame.loc[gauss, f"gauss_over_{k}"] = np.where(d._ref != 0, d.delta_eta_Pas / d._ref.where(d._ref != 0), np.nan)
+    summary = validity(frame, ["T_K", "v_source", "model"], ("B", "D", "R"), ("kernel", "case", "field_kV_cm"))
     frame.loc[~frame.valid_D, "delta_eta_Pas"] = np.nan
     blank = ["delta_eta_rel"] + [f"delta_eta_rel_{n}" for n in var]
     frame.loc[~frame.valid_R, blank] = np.nan
@@ -261,9 +279,10 @@ def main():
           "fixed in their fits (from earlier neutron work), not a measured 2 K damping. Delta_perp(0) = model "
           "Omega(2 K). Scenario, not a reference result.", "field_sector_xy_2K_scenario")
     with pd.option_context("display.width", 250, "display.max_rows", 500, "display.max_colwidth", 60):
-        print(summary.pivot_table(index=["T_K", "v_source"], columns="quantity", values="worst_S").round(4))
-        print(summary[summary.quantity != "B"][["T_K", "v_source", "quantity", "worst_row", "n_pass", "n_rows",
-                                                "valid"]].to_string(index=False))
+        print(summary.pivot_table(index=["T_K", "v_source", "model"], columns="quantity", values="worst_S").round(4))
+        g = low[(low.kernel == "gauss") & low.field_kV_cm.isin([3.4, 9.0]) & (low.case == "landau")]
+        print(g[["T_K", "v_source", "field_kV_cm", "delta_eta_rel", "gauss_over_stress",
+                 "gauss_over_occupation"]].round(4).to_string(index=False))
 
 
 if __name__ == "__main__":

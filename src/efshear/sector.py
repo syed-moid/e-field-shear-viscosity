@@ -11,6 +11,13 @@ Delta, Gamma in rad/s, v in m/s, q_c in 1/m, L = d(omega^2)/dh in rad^2/s^2 per 
 K; the result is in Pa s. This is a sector model result, not a full-zone viscosity: a spherical, isotropic model with
 constant L and Gamma per branch.
 
+Pair terms (``sector_eta_pair``): for an off-diagonal derivative k between two branches, one pair per q,
+
+    eta_P = int_{|q|<q_c} d^3q/(2 pi)^3 k^2 k_B T J(q),
+
+with J = I_12/(omega_a^2 omega_b^2) for independent classical oscillators or the quantum Gaussian J of
+``kernels.pair_quantum`` (thermal weight inside the frequency integral).
+
 The radial integral uses q = (Delta/v) tan(theta), which maps the peak of omega^-4 near q ~ Delta/v onto a smooth
 integrand, and Gauss-Legendre quadrature in theta; the number of nodes is doubled until two successive values agree
 to ``rtol``.
@@ -20,11 +27,11 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .kernels import pair_integral
+from .kernels import pair_integral, pair_quantum
 from scipy.constants import Boltzmann as K_B
 from scipy.constants import hbar as HBAR
 
-__all__ = ["KERNELS", "Branch", "SectorResult", "sector_eta", "sector_eta_pair"]
+__all__ = ["KERNELS", "Branch", "SectorResult", "sector_eta", "sector_eta_pair", "sector_eta_gauss"]
 
 KERNELS = ("occupation", "stress")
 
@@ -109,7 +116,7 @@ def sector_eta(branches, L, T, kernel="stress", q_cut=None, n_grid=32, rtol=1e-1
         previous = current
 
 
-def _pair_eta(a, b, k, T, q_cut, n):
+def _pair_eta(a, b, k, T, q_cut, n, model="classical"):
     scale = min(a.delta / a.v, b.delta / b.v)
     theta_max = np.arctan(q_cut / scale)
     nodes, weights = np.polynomial.legendre.leggauss(n)
@@ -119,27 +126,42 @@ def _pair_eta(a, b, k, T, q_cut, n):
     dq = scale / np.cos(theta) ** 2
     wa2 = a.delta**2 + (a.v * q) ** 2
     wb2 = b.delta**2 + (b.v * q) ** 2
-    overlap = pair_integral(np.sqrt(wa2), np.sqrt(wb2), a.gamma, b.gamma)
-    integrand = K_B * T * k**2 / (wa2 * wb2) * overlap * 4.0 * np.pi * q**2 * dq
+    if model == "classical":
+        spectral = pair_integral(np.sqrt(wa2), np.sqrt(wb2), a.gamma, b.gamma) / (wa2 * wb2)
+    else:
+        spectral = pair_quantum(np.sqrt(wa2), np.sqrt(wb2), 2 * a.gamma, 2 * b.gamma, T,
+                                classical=(model == "gauss_classical"))
+    integrand = K_B * T * k**2 * spectral * 4.0 * np.pi * q**2 * dq
     return float(np.sum(w * integrand)) / (2.0 * np.pi) ** 3
 
 
-def sector_eta_pair(branch_a, branch_b, k, T, q_cut=None, n_grid=32, rtol=1e-10, max_grid=4096):
-    """Classical pair-term sector eta (Pa s) for off-diagonal derivative ``k`` (rad^2/s^2 per unit h) between
-    ``branch_a`` and ``branch_b`` (degeneracies not used: one pair per q). Same units, measure and convergence
-    control as ``sector_eta``."""
+def sector_eta_pair(branch_a, branch_b, k, T, q_cut=None, n_grid=32, rtol=1e-10, max_grid=4096,
+                    model="classical"):
+    """Pair-term sector eta (Pa s) for off-diagonal derivative ``k`` (rad^2/s^2 per unit h) between ``branch_a`` and
+    ``branch_b`` (degeneracies not used: one pair per q). ``model`` "classical": classical pair integral;
+    "gauss": quantum Gaussian pair (kernels.pair_quantum); "gauss_classical": its hbar -> 0 limit (checks). Same
+    units, measure and convergence control as ``sector_eta``."""
     if q_cut is None or not q_cut > 0:
         raise ValueError("Need a positive cutoff q_cut (1/m)")
     if not T > 0:
         raise ValueError("Need a positive temperature")
+    if model not in ("classical", "gauss", "gauss_classical"):
+        raise ValueError("model must be classical, gauss or gauss_classical")
     n = int(n_grid)
-    previous = _pair_eta(branch_a, branch_b, k, T, q_cut, n)
+    previous = _pair_eta(branch_a, branch_b, k, T, q_cut, n, model)
     while True:
         n *= 2
         if n > max_grid:
             raise ValueError("radial quadrature did not converge")
-        current = _pair_eta(branch_a, branch_b, k, T, q_cut, n)
+        current = _pair_eta(branch_a, branch_b, k, T, q_cut, n, model)
         change = abs(current - previous) / abs(current) if current else 0.0
         if change < rtol:
             return SectorResult(current, (current,), n, change)
         previous = current
+
+
+def sector_eta_gauss(branch_a, branch_b, k, T, q_cut=None, **kw):
+    """Quantum Gaussian pair-term sector eta (Pa s): ``sector_eta_pair`` with model "gauss". For the xy doublet pass
+    the same branch twice (one pair with identical spectra = the two diagonalised modes +-k, by Wick); never add a
+    diagonalised block to its pair representation."""
+    return sector_eta_pair(branch_a, branch_b, k, T, q_cut=q_cut, model="gauss", **kw)
