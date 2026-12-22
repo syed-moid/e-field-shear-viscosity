@@ -4,11 +4,12 @@ Usage: python scripts/check_manuscript_numbers.py SOURCE.md [--ledger data/proce
        [--sections REGEX]
 
 1. Every ``{{key}}`` placeholder must name a ledger key.
-2. In the checked sections (headings matching REGEX, default "results", case-insensitive, up to the next heading of
-   the same or higher level), every literal number must equal the printed value of some ledger row, up to its sign
+2. In the checked sections (headings matching REGEX, default the abstract, introduction, results and conclusions,
+   case-insensitive, up to the next heading of the same or higher level), every literal number must equal the printed value of some ledger row, up to its sign
    (a printed "−34" also admits "34", for text such as "lowers by 34 %"). Not counted as literal numbers:
    placeholders, cross-references (Fig., Table, Eq., Sect., Ref. and their plurals), citation brackets, ``[[note: ...]]``
-   markers, powers of ten and sub/superscripts in math, heading numbers, and image paths.
+   markers, powers of ten and sub/superscripts in math, Miller indices in square brackets such as [001], heading
+   numbers, and image paths.
 Prints a report; exit status 1 if there is any mismatch. ``resolve`` replaces placeholders by printed values.
 """
 
@@ -20,12 +21,14 @@ from pathlib import Path
 import pandas as pd
 
 MINUS = "\u2212"
+DEFAULT_SECTIONS = "abstract|introduction|results|conclusions"
 PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z0-9_]+)\s*\}\}")
 NUMBER = re.compile(r"(?<![\w.])[\u2212\-]?\d+(?:\.\d+)?(?![\w])")
 STRIP = [
     re.compile(r"\[\[note:.*?\]\]", re.S),                         # review notes
     re.compile(r"!\[[^\]]*\]\([^)]*\)"),                            # images
     re.compile(r"\[@[^\]]*\]"),                                      # citation keys
+    re.compile(r"\[[\u2212\-]?\d{3}\]"),                                 # Miller indices [001], [1-10]
     re.compile(r"\[\d+(?:[,\u2013\-]\d+)*\]"),                       # numbered citations
     re.compile(r"\b(?:Figs?|Tables?|Eqs?|Sects?|Section|Refs?|Appendix)\.?\s*\(?[A-Z]?\d+[a-z]?\)?"
                r"(?:\s*(?:[,\u2013\-]|and)\s*\(?[A-Z]?\d+[a-z]?\)?)*"),  # cross-references
@@ -65,7 +68,7 @@ def sections(text, pattern):
             i += 1
 
 
-def check(text, ledger, section_pattern="results"):
+def check(text, ledger, section_pattern=DEFAULT_SECTIONS):
     """List of problem strings (empty if consistent)."""
     keys = set(ledger.key)
     printed = {_norm(str(p)) for p in ledger.printed.dropna()}
@@ -108,7 +111,7 @@ def main(argv=None):
     parser.add_argument("source")
     parser.add_argument("--ledger", default=str(Path(__file__).resolve().parents[1] / "data" / "processed"
                                                 / "numbers_ledger.csv"))
-    parser.add_argument("--sections", default="results")
+    parser.add_argument("--sections", default=DEFAULT_SECTIONS)
     args = parser.parse_args(argv)
     text = Path(args.source).read_text(encoding="utf-8")
     ledger = load_ledger(args.ledger)
