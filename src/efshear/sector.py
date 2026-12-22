@@ -19,10 +19,12 @@ to ``rtol``.
 from dataclasses import dataclass
 
 import numpy as np
+
+from .kernels import pair_integral
 from scipy.constants import Boltzmann as K_B
 from scipy.constants import hbar as HBAR
 
-__all__ = ["KERNELS", "Branch", "SectorResult", "sector_eta"]
+__all__ = ["KERNELS", "Branch", "SectorResult", "sector_eta", "sector_eta_pair"]
 
 KERNELS = ("occupation", "stress")
 
@@ -104,4 +106,40 @@ def sector_eta(branches, L, T, kernel="stress", q_cut=None, n_grid=32, rtol=1e-1
         change = abs(total - old) / abs(total) if total else 0.0
         if change < rtol:
             return SectorResult(total, tuple(current), n, change)
+        previous = current
+
+
+def _pair_eta(a, b, k, T, q_cut, n):
+    scale = min(a.delta / a.v, b.delta / b.v)
+    theta_max = np.arctan(q_cut / scale)
+    nodes, weights = np.polynomial.legendre.leggauss(n)
+    theta = 0.5 * theta_max * (nodes + 1.0)
+    w = 0.5 * theta_max * weights
+    q = scale * np.tan(theta)
+    dq = scale / np.cos(theta) ** 2
+    wa2 = a.delta**2 + (a.v * q) ** 2
+    wb2 = b.delta**2 + (b.v * q) ** 2
+    overlap = pair_integral(np.sqrt(wa2), np.sqrt(wb2), a.gamma, b.gamma)
+    integrand = K_B * T * k**2 / (wa2 * wb2) * overlap * 4.0 * np.pi * q**2 * dq
+    return float(np.sum(w * integrand)) / (2.0 * np.pi) ** 3
+
+
+def sector_eta_pair(branch_a, branch_b, k, T, q_cut=None, n_grid=32, rtol=1e-10, max_grid=4096):
+    """Classical pair-term sector eta (Pa s) for off-diagonal derivative ``k`` (rad^2/s^2 per unit h) between
+    ``branch_a`` and ``branch_b`` (degeneracies not used: one pair per q). Same units, measure and convergence
+    control as ``sector_eta``."""
+    if q_cut is None or not q_cut > 0:
+        raise ValueError("Need a positive cutoff q_cut (1/m)")
+    if not T > 0:
+        raise ValueError("Need a positive temperature")
+    n = int(n_grid)
+    previous = _pair_eta(branch_a, branch_b, k, T, q_cut, n)
+    while True:
+        n *= 2
+        if n > max_grid:
+            raise ValueError("radial quadrature did not converge")
+        current = _pair_eta(branch_a, branch_b, k, T, q_cut, n)
+        change = abs(current - previous) / abs(current) if current else 0.0
+        if change < rtol:
+            return SectorResult(current, (current,), n, change)
         previous = current

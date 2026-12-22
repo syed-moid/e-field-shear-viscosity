@@ -7,9 +7,11 @@ Model: src/efshear/sector.py (unchanged), one branch of degeneracy 2 (the perpen
 |L| at the analytic zone centre) with gap Delta_perp(E, T):
 - Delta_perp(0, T) = Omega(T) of the calibrated quantum-paraelectric model (src/efshear/landau_qpe.py);
 - Delta_perp(E, T)^2 / Delta_perp(0, T)^2 in three cases: "landau" 1 + a12 P^2/a1 (central), "zero" 1 (no
-  hardening), "parallel" (parallel-like hardening). In the parallel case the ratio at the TASP fields (3.4 and
-  6.8 kV/cm) is Jacobsen's measured (Delta(E)/Delta(0))^2 at 2 K, carried to T by the calibrated model's T dependence
-  of that ratio; at the other fields it is the model's 1 + 6 a11 P^2/a1 (column ratio_source).
+  hardening), "parallel" (parallel-like hardening). In the parallel case the limit is defined by measurement where
+  one exists: Jacobsen's measured (Delta(E)/Delta(0))^2 at 2 K, TASP at 3.4 and 6.8 kV/cm and EIGER (with EIGER's
+  own zero) at 4.5 and 9 kV/cm, carried to T by the calibrated model's T dependence of that ratio; at 1 and 2 kV/cm
+  it is the model's 1 + 6 a11 P^2/a1 (column ratio_source). The TASP-calibrated model ratio at 4.5 and 9 kV/cm is
+  given as the extra column delta_eta_rel_parallel_model.
 Fixed inputs: |L| = rms of the two large Gamma-triplet eigenvalues of S. Moid, Eur. Phys. J. B 99, 187 (2026) at
 300 K (mode table); Gamma(T) = Vogt (1995) HWHM in that paper's reading, linearly interpolated, never extrapolated
 (temperatures outside 10.42-298.17 K are skipped and listed in the header); v = C D / hbar from Jacobsen's zero-field
@@ -85,24 +87,31 @@ def gamma_cm1(T):
 
 
 def measured_parallel_sq():
-    """Jacobsen's TASP (Delta(E)/Delta(0))^2 at 2 K, keyed by nominal field."""
-    zero, rows = q.instrument_gaps("TASP")
-    return {float(r.field_nominal_kV_cm): (float(r.field_kV_cm), (r.delta_meV / zero.delta_meV) ** 2)
-            for _, r in rows.iterrows()}
+    """Jacobsen's (Delta(E)/Delta(0))^2 at 2 K, each instrument with its own zero, keyed by nominal field:
+    {field: (plotted field, ratio, instrument)}."""
+    out = {}
+    for instrument in q.INSTRUMENTS:
+        zero, rows = q.instrument_gaps(instrument)
+        for _, r in rows.iterrows():
+            out[float(r.field_nominal_kV_cm)] = (float(r.field_kV_cm), (r.delta_meV / zero.delta_meV) ** 2, instrument)
+    return out
 
 
-def ratio_sq(field, T, case, a11, measured):
-    """Delta_perp(E)^2/Delta_perp(0)^2 and its source."""
-    if field == 0 or case == "zero":
-        return 1.0, "none" if field == 0 else "zero case"
-    s = q.shifts(field, T, a11=a11)
+def ratio_sq(field, T, case, a11, measured, eiger_measured=True):
+    """Delta(E)^2/Delta(0)^2 for the case and its source. ``eiger_measured=False`` uses the model ratio at the EIGER
+    fields (extra column). Even in the field."""
+    f = abs(field)
+    if f == 0 or case == "zero":
+        return 1.0, "none" if f == 0 else "zero case"
+    s = q.shifts(f, T, a11=a11)
     if case == "landau":
         return s.perpendicular_sq, "model"
-    if field in measured:
-        plotted, meas = measured[field]
+    m = measured.get(f)
+    if m is not None and (m[2] == "TASP" or eiger_measured):
+        plotted, meas, instrument = m
         model_T = q.shifts(plotted, T, a11=a11).parallel_sq
         model_2 = q.shifts(plotted, T_JAC, a11=a11).parallel_sq
-        return meas * model_T / model_2, "measured 2 K x model T dependence"
+        return meas * model_T / model_2, f"measured 2 K {instrument} x model T dependence"
     return s.parallel_sq, "model"
 
 
@@ -121,15 +130,19 @@ def change(delta0, r2, v, gamma, L, T, kernel):
     return base[0], float(d[0]), float(d[0] / base[0]), float((d.max() - d.min()) / abs(d[0]))
 
 
-VARIANTS = {}  # filled in table(): name -> a11
+VARIANTS = {}  # filled in table(): name -> (a11, eiger_measured)
+
+
+def variants():
+    tasp = q.fit_a11("TASP")
+    return {"a11_zero_minus": (tasp.a11_zero_minus, True), "a11_zero_plus": (tasp.a11_zero_plus, True),
+            "a11_EIGER": (q.A11_EIGER, True), "parallel_model": (q.A11, False)}
 
 
 def table(temperatures, fields, gamma_of, delta0_of):
     L, _ = pair_L_cm2()
     vs = velocities()
-    tasp = q.fit_a11("TASP")
-    VARIANTS.update({"a11_zero_minus": tasp.a11_zero_minus, "a11_zero_plus": tasp.a11_zero_plus,
-                     "a11_EIGER": q.A11_EIGER})
+    VARIANTS.update(variants())
     measured = measured_parallel_sq()
     rows = []
     for T in temperatures:
@@ -148,8 +161,8 @@ def table(temperatures, fields, gamma_of, delta0_of):
                                "L_pair_cm2": L, "delta_perp0_cm1": d0, "delta_perpE_cm1": d0 * np.sqrt(r2),
                                "ratio_source": source, "eta_sector0_Pas": e0, "delta_eta_Pas": de,
                                "delta_eta_rel": rel, "cutoff_spread": spread}
-                        for name, a11 in VARIANTS.items():
-                            r2v, _ = ratio_sq(field, T, case, a11, measured)
+                        for name, (a11, eiger) in VARIANTS.items():
+                            r2v, _ = ratio_sq(field, T, case, a11, measured, eiger)
                             _, dev, relv, spv = change(d0, r2v, v, gamma, L, T, kernel)
                             ok = not spv > VALID_SPREAD
                             row[f"delta_eta_rel_{name}"] = relv if ok else np.nan
@@ -174,7 +187,8 @@ def header(extra):
              "factors 1, 1.5, 2 (empty where Delta eta is identically 0); point_spread = largest cutoff_spread of the "
              "(T, v_source) point; valid = point_spread <= 0.05. delta_eta_rel_a11_zero_minus/plus: a11 at the -1/+1 "
              "sigma ends of the TASP zero-field gap; delta_eta_rel_a11_EIGER: a11 from the EIGER series "
-             "(instrument systematic). Units: SI (Pa s, m/s), cm^-1 for frequencies, kV/cm."]
+             "(instrument systematic); delta_eta_rel_parallel_model: TASP-calibrated model ratio at 4.5 and 9 kV/cm "
+             "in the parallel case. Units: SI (Pa s, m/s), cm^-1 for frequencies, kV/cm."]
     return "".join("# " + line + "\n" for block in lines for line in block.split("\n"))
 
 

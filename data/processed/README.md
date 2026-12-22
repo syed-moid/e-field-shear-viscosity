@@ -29,3 +29,18 @@ Invalid points keep their inputs, but carry no Δη ("not determined by the sect
 
 The table therefore has a gap between the low-temperature sector and the 300 K bound. No value there is
 interpolated.
+
+## xz channel (pair term) and shear anisotropy
+
+`field_sector_xz.csv` evaluates the classical pair term of the xz sector: the field-parallel singlet coupled to one
+member of the perpendicular pair. At zero field it equals the classical xy sector exactly (tested).
+
+Under field, **no (T, v) point passes the validity test** (cutoff spread 12–31 %). The xz change and the anisotropy
+η_xz − η_xy are therefore "not determined by the sector model" at every grid point. The reason is that the field
+detunes the pair by (Δ∥² − Δ⊥²)/(2vq). With Γ ≈ 0.5–1 cm⁻¹ the detuning stays much larger than the linewidth up to the
+cutoff, so the field removes the pair term throughout the sphere. The change then follows the cutoff-dependent classical
+zero-field integral, which has no Boltzmann cutoff.
+
+`q_ratio` (quantum over classical xy change) depends only on xy and carries its own validity flag.
+
+The direct polar xz term is excluded from all η values. Its scale estimate is in `polar_xz_estimate.csv`.

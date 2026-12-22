@@ -81,10 +81,11 @@ def test_small_field_change_is_quadratic(xy, table):
 
 def test_parallel_case_uses_measured_ratio_at_2K(xy):
     measured = xy.measured_parallel_sq()
-    for field, (_, meas) in measured.items():
+    for field, (_, meas, _inst) in measured.items():
         r2, source = xy.ratio_sq(field, 2.0, "parallel", q.A11, measured)
         assert r2 == pytest.approx(meas, rel=1e-14)
-        assert source.startswith("measured")
+        assert source == f"measured 2 K {_inst} x model T dependence"
+        assert _inst == ("TASP" if field in (3.4, 6.8) else "EIGER")
 
 
 def test_bound_zero_field_and_reproduction(bound):
