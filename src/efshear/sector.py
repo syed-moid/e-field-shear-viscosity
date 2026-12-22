@@ -1,0 +1,107 @@
+"""Continuum soft-sector contribution to the occupation shear viscosity ("A finite soft sector").
+
+For branches b with model dispersion omega_b^2(q) = Delta_b^2 + v_b^2 q^2, constant projected coupling L_b and
+constant angular HWHM Gamma_b, integrated over a sphere |q| < q_c:
+
+    eta_S = sum_b g_b int_{|q|<q_c} d^3q/(2 pi)^3 W_b(q) |L_b|^2 / (4 omega_b^4) tau_b,
+
+with W = (hbar omega)^2 n(n+1)/(k_B T), the occupation time tau = 1/(2 Gamma) or the stress-correlator time
+tau_sigma = 1/(2 Gamma) + 2 Gamma/omega^2, and g_b the branch degeneracy (each branch counted once). SI units:
+Delta, Gamma in rad/s, v in m/s, q_c in 1/m, L = d(omega^2)/dh in rad^2/s^2 per unit engineering shear h = 2s, T in
+K; the result is in Pa s. This is a sector model result, not a full-zone viscosity: a spherical, isotropic model with
+constant L and Gamma per branch.
+
+The radial integral uses q = (Delta/v) tan(theta), which maps the peak of omega^-4 near q ~ Delta/v onto a smooth
+integrand, and Gauss-Legendre quadrature in theta; the number of nodes is doubled until two successive values agree
+to ``rtol``.
+"""
+
+from dataclasses import dataclass
+
+import numpy as np
+from scipy.constants import Boltzmann as K_B
+from scipy.constants import hbar as HBAR
+
+__all__ = ["KERNELS", "Branch", "SectorResult", "sector_eta"]
+
+KERNELS = ("occupation", "stress")
+
+
+@dataclass(frozen=True)
+class Branch:
+    """Model branch: gap Delta (rad/s), isotropic velocity v (m/s), angular HWHM Gamma (rad/s), degeneracy, label."""
+
+    delta: float
+    v: float
+    gamma: float
+    degeneracy: int = 1
+    label: str = ""
+
+    def __post_init__(self):
+        if not (self.delta > 0 and self.v > 0 and self.gamma > 0):
+            raise ValueError("Delta, v and Gamma must be positive")
+        if int(self.degeneracy) != self.degeneracy or self.degeneracy < 1:
+            raise ValueError("degeneracy must be a positive integer")
+
+
+@dataclass(frozen=True)
+class SectorResult:
+    """Total eta (Pa s), per-branch values, node count used and relative change at the last doubling."""
+
+    eta: float
+    by_branch: tuple
+    n_grid: int
+    rel_change: float
+
+
+def _weight(omega, T, classical):
+    if classical:
+        return np.full_like(omega, K_B * T)
+    x = HBAR * omega / (K_B * T)
+    # (hbar omega)^2 n (n + 1) / (k_B T) = k_B T x^2 e^-x / (1 - e^-x)^2
+    return K_B * T * (x / -np.expm1(-x)) ** 2 * np.exp(-x)
+
+
+def _branch_eta(branch, L, T, kernel, q_cut, n, classical):
+    theta_max = np.arctan(branch.v * q_cut / branch.delta)
+    nodes, weights = np.polynomial.legendre.leggauss(n)
+    theta = 0.5 * theta_max * (nodes + 1.0)
+    w = 0.5 * theta_max * weights
+    q = branch.delta / branch.v * np.tan(theta)
+    dq = branch.delta / branch.v / np.cos(theta) ** 2
+    omega = branch.delta / np.cos(theta)  # sqrt(Delta^2 + v^2 q^2)
+    tau = 1.0 / (2.0 * branch.gamma)
+    if kernel == "stress":
+        tau = tau + 2.0 * branch.gamma / omega**2
+    integrand = _weight(omega, T, classical) * L**2 / (4.0 * omega**4) * tau * 4.0 * np.pi * q**2 * dq
+    return branch.degeneracy * float(np.sum(w * integrand)) / (2.0 * np.pi) ** 3
+
+
+def sector_eta(branches, L, T, kernel="stress", q_cut=None, n_grid=32, rtol=1e-10, max_grid=4096,
+               classical=False):
+    """Soft-sector eta (Pa s) for ``branches`` with couplings ``L`` (one value per branch, or one for all).
+
+    ``kernel`` is "occupation" or "stress"; ``q_cut`` the sphere radius in 1/m (required); ``n_grid`` the starting
+    number of Gauss-Legendre nodes, doubled until the relative change is below ``rtol`` (ValueError if ``max_grid``
+    is reached first). ``classical=True`` replaces W by k_B T (for limit checks only).
+    """
+    if kernel not in KERNELS:
+        raise ValueError(f"kernel must be one of {KERNELS}")
+    if q_cut is None or not q_cut > 0:
+        raise ValueError("Need a positive cutoff q_cut (1/m)")
+    if not T > 0:
+        raise ValueError("Need a positive temperature")
+    branches = list(branches)
+    couplings = np.broadcast_to(np.asarray(L, float), (len(branches),))
+    n = int(n_grid)
+    previous = [_branch_eta(b, c, T, kernel, q_cut, n, classical) for b, c in zip(branches, couplings)]
+    while True:
+        n *= 2
+        if n > max_grid:
+            raise ValueError("radial quadrature did not converge")
+        current = [_branch_eta(b, c, T, kernel, q_cut, n, classical) for b, c in zip(branches, couplings)]
+        total, old = sum(current), sum(previous)
+        change = abs(total - old) / abs(total) if total else 0.0
+        if change < rtol:
+            return SectorResult(total, tuple(current), n, change)
+        previous = current

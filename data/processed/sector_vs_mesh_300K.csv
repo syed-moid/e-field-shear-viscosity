@@ -1,0 +1,19 @@
+# sector_vs_mesh_300K.csv - produced by scripts/sector_vs_mesh_300K.py; zero field, 300 K, diagnostic.
+# Continuum sector model (sphere, isotropic v, constant L and Gamma, one triplet branch) vs finite-mesh
+# model result of the zero-field study (11^3 mesh, stress-correlator kernel) over the same shells.
+# Not expected to agree closely; nothing tuned. Mesh values: all_modes_shells_0_1 from
+# data/processed/sector_weights_300K.csv; soft_branch_shells_0_1 = Gamma triplet + branches 4, 5 at
+# the six first-shell points; gamma_triplet_only = the three Gamma-point TO1 modes.
+cutoff,q_c_2pi_a,kernel,delta_cm1,Gamma_hwhm_cm1,v_m_s,L_rms_cm2,degeneracy,sector_eta_Pas,n_grid,mesh_quantity,mesh_eta_Pas,ratio_sector_over_mesh
+first-shell radius 1/11,0.0909091,occupation,88.9641,11.2969,5223.41,89423.8,3,3.88591e-06,64,all_modes_shells_0_1,3.64758e-06,1.06534
+first-shell radius 1/11,0.0909091,occupation,88.9641,11.2969,5223.41,89423.8,3,3.88591e-06,64,soft_branch_shells_0_1,2.59357e-06,1.49829
+first-shell radius 1/11,0.0909091,occupation,88.9641,11.2969,5223.41,89423.8,3,3.88591e-06,64,gamma_triplet_only,1.2441e-06,3.12348
+first-shell radius 1/11,0.0909091,stress,88.9641,11.2969,5223.41,89423.8,3,4.11026e-06,64,all_modes_shells_0_1,3.64758e-06,1.12685
+first-shell radius 1/11,0.0909091,stress,88.9641,11.2969,5223.41,89423.8,3,4.11026e-06,64,soft_branch_shells_0_1,2.59357e-06,1.58479
+first-shell radius 1/11,0.0909091,stress,88.9641,11.2969,5223.41,89423.8,3,4.11026e-06,64,gamma_triplet_only,1.2441e-06,3.3038
+"equal-volume sphere, 7 cells (sensitivity)",0.107881,occupation,88.9641,11.2969,5223.41,89423.8,3,5.97284e-06,64,all_modes_shells_0_1,3.64758e-06,1.63748
+"equal-volume sphere, 7 cells (sensitivity)",0.107881,occupation,88.9641,11.2969,5223.41,89423.8,3,5.97284e-06,64,soft_branch_shells_0_1,2.59357e-06,2.30294
+"equal-volume sphere, 7 cells (sensitivity)",0.107881,occupation,88.9641,11.2969,5223.41,89423.8,3,5.97284e-06,64,gamma_triplet_only,1.2441e-06,4.80094
+"equal-volume sphere, 7 cells (sensitivity)",0.107881,stress,88.9641,11.2969,5223.41,89423.8,3,6.30473e-06,64,all_modes_shells_0_1,3.64758e-06,1.72847
+"equal-volume sphere, 7 cells (sensitivity)",0.107881,stress,88.9641,11.2969,5223.41,89423.8,3,6.30473e-06,64,soft_branch_shells_0_1,2.59357e-06,2.43091
+"equal-volume sphere, 7 cells (sensitivity)",0.107881,stress,88.9641,11.2969,5223.41,89423.8,3,6.30473e-06,64,gamma_triplet_only,1.2441e-06,5.06771

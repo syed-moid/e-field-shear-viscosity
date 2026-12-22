@@ -1,0 +1,9 @@
+# soft_branch_velocity_fit.csv - produced by scripts/sector_vs_mesh_300K.py
+# Fit omega^2 = Delta0^2 + v^2 q^2 to the transverse soft pair (branches 4, 5) of
+# data/paper1/dispersion_hybrid_SrTiO3.csv, SCPH 300 K, 0 < |q| <= 1/11 (2 pi/a), a = 3.8930 Angstrom.
+# Linear least squares in (q^2, omega^2), unweighted. 'all' is the isotropic value used by the sector model.
+direction,n_points,q_max_2pi_a,delta0_cm1,v_m_s,v_err_m_s,rms_rel_resid_omega2
+all,32,0.0883883,133.688,5223.41,105.804,0.00614859
+Gamma-M [110],10,0.0883883,133.646,5159.66,271.357,0.00822283
+Gamma-R [111],8,0.0866025,133.659,4939.35,3.63139,9.2914e-05
+Gamma-X [100],14,0.0875,133.697,5487.4,7.32633,0.000278661
