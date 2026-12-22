@@ -3,7 +3,10 @@
 # Fit: Omega^2 = kappa A [(T1/2) coth(T1/2T) - T0] to Vogt (1995) Fig. 6 as read in Moid, Eur. Phys. J. B 99, 187
 # (2026) (F1u at T >= 110 K, Eu below 105 K) and the 2 K zero-field TASP gap of Jacobsen et al.,
 # Phys. Rev. B 110, 054302 (2024), Fig. 5(a); residual ln(Omega^2), unit weights. SI scale A: mean a1 over 150-300 K
-# matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015). a11 from the TASP parallel gaps at 3.4 and 6.8 kV/cm.
+# matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015). a11 per instrument, each with its own zero-field point:
+# TASP (3.4, 6.8 kV/cm; central, finer low-energy resolution) and EIGER (4.5, 9 kV/cm; instrument systematic).
+# Commonly quoted Barrett T1 = 84 K, T0 = 38 K: Sawaguchi et al. 1963, as quoted in the literature; not checked against
+# the original here; from the dielectric constant, so the phonon-fitted values need not match.
 # Model with stated inputs, not a measurement.
 series,role,T_K,field_kV_cm,measured,measured_err,model,unit,reference_zero,model_over_measured,deviation_in_sigma
 Vogt F1u (fit),fit,121.254,0,50.2377,,50.294,cm^-1,,1.00112,

@@ -3,7 +3,10 @@
 # Fit: Omega^2 = kappa A [(T1/2) coth(T1/2T) - T0] to Vogt (1995) Fig. 6 as read in Moid, Eur. Phys. J. B 99, 187
 # (2026) (F1u at T >= 110 K, Eu below 105 K) and the 2 K zero-field TASP gap of Jacobsen et al.,
 # Phys. Rev. B 110, 054302 (2024), Fig. 5(a); residual ln(Omega^2), unit weights. SI scale A: mean a1 over 150-300 K
-# matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015). a11 from the TASP parallel gaps at 3.4 and 6.8 kV/cm.
+# matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015). a11 per instrument, each with its own zero-field point:
+# TASP (3.4, 6.8 kV/cm; central, finer low-energy resolution) and EIGER (4.5, 9 kV/cm; instrument systematic).
+# Commonly quoted Barrett T1 = 84 K, T0 = 38 K: Sawaguchi et al. 1963, as quoted in the literature; not checked against
+# the original here; from the dielectric constant, so the phonon-fitted values need not match.
 # Model with stated inputs, not a measurement.
 parameter,value,error,unit,note
 T1_K,103.251,2.92838,K,"Barrett T1, fitted"
@@ -20,7 +23,11 @@ a11_if_delta0_minus_1sigma,1.05789e+10,,J m^5 C^-4,Delta(0) = 1.0834 meV
 a11_if_delta0_plus_1sigma,9.62821e+08,,J m^5 C^-4,Delta(0) = 1.6740 meV
 a11_if_a1_2K_minus_1sigma,2.4857e+09,,J m^5 C^-4,a1(2 K) - 1 sigma
 a11_if_a1_2K_plus_1sigma,3.0664e+09,,J m^5 C^-4,a1(2 K) + 1 sigma
+a11_EIGER_SI,6.61471e+08,7.65877e+07,J m^5 C^-4,EIGER 4.5 and 9 kV/cm with the EIGER zero; instrument systematic; error from the gap error bars only
+a11_EIGER_if_delta0_minus_1sigma,3.67622e+09,,J m^5 C^-4,Delta(0) = 1.2861 meV
+a11_EIGER_if_delta0_plus_1sigma,1.8235e+08,,J m^5 C^-4,Delta(0) = 2.2340 meV
+a11_TASP_over_EIGER,4.18144,0.581347,1,instrument systematic; error from the two gap-error-bar errors
 a11_Bai,1.7e+09,,J m^5 C^-4,"Bai et al. (2015), comparison"
 a12_SI,2.22899e+09,1.71553e+08,J m^5 C^-4,a11 x 1.37/1.70 (Bai ratio)
-T1_K_Mueller_Burkard,84,,K,"Phys. Rev. B 19, 3593 (1979); quoted, not fitted"
-T0_K_Mueller_Burkard,38,,K,"Phys. Rev. B 19, 3593 (1979); quoted, not fitted"
+T1_K_quoted,84,,K,"commonly quoted Barrett value (Sawaguchi et al. 1963, as quoted in the literature; not checked against the original here)"
+T0_K_quoted,38,,K,"commonly quoted Barrett value (Sawaguchi et al. 1963, as quoted in the literature; not checked against the original here)"

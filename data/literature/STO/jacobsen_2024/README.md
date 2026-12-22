@@ -69,7 +69,10 @@ None of these files is distributed here.
   `field_nominal_kV_cm` the value named in the text.
 - Verification: the same extraction on the published PDF agrees with the arXiv files for all 44 points. The largest
   differences are 1.3e-4 meV and 3.6e-6 r.l.u. Tolerance: the larger of the axis-fit residual and three 0.001 pt
-  coordinate quanta of the published file, which stores coordinates to three decimals. Against the axis residual alone,
+  coordinate quanta of the published file, which stores coordinates to three decimals. Reason: the arXiv and published
+  files place the same marks with different coordinate precision. A literal axis-residual tolerance would therefore
+  test the rounding of the published file, not its content. Three coordinate steps (about 0.001 pt each) cover that
+  rounding and stay far below any visible difference. Against the axis residual alone,
   39 of 44 points would fall outside, which reflects that rounding, not a difference between the versions.
 - Overlay checks (not distributed): `figures/check_jacobsen_overlay_fig{4,5}_{arxiv,published}.png`.
 

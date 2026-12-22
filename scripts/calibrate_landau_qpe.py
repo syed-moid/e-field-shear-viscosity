@@ -25,16 +25,21 @@ YS = REPO / "data" / "literature" / "STO" / "yamada_shirane_1969" / "omega_T.csv
 OUT_PAR = REPO / "data" / "processed" / "landau_qpe_calibration.csv"
 OUT_CHK = REPO / "data" / "processed" / "landau_qpe_checks.csv"
 F1U_MIN_K, EU_MAX_K, T_GAP_K = 110.0, 105.0, 2.0
-#: Barrett parameters of K. A. Mueller and H. Burkard, Phys. Rev. B 19, 3593 (1979), from their dielectric-constant
-#: fit, quoted for comparison only (not fitted to).
-MUELLER_BURKARD = {"T1_K": 84.0, "T0_K": 38.0}
+#: Commonly quoted Barrett parameters T1 = 84 K, T0 = 38 K (M = 9e4 K) from the dielectric constant (Sawaguchi et al.
+#: 1963, as quoted in the literature; not checked against the original here). Comparison only, not fitted to. The
+#: fitted T1, T0 come from phonon frequencies, not from the dielectric constant, so they need not match.
+BARRETT_QUOTED = {"T1_K": 84.0, "T0_K": 38.0}
+BARRETT_QUOTED_NOTE = "commonly quoted Barrett value (Sawaguchi et al. 1963, as quoted in the literature; not checked against the original here)"
 
 HEADER = f"""# Calibrated quantum-paraelectric Landau model (scripts/calibrate_landau_qpe.py).
 # Scope: {q.SCOPE}.
 # Fit: Omega^2 = kappa A [(T1/2) coth(T1/2T) - T0] to Vogt (1995) Fig. 6 as read in Moid, Eur. Phys. J. B 99, 187
 # (2026) (F1u at T >= {F1U_MIN_K:g} K, Eu below {EU_MAX_K:g} K) and the {T_GAP_K:g} K zero-field TASP gap of Jacobsen et al.,
 # Phys. Rev. B 110, 054302 (2024), Fig. 5(a); residual ln(Omega^2), unit weights. SI scale A: mean a1 over 150-300 K
-# matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015). a11 from the TASP parallel gaps at 3.4 and 6.8 kV/cm.
+# matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015). a11 per instrument, each with its own zero-field point:
+# TASP (3.4, 6.8 kV/cm; central, finer low-energy resolution) and EIGER (4.5, 9 kV/cm; instrument systematic).
+# Commonly quoted Barrett T1 = 84 K, T0 = 38 K: Sawaguchi et al. 1963, as quoted in the literature; not checked against
+# the original here; from the dielectric constant, so the phonon-fitted values need not match.
 # Model with stated inputs, not a measurement.
 """
 
@@ -85,6 +90,7 @@ def main():
 
     tasp = jac[(jac.instrument == "TASP") & (jac.field_nominal_kV_cm > 0)]
     a11, a11_err = q.fit_a11(tasp.field_kV_cm, tasp.delta_meV, tasp.delta_err_meV, d0, a1_2)
+    eiger = q.fit_a11_instrument("EIGER", a1_value=a1_2, path=JAC)
     sens = {}
     for name, dd, aa in (("delta0_minus", d0 - s0, a1_2), ("delta0_plus", d0 + s0, a1_2),
                          ("a1_2K_minus", d0, a1_2 - a1_2_err), ("a1_2K_plus", d0, a1_2 + a1_2_err)):
@@ -105,10 +111,18 @@ def main():
         ("a11_if_delta0_plus_1sigma", sens["delta0_plus"], np.nan, "J m^5 C^-4", f"Delta(0) = {d0 + s0:.4f} meV"),
         ("a11_if_a1_2K_minus_1sigma", sens["a1_2K_minus"], np.nan, "J m^5 C^-4", "a1(2 K) - 1 sigma"),
         ("a11_if_a1_2K_plus_1sigma", sens["a1_2K_plus"], np.nan, "J m^5 C^-4", "a1(2 K) + 1 sigma"),
+        ("a11_EIGER_SI", eiger.a11, eiger.a11_err, "J m^5 C^-4",
+         "EIGER 4.5 and 9 kV/cm with the EIGER zero; instrument systematic; error from the gap error bars only"),
+        ("a11_EIGER_if_delta0_minus_1sigma", eiger.a11_zero_minus, np.nan, "J m^5 C^-4",
+         f"Delta(0) = {eiger.delta0_meV - eiger.delta0_err_meV:.4f} meV"),
+        ("a11_EIGER_if_delta0_plus_1sigma", eiger.a11_zero_plus, np.nan, "J m^5 C^-4",
+         f"Delta(0) = {eiger.delta0_meV + eiger.delta0_err_meV:.4f} meV"),
+        ("a11_TASP_over_EIGER", a11 / eiger.a11, a11 / eiger.a11 * np.hypot(a11_err / a11, eiger.a11_err / eiger.a11),
+         "1", "instrument systematic; error from the two gap-error-bar errors"),
         ("a11_Bai", landau.A11, np.nan, "J m^5 C^-4", "Bai et al. (2015), comparison"),
         ("a12_SI", a11 * q.A12_OVER_A11, a11_err * q.A12_OVER_A11, "J m^5 C^-4", "a11 x 1.37/1.70 (Bai ratio)"),
-        ("T1_K_Mueller_Burkard", MUELLER_BURKARD["T1_K"], np.nan, "K", "Phys. Rev. B 19, 3593 (1979); quoted, not fitted"),
-        ("T0_K_Mueller_Burkard", MUELLER_BURKARD["T0_K"], np.nan, "K", "Phys. Rev. B 19, 3593 (1979); quoted, not fitted"),
+        ("T1_K_quoted", BARRETT_QUOTED["T1_K"], np.nan, "K", BARRETT_QUOTED_NOTE),
+        ("T0_K_quoted", BARRETT_QUOTED["T0_K"], np.nan, "K", BARRETT_QUOTED_NOTE),
     ]
     par = pd.DataFrame(rows, columns=["parameter", "value", "error", "unit", "note"])
 
@@ -149,7 +163,7 @@ def main():
         print(chk[chk.role == "held out"].to_string(index=False))
     print("constants for landau_qpe.py:")
     print(f"T1 = {fit.t1!r}\nT0 = {fit.t0!r}\nKAPPA_A_CM2_PER_K = {fit.kappa_a!r}\nA = {A!r}\nKAPPA = {kappa!r}\n"
-          f"A11 = {a11!r}\nA11_ERR = {a11_err!r}")
+          f"A11 = {a11!r}\nA11_ERR = {a11_err!r}\nA11_EIGER = {eiger.a11!r}\nA11_EIGER_ERR = {eiger.a11_err!r}")
 
 
 if __name__ == "__main__":

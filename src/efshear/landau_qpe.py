@@ -21,7 +21,10 @@ Polynomial (SI units, T in kelvin), as in ``efshear.landau`` but with a1 replace
    measured values there. kappa = (kappa A)/A.
 3. Quartic coefficients. a11 is fitted to Jacobsen's TASP parallel gaps at 3.4 and 6.8 kV/cm through
    Delta(E)^2/Delta(0)^2 = 1 + 6 a11 P^2/a1(2 K), with 2 a1 P + 4 a11 P^3 = E and Delta(0) the TASP zero-field gap.
-   The EIGER points at 4.5 and 9 kV/cm are held out. a12 = a11 (1.37/1.70), which keeps Bai's ratio.
+   This TASP value is the central a11. The EIGER series (4.5 and 9 kV/cm) is calibrated separately with its own
+   zero-field point (``fit_a11("EIGER")``, constant A11_EIGER); the difference is an instrument systematic. TASP is
+   central for its finer low-energy resolution (cold triple-axis, E_f = 8 meV, against thermal, 14.7 meV).
+   a12 = a11 (1.37/1.70), which keeps Bai's ratio.
 4. Perpendicular branch, three cases: "landau" 1 + a12 P^2/a1 (central), "zero" 1 (no hardening), "parallel"
    1 + 6 a11 P^2/a1 (parallel-like hardening).
 
@@ -30,9 +33,11 @@ This is a model with stated inputs, not a measurement. The fitted constants belo
 """
 
 from math import copysign, isclose, nan, sqrt
+from pathlib import Path
 from typing import NamedTuple
 
 import numpy as np
+import pandas as pd
 from scipy.optimize import least_squares
 
 from . import landau
@@ -46,6 +51,8 @@ __all__ = [
     "KAPPA",
     "A11",
     "A11_ERR",
+    "A11_EIGER",
+    "A11_EIGER_ERR",
     "A12",
     "A12_OVER_A11",
     "BAI_MATCH_RANGE_K",
@@ -59,6 +66,12 @@ __all__ = [
     "QpeShifts",
     "shifts",
     "fit_a11",
+    "INSTRUMENTS",
+    "CENTRAL_INSTRUMENT",
+    "JACOBSEN_FIG5A",
+    "InstrumentA11",
+    "instrument_gaps",
+    "fit_a11_instrument",
     "PERPENDICULAR_CASES",
     "perpendicular_shift_qpe",
 ]
@@ -87,6 +100,9 @@ KAPPA = 4.398619860742887e-05
 #: a11 fitted to the TASP parallel gaps, SI units, and its one-standard-deviation error from the gap error bars.
 A11 = 2765899704.5548654
 A11_ERR = 212876184.51355556
+#: a11 from the EIGER series with its own zero-field point (instrument systematic), SI units, and its error.
+A11_EIGER = 661471270.8233618
+A11_EIGER_ERR = 76587700.28499036
 #: a12 = a11 * A12_OVER_A11, SI units.
 A12 = A11 * A12_OVER_A11
 
@@ -183,7 +199,7 @@ class QpeShifts(NamedTuple):
     perpendicular_sq: float
 
 
-def shifts(field_kV_cm, T, a11=None, a12=None):
+def shifts(field_kV_cm, T, a11=None, a12=None):  # a11 default: the central (TASP) value
     """P_z, parallel 1 + 6 a11 P^2/a1 and perpendicular (central) 1 + a12 P^2/a1 at T."""
     a11 = A11 if a11 is None else a11
     a12 = a11 * A12_OVER_A11 if a12 is None else a12
@@ -192,8 +208,13 @@ def shifts(field_kV_cm, T, a11=None, a12=None):
     return QpeShifts(T, field_kV_cm, a, p, 1 + 6 * a11 * p * p / a, 1 + a12 * p * p / a)
 
 
-def fit_a11(fields_kV_cm, delta_meV, delta_err_meV, delta0_meV, a1_value, p0=1e9):
-    """Fit a11 to Delta(E) = Delta(0) sqrt(1 + 6 a11 P(E)^2/a1), weighted by the gap errors; returns (a11, error)."""
+def fit_a11(fields_kV_cm, delta_meV=None, delta_err_meV=None, delta0_meV=None, a1_value=None, p0=1e9):
+    """Fit a11 to Delta(E) = Delta(0) sqrt(1 + 6 a11 P(E)^2/a1), weighted by the gap errors; returns (a11, error).
+
+    ``fit_a11("TASP")`` or ``fit_a11("EIGER")`` instead fits one instrument's series of Jacobsen Fig. 5(a) with that
+    instrument's own zero-field point and returns an ``InstrumentA11`` (see ``fit_a11_instrument``)."""
+    if isinstance(fields_kV_cm, str):
+        return fit_a11_instrument(fields_kV_cm)
     fields = np.asarray(fields_kV_cm, float)
     d = np.asarray(delta_meV, float)
     s = np.asarray(delta_err_meV, float)
@@ -208,6 +229,54 @@ def fit_a11(fields_kV_cm, delta_meV, delta_err_meV, delta0_meV, a1_value, p0=1e9
     sol = least_squares(resid, [1.0], bounds=([1e-6], [np.inf]), xtol=1e-14, ftol=1e-14, gtol=1e-14)
     err = float(np.sqrt(np.linalg.inv(sol.jac.T @ sol.jac)[0, 0])) * p0
     return float(sol.x[0] * p0), err
+
+
+#: Jacobsen et al. (2024) Fig. 5(a), as extracted in this repository.
+JACOBSEN_FIG5A = Path(__file__).resolve().parents[2] / "data" / "literature" / "STO" / "jacobsen_2024" / \
+    "fig5a_gap_vs_field.csv"
+#: Instruments of Fig. 5(a): TASP (cold triple-axis, E_f = 8 meV) at 0, 3.4, 6.8 kV/cm; EIGER (thermal, E_f = 14.7 meV)
+#: at 0, 4.5, 9 kV/cm. Each series is referred to its own zero-field point.
+INSTRUMENTS = ("TASP", "EIGER")
+#: Central calibration: TASP, for its finer energy resolution at low energy (not chosen by agreement with any model).
+CENTRAL_INSTRUMENT = "TASP"
+
+
+class InstrumentA11(NamedTuple):
+    """a11 from one instrument's parallel gaps, its error from the gap error bars, and the a11 values with that
+    instrument's zero-field gap at its -1 and +1 standard-deviation ends (a separate uncertainty row)."""
+
+    instrument: str
+    a11: float
+    a11_err: float
+    a11_zero_minus: float
+    a11_zero_plus: float
+    delta0_meV: float
+    delta0_err_meV: float
+    fields_kV_cm: tuple
+
+
+def instrument_gaps(instrument, path=JACOBSEN_FIG5A):
+    """(zero-field row, field rows) of one instrument in Jacobsen Fig. 5(a); the zero-field tag is inferred (README)."""
+    if instrument not in INSTRUMENTS:
+        raise ValueError(f"instrument must be one of {INSTRUMENTS}")
+    table = pd.read_csv(path, comment="#")
+    mine = table[table.instrument == instrument]
+    zero = mine[np.isclose(mine.field_nominal_kV_cm, 0)]
+    if len(zero) != 1:
+        raise ValueError(f"{instrument}: expected one zero-field point, found {len(zero)}")
+    return zero.iloc[0], mine[mine.field_nominal_kV_cm > 0]
+
+
+def fit_a11_instrument(instrument, a1_value=None, path=JACOBSEN_FIG5A):
+    """a11 from one instrument's Fig. 5(a) series with its own zero-field gap, at a1(2 K) of the calibrated model."""
+    a1_value = a1(2.0) if a1_value is None else a1_value
+    zero, rows = instrument_gaps(instrument, path)
+    d0, s0 = float(zero.delta_meV), float(zero.delta_err_meV)
+    args = (rows.field_kV_cm, rows.delta_meV, rows.delta_err_meV)
+    a11, err = fit_a11(*args, d0, a1_value)
+    minus = fit_a11(*args, d0 - s0, a1_value)[0]
+    plus = fit_a11(*args, d0 + s0, a1_value)[0]
+    return InstrumentA11(instrument, a11, err, minus, plus, d0, s0, tuple(float(f) for f in rows.field_kV_cm))
 
 
 #: Cases for the perpendicular squared-frequency ratio (decision of 22 Dec 2026): central and two limits.

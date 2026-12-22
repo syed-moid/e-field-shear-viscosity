@@ -115,3 +115,42 @@ def test_calibration_csv_matches_constants():
 
 def test_landau_module_unchanged_values():
     assert landau.A11 == 1.70e9 and landau.A12 == 1.37e9
+
+
+def test_tasp_instrument_fit_equals_step4_value_exactly():
+    tasp = q.fit_a11("TASP")
+    assert tasp.a11 == q.A11 and tasp.a11_err == q.A11_ERR
+    assert tasp.fields_kV_cm == pytest.approx((3.4, 6.8), abs=0.02)
+    assert q.CENTRAL_INSTRUMENT == "TASP"
+
+
+def test_eiger_instrument_fit_matches_constant():
+    eiger = q.fit_a11("EIGER")
+    assert (eiger.a11, eiger.a11_err) == pytest.approx((q.A11_EIGER, q.A11_EIGER_ERR), rel=1e-9)
+    assert eiger.fields_kV_cm == pytest.approx((4.5, 9.0), abs=0.1)
+    assert eiger.a11_zero_plus < eiger.a11 < eiger.a11_zero_minus  # larger zero gap -> less hardening needed
+
+
+@pytest.mark.parametrize("instrument, fields, a11, delta0", [("TASP", (3.4, 6.8), 2.2e9, 1.4),
+                                                              ("EIGER", (4.5, 9.0), 7.0e8, 1.8)])
+def test_synthetic_refit_per_instrument(tmp_path, instrument, fields, a11, delta0):
+    a1_2 = q.a1(2.0)
+    rows = [("0", 0.0, delta0, 0.3, instrument)]
+    for f in fields:
+        gap = delta0 * np.sqrt(1 + 6 * a11 * q.polarisation(f, a1_2, a11) ** 2 / a1_2)
+        rows.append((str(f), f, gap, 0.1, instrument))
+    other = "EIGER" if instrument == "TASP" else "TASP"
+    rows += [("0", 0.0, 9.0, 0.3, other), ("5", 5.0, 9.9, 0.1, other)]  # must be ignored
+    frame = pd.DataFrame(rows, columns=["field_kV_cm", "field_nominal_kV_cm", "delta_meV", "delta_err_meV",
+                                        "instrument"])
+    frame["field_kV_cm"] = frame.field_nominal_kV_cm
+    path = tmp_path / "fig5a.csv"
+    frame.to_csv(path, index=False)
+    res = q.fit_a11_instrument(instrument, path=path)
+    assert res.a11 == pytest.approx(a11, rel=1e-7)
+    assert res.delta0_meV == delta0
+
+
+def test_unknown_instrument_rejected():
+    with pytest.raises(ValueError):
+        q.fit_a11("IN8")
