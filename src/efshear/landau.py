@@ -16,7 +16,8 @@ illustrative energies only; no neutron fit or measured width is inferred.
 Ported from the author's working script ``landau_screen.py`` (21 December 2026); formulae and constants unchanged.
 """
 
-from math import exp, expm1, isclose, sqrt, tanh
+from math import copysign, exp, expm1, isclose, nan, sqrt, tanh
+from typing import NamedTuple
 
 __all__ = [
     "T",
@@ -30,6 +31,12 @@ __all__ = [
     "thermal",
     "ratios",
     "xy_ratio",
+    "a1",
+    "LandauShifts",
+    "shifts",
+    "PERPENDICULAR_CASES",
+    "perpendicular_shift",
+    "omega_model_cm1",
 ]
 
 #: Temperature of the screen, K.
@@ -83,3 +90,73 @@ def xy_ratio(field_kV_cm, L_ratio=1.0, width_ratio=1.0):
     t = ratios(field_kV_cm)[2]
     x = HC_KB_CM * CENTER_CM / T
     return thermal(t * x) / thermal(x) * L_ratio**2 / (t**4 * width_ratio)
+
+
+# Temperature-dependent extension. Same polynomial and coefficients; a1 at any T from the Barrett form above.
+# Strain-relaxed bulk cubic polynomial; ignores the antiferrodistortive tetragonal phase below about 105 K and domain
+# structure; model, not measurement. With these coefficients a1(T) <= 0 for T <= 30 K (the Barrett form changes sign
+# at 30 K): the polynomial has no paraelectric state there, and ``shifts`` returns NaN with ``paraelectric`` False.
+
+
+def a1(T):
+    """Bai et al. (2015) Table 1: a1(T) = 4.05e7 [coth(54/T) - coth(54/30)], SI units; a1(300 K) equals ``A1``."""
+    if not T > 0:
+        raise ValueError("Need a positive temperature")
+    return 4.05e7 * (1 / tanh(54 / T) - 1 / tanh(54 / 30))
+
+
+class LandauShifts(NamedTuple):
+    """Equilibrium P_z (C/m^2) and squared-frequency ratios at a [001] field; NaN where a1 <= 0."""
+
+    T: float
+    field_kV_cm: float
+    a1: float
+    P_z: float
+    parallel_sq: float
+    perpendicular_sq: float
+    paraelectric: bool
+
+
+def shifts(field_kV_cm, T):
+    """P_z and the squared-frequency ratios 1 + 6 a11 P^2/a1 (parallel) and 1 + a12 P^2/a1 (perpendicular).
+
+    Solves 2 a1 P + 4 a11 P^3 = E by Newton iteration from E/(2 a1) (as ``ratios`` does; from the cubic root when
+    that is smaller), 15 steps and then until converged. For
+    a1(T) <= 0 the cubic polynomial has no paraelectric reference state; P_z and both ratios are NaN and
+    ``paraelectric`` is False. No coupling to the antiferrodistortive order is included.
+    """
+    a = a1(T)
+    if a <= 0:
+        return LandauShifts(T, field_kV_cm, a, nan, nan, nan, False)
+    E = field_kV_cm * 1e5
+    p = abs(E) / (2 * a)
+    p = min(p, (abs(E) / (4 * A11)) ** (1 / 3))  # cubic-dominated start when a1 is small; equals E/(2 a1) otherwise
+    for n in range(200):  # the first 15 steps are those of ``ratios``, so the 300 K values agree bit for bit
+        if n >= 15 and isclose(2 * a * p + 4 * A11 * p**3, abs(E), rel_tol=1e-13, abs_tol=1e-10):
+            break
+        p -= (2 * a * p + 4 * A11 * p**3 - abs(E)) / (2 * a + 12 * A11 * p * p)
+    assert isclose(2 * a * p + 4 * A11 * p**3, abs(E), rel_tol=1e-12, abs_tol=1e-9)
+    p = copysign(p, E) if E else 0.0
+    return LandauShifts(T, field_kV_cm, a, p, 1 + 6 * A11 * p * p / a, 1 + A12 * p * p / a, True)
+
+
+#: Cases for the perpendicular squared-frequency ratio (Section 2.3 decision): central a12 value and two limits.
+PERPENDICULAR_CASES = ("landau", "zero", "parallel")
+
+
+def perpendicular_shift(field_kV_cm, T, case="landau"):
+    """Perpendicular squared-frequency ratio: "landau" = 1 + a12 P^2/a1 (central), "zero" = 1 (no hardening),
+    "parallel" = 1 + 6 a11 P^2/a1 (isotropic upper case). NaN where the model has no paraelectric state."""
+    if case not in PERPENDICULAR_CASES:
+        raise ValueError(f"case must be one of {PERPENDICULAR_CASES}")
+    s = shifts(field_kV_cm, T)
+    if case == "zero":
+        return 1.0 if s.paraelectric else nan
+    return s.perpendicular_sq if case == "landau" else s.parallel_sq
+
+
+def omega_model_cm1(T, omega_300_cm1=CENTER_CM):
+    """Zero-field soft-mode frequency from Omega proportional to sqrt(a1), normalised to ``omega_300_cm1`` at 300 K;
+    NaN where a1 <= 0."""
+    a = a1(T)
+    return omega_300_cm1 * sqrt(a / A1) if a > 0 else nan

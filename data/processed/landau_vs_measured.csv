@@ -1,0 +1,74 @@
+# landau_vs_measured.csv - produced by scripts/landau_shifts_vs_T.py
+# strain-relaxed bulk cubic Landau polynomial (Bai et al. 2015 Table 1); ignores the antiferrodistortive
+# tetragonal phase below about 105 K and domain structure; model, not measurement.
+# Model: Omega proportional to sqrt(a1(T)), normalised to 89 cm^-1 at 300 K (agreement at
+# 300 K is by construction). Model NaN where a1 <= 0. Below about 105 K the measured A2u and Eu
+# are tetragonal-phase components that the cubic model does not describe. No coefficient tuned.
+source,mode,T_K,omega_measured_cm1,omega_err_cm1,E_kV_cm,omega_model_cm1,model_over_measured
+Vogt 1995 (zero-field study reading),A2u,11.0559,17.3877,,0,,
+Vogt 1995 (zero-field study reading),A2u,17.2818,18.4264,,0,,
+Vogt 1995 (zero-field study reading),A2u,22.4613,19.6714,,0,,
+Vogt 1995 (zero-field study reading),A2u,28.6873,20.7102,,0,,
+Vogt 1995 (zero-field study reading),A2u,35.9405,22.3703,,0,9.13792,0.408484
+Vogt 1995 (zero-field study reading),A2u,42.1473,24.2367,,0,13.883,0.572808
+Vogt 1995 (zero-field study reading),A2u,46.2708,26.1016,,0,16.5895,0.635575
+Vogt 1995 (zero-field study reading),A2u,53.5097,28.3824,,0,20.8532,0.734721
+Vogt 1995 (zero-field study reading),A2u,60.7438,30.8702,,0,24.6769,0.799378
+Vogt 1995 (zero-field study reading),A2u,66.9458,32.9434,,0,27.6937,0.840646
+Vogt 1995 (zero-field study reading),A2u,72.1013,35.2229,,0,30.0515,0.853182
+Vogt 1995 (zero-field study reading),A2u,77.2569,37.5023,,0,32.2928,0.861088
+Vogt 1995 (zero-field study reading),A2u,79.8658,37.2972,,0,33.3871,0.895164
+Vogt 1995 (zero-field study reading),Eu,11.4983,9.74,,0,,
+Vogt 1995 (zero-field study reading),Eu,17.77,11.1969,,0,,
+Vogt 1995 (zero-field study reading),Eu,21.9512,12.8579,,0,,
+Vogt 1995 (zero-field study reading),Eu,28.223,14.9355,,0,,
+Vogt 1995 (zero-field study reading),Eu,35.5401,17.4283,,0,8.78462,0.504043
+Vogt 1995 (zero-field study reading),Eu,41.8118,20.1266,,0,13.6508,0.678249
+Vogt 1995 (zero-field study reading),Eu,47.0383,22.8235,,0,17.0676,0.74781
+Vogt 1995 (zero-field study reading),Eu,53.3101,25.5218,,0,20.7421,0.812722
+Vogt 1995 (zero-field study reading),Eu,60.6272,28.2216,,0,24.6181,0.872314
+Vogt 1995 (zero-field study reading),Eu,66.899,30.0923,,0,27.6718,0.919563
+Vogt 1995 (zero-field study reading),Eu,73.1707,32.9975,,0,30.5255,0.925085
+Vogt 1995 (zero-field study reading),Eu,80.4878,35.4903,,0,33.6443,0.947987
+Vogt 1995 (zero-field study reading),F1u,85.7143,38.3955,,0,35.753,0.931178
+Vogt 1995 (zero-field study reading),F1u,93.0314,41.3022,,0,38.5615,0.933642
+Vogt 1995 (zero-field study reading),F1u,96.1672,42.5479,,0,39.7189,0.933511
+Vogt 1995 (zero-field study reading),F1u,109.756,46.4977,,0,44.4598,0.956171
+Vogt 1995 (zero-field study reading),F1u,121.254,50.2377,,0,48.174,0.958922
+Vogt 1995 (zero-field study reading),F1u,130.662,53.1472,,0,51.0441,0.960429
+Vogt 1995 (zero-field study reading),F1u,142.16,56.2665,,0,54.3753,0.966389
+Vogt 1995 (zero-field study reading),F1u,150.523,58.7608,,0,56.6906,0.964769
+Vogt 1995 (zero-field study reading),F1u,162.021,61.6732,,0,59.7441,0.968721
+Vogt 1995 (zero-field study reading),F1u,172.474,64.5842,,0,62.4036,0.966236
+Vogt 1995 (zero-field study reading),F1u,181.881,66.4592,,0,64.7123,0.973714
+Vogt 1995 (zero-field study reading),F1u,192.334,69.1633,,0,67.1922,0.971501
+Vogt 1995 (zero-field study reading),F1u,200.697,70.83,,0,69.117,0.975816
+Vogt 1995 (zero-field study reading),F1u,208.014,72.909,,0,70.7613,0.970543
+Vogt 1995 (zero-field study reading),F1u,218.467,75.4062,,0,73.0505,0.96876
+Vogt 1995 (zero-field study reading),F1u,222.648,75.412,,0,73.9475,0.980581
+Vogt 1995 (zero-field study reading),F1u,231.011,76.8718,,0,75.7117,0.984908
+Vogt 1995 (zero-field study reading),F1u,240.418,78.9537,,0,77.6511,0.983501
+Vogt 1995 (zero-field study reading),F1u,248.78,80.4136,,0,79.3373,0.986615
+Vogt 1995 (zero-field study reading),F1u,262.369,83.122,,0,82.007,0.986586
+Vogt 1995 (zero-field study reading),F1u,273.868,84.9999,,0,84.2028,0.990623
+Vogt 1995 (zero-field study reading),F1u,287.456,87.0876,,0,86.7292,0.995884
+Vogt 1995 (zero-field study reading),F1u,297.909,88.9641,,0,88.6254,0.996193
+Yamada-Shirane 1969 Table II,soft TO,4.5,15.3245,2.41966,0,,
+Yamada-Shirane 1969 Table II,soft TO,15,15.3245,2.41966,0,,
+Yamada-Shirane 1969 Table II,soft TO,20,14.518,2.41966,0,,
+Yamada-Shirane 1969 Table II,soft TO,24,16.9376,1.61311,0,,
+Yamada-Shirane 1969 Table II,soft TO,40,21.777,1.61311,0,12.3586,0.567507
+Yamada-Shirane 1969 Table II,soft TO,50,26.6163,1.61311,0,18.8507,0.708239
+Yamada-Shirane 1969 Table II,soft TO,60,27.4228,1.61311,0,24.3002,0.886129
+Yamada-Shirane 1969 Table II,soft TO,78,37.1015,2.41966,0,32.6071,0.878861
+Yamada-Shirane 1969 Table II,soft TO,90,43.5539,2.41966,0,37.417,0.859095
+Yamada-Shirane 1969 Table II,soft TO,100,45.167,2.41966,0,41.0994,0.909943
+Yamada-Shirane 1969 Table II,soft TO,110,47.5867,2.41966,0,44.5412,0.936
+Yamada-Shirane 1969 Table II,soft TO,120,50.0064,2.41966,0,47.7804,0.955487
+Yamada-Shirane 1969 Table II,soft TO,130,54.0391,2.41966,0,50.8467,0.940923
+Yamada-Shirane 1969 Table II,soft TO,150,60.4916,2.41966,0,56.5483,0.934813
+Yamada-Shirane 1969 Table II,soft TO,175,62.9112,2.41966,0,63.0311,1.0019
+Yamada-Shirane 1969 Table II,soft TO,200,68.5571,2.41966,0,68.9585,1.00585
+Yamada-Shirane 1969 Table II,soft TO,225,75.0096,4.03277,0,74.4477,0.992509
+Yamada-Shirane 1969 Table II,soft TO,250,77.4292,4.83933,0,79.5803,1.02778
+Yamada-Shirane 1969 Table II,soft TO,293,87.1079,5.64588,0,87.7397,1.00725
