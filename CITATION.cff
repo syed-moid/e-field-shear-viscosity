@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "e-field-shear-viscosity"
+abstract: "Electric-field dependence of the Akhiezer shear viscosity of SrTiO3."
+type: software
+authors:
+  - family-names: Moid
+    given-names: Syed
+    affiliation: "Ronin Institute for Independent Scholarship 2.0"
+license: MIT
+repository-code: "https://github.com/syed-moid/e-field-shear-viscosity"
+references:
+  - type: article
+    authors:
+      - family-names: Moid
+        given-names: Syed
+    title: "Strain couplings and Akhiezer shear viscosity in cubic SrTiO3"
+    journal: "The European Physical Journal B"
+    volume: 99
+    start: 187
+    year: 2026
+    doi: "10.1140/epjb/s10051-026-01298-w"
