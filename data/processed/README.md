@@ -16,6 +16,13 @@ results from different regimes are never mixed or interpolated.
 | about 50–250 K | **not determined** | — |
 | 300 K | upper bound from the finite-mesh model, at fixed L and Γ | `field_bound_mesh.csv` |
 
+**Calibration of the field response.** Each curve uses one continuous model over the whole field axis. The central
+a11 comes from one common zero-field gap and one a11 fitted to all six parallel gaps of Jacobsen et al. (2024)
+Fig. 5(a) (`landau_qpe_calibration.csv`: χ², degrees of freedom, χ² profile interval). Fits of each instrument with its
+own zero-field point are sensitivities to fixing the two inferred baselines, not a measured instrument systematic.
+The measured ratios appear only as ratio-derived scenario points (`field_sector_xy_ratio_points.csv`), never stitched
+into a curve.
+
 **Cutoff test on every reported observable.** The near-Γ continuum sector holds only where the soft gap is small
 compared with the dispersion energy at the cutoff (Δ⊥ ≪ v·q_c). For each quantity quoted (the zero-field sector value
 B, the change D = η(E) − η(0), the fraction R = D/B, and for xz the anisotropy) the value is recomputed with q_c at 1,

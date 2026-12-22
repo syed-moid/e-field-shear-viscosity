@@ -2,9 +2,12 @@
 # Scope: quantum-paraelectric Barrett form calibrated to measured soft-mode frequencies; single tetragonal domain with axis along the field assumed below about 105 K; antiferrodistortive coupling not included.
 # Fit: Omega^2 = kappa A [(T1/2) coth(T1/2T) - T0] to Vogt (1995) Fig. 6 as read in Moid, Eur. Phys. J. B 99, 187
 # (2026) (F1u at T >= 110 K, Eu below 105 K) and the 2 K zero-field TASP gap of Jacobsen et al.,
-# Phys. Rev. B 110, 054302 (2024), Fig. 5(a); residual ln(Omega^2), unit weights. SI scale A: mean a1 over 150-300 K
-# matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015). a11 per instrument, each with its own zero-field point:
-# TASP (3.4, 6.8 kV/cm; central, finer low-energy resolution) and EIGER (4.5, 9 kV/cm; instrument systematic).
+# Phys. Rev. B 110, 054302 (2024), Fig. 5(a); unit-weight least squares in ln(Omega^2), covariance scaled by the
+# residual variance. SI scale A: mean a1 over 150-300 K matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015).
+# a11 (central): common zero-field gap and one a11 for all six parallel gaps (TASP 0, 3.4, 6.8; EIGER 0, 4.5, 9 kV/cm),
+# plotted errors as independent standard deviations, a1(2 K) fixed; chi^2 profile interval. Per-instrument fits
+# (each with its own zero; also with the zero-field points swapped) are sensitivities to fixing the two inferred
+# baselines, not a measured instrument systematic.
 # Commonly quoted Barrett T1 = 84 K, T0 = 38 K: Sawaguchi et al. 1963, as quoted in the literature; not checked against
 # the original here; from the dielectric constant, so the phonon-fitted values need not match.
 # Model with stated inputs, not a measurement.
@@ -60,9 +63,13 @@ Yamada-Shirane 1969,held out,24,0,16.9376,1.61311,12.6462,cm^-1,,0.746632,-2.660
 Yamada-Shirane 1969,held out,20,0,14.518,2.41966,11.58,cm^-1,,0.797632,-1.21421
 Yamada-Shirane 1969,held out,15,0,15.3245,2.41966,10.897,cm^-1,,0.711082,-1.82981
 Yamada-Shirane 1969,held out,4.5,0,15.3245,2.41966,10.7433,cm^-1,,0.701053,-1.89333
-Jacobsen TASP parallel gap,fit,2,3.40912,3.08067,0.107082,3.20204,meV,Delta(0) = TASP zero,1.0394,1.13342
-Jacobsen EIGER parallel gap,held out,2,4.54545,3.59576,0.118052,3.562,meV,Delta(0) = TASP zero,0.990611,-0.285985
-Jacobsen EIGER parallel gap,held out,2,4.54545,3.59576,0.118052,4.5471,meV,Delta(0) = EIGER zero,1.26457,8.05866
-Jacobsen TASP parallel gap,fit,2,6.81817,4.16482,0.0637128,4.13059,meV,Delta(0) = TASP zero,0.991781,-0.537241
-Jacobsen EIGER parallel gap,held out,2,9.09095,4.41052,0.125338,4.58145,meV,Delta(0) = TASP zero,1.03876,1.36378
-Jacobsen EIGER parallel gap,held out,2,9.09095,4.41052,0.125338,5.84849,meV,Delta(0) = EIGER zero,1.32603,11.4728
+Jacobsen TASP parallel gap,fit (common gap),2,-3.82042e-05,1.37873,0.295314,1.48155,meV,common Delta0,1.07457,0.348162
+Jacobsen EIGER parallel gap,fit (common gap),2,-3.82042e-05,1.76003,0.473968,1.48155,meV,common Delta0,0.841774,-0.587556
+Jacobsen TASP parallel gap,fit (common gap),2,3.40912,3.08067,0.107082,3.17884,meV,common Delta0,1.03187,0.916769
+Jacobsen EIGER parallel gap,fit (common gap),2,4.54545,3.59576,0.118052,3.53883,meV,common Delta0,0.984166,-0.482282
+Jacobsen TASP parallel gap,fit (common gap),2,6.81817,4.16482,0.0637128,4.10897,meV,common Delta0,0.986591,-0.876555
+Jacobsen EIGER parallel gap,fit (common gap),2,9.09095,4.41052,0.125338,4.56158,meV,common Delta0,1.03425,1.20522
+Jacobsen TASP parallel gap,per-instrument sensitivity,2,3.40912,3.08067,0.107082,3.20204,meV,Delta(0) = TASP zero,1.0394,1.13342
+Jacobsen EIGER parallel gap,per-instrument sensitivity,2,4.54545,3.59576,0.118052,3.48332,meV,Delta(0) = EIGER zero,0.968729,-0.952484
+Jacobsen TASP parallel gap,per-instrument sensitivity,2,6.81817,4.16482,0.0637128,4.13059,meV,Delta(0) = TASP zero,0.991781,-0.537241
+Jacobsen EIGER parallel gap,per-instrument sensitivity,2,9.09095,4.41052,0.125338,4.5101,meV,Delta(0) = EIGER zero,1.02258,0.794487

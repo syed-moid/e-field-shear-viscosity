@@ -102,7 +102,11 @@ def test_constants_reproduce_calibration():
     tasp = jac[(jac.instrument == "TASP") & (jac.field_nominal_kV_cm > 0)]
     a11, err = q.fit_a11(tasp.field_kV_cm, tasp.delta_meV, tasp.delta_err_meV, float(zero.loc["TASP", "delta_meV"]),
                          q.a1(2.0))
-    assert (a11, err) == pytest.approx((q.A11, q.A11_ERR), rel=1e-6)
+    assert (a11, err) == pytest.approx((q.A11_TASP, q.A11_TASP_ERR), rel=1e-6)
+    common = q.fit_a11_common()
+    assert (common.a11, common.a11_err) == pytest.approx((q.A11, q.A11_ERR), rel=1e-6)
+    assert (common.delta0_meV, common.delta0_err_meV) == pytest.approx((q.DELTA0_COMMON_MEV,
+                                                                         q.DELTA0_COMMON_ERR_MEV), rel=1e-6)
 
 
 def test_calibration_csv_matches_constants():
@@ -110,6 +114,8 @@ def test_calibration_csv_matches_constants():
     assert par.loc["T1_K", "value"] == pytest.approx(q.T1, rel=1e-5)
     assert par.loc["T0_K", "value"] == pytest.approx(q.T0, rel=1e-5)
     assert par.loc["a11_SI", "value"] == pytest.approx(q.A11, rel=1e-5)
+    assert par.loc["a11_TASP_SI", "value"] == pytest.approx(q.A11_TASP, rel=1e-5)
+    assert par.loc["a11_profile_lo", "value"] < q.A11 < par.loc["a11_profile_hi", "value"]
     assert par.loc["a1_min_0_300K_SI", "value"] > 0
 
 
@@ -119,9 +125,33 @@ def test_landau_module_unchanged_values():
 
 def test_tasp_instrument_fit_equals_step4_value_exactly():
     tasp = q.fit_a11("TASP")
-    assert tasp.a11 == q.A11 and tasp.a11_err == q.A11_ERR
+    assert tasp.a11 == q.A11_TASP and tasp.a11_err == q.A11_TASP_ERR
     assert tasp.fields_kV_cm == pytest.approx((3.4, 6.8), abs=0.02)
-    assert q.CENTRAL_INSTRUMENT == "TASP"
+    assert q.CENTRAL_CALIBRATION == "common"
+
+
+def test_common_fit_values_and_profile():
+    c = q.fit_a11_common()
+    assert c.dof == 4 and c.dof_per_instrument == 2
+    assert c.chi2 == pytest.approx(3.76, abs=0.005) and c.chi2_per_instrument == pytest.approx(3.05, abs=0.005)
+    assert c.delta0_meV == pytest.approx(1.482, abs=5e-4) and c.a11 == pytest.approx(1.81e9, rel=2e-3)
+    assert c.a11_profile_lo < c.a11 < c.a11_profile_hi
+    assert c.a11_zero_plus < c.a11 < c.a11_zero_minus  # larger zero gap -> less hardening needed
+
+
+def test_synthetic_common_refit(tmp_path):
+    a1_2, a11, d0 = q.a1(2.0), 2.4e9, 1.55
+    rows = []
+    for inst, fields in (("TASP", (0.0, 3.4, 6.8)), ("EIGER", (0.0, 4.5, 9.0))):
+        for f in fields:
+            gap = d0 * np.sqrt(1 + 6 * a11 * q.polarisation(f, a1_2, a11) ** 2 / a1_2)
+            rows.append((f, f, gap, 0.1, inst))
+    path = tmp_path / "fig5a.csv"
+    pd.DataFrame(rows, columns=["field_kV_cm", "field_nominal_kV_cm", "delta_meV", "delta_err_meV",
+                                "instrument"]).to_csv(path, index=False)
+    c = q.fit_a11_common(path=path)
+    assert c.a11 == pytest.approx(a11, rel=1e-6) and c.delta0_meV == pytest.approx(d0, rel=1e-8)
+    assert c.chi2 < 1e-12
 
 
 def test_eiger_instrument_fit_matches_constant():

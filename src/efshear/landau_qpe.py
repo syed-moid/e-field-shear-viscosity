@@ -19,12 +19,15 @@ Polynomial (SI units, T in kelvin), as in ``efshear.landau`` but with a1 replace
 2. SI scale. A is fixed by matching the mean of a1 over 150-300 K (1 K grid) to the mean of the a1 of G. Bai et al.,
    J. Adv. Dielectr. 5, 1550031 (2015), Table 1, over the same grid. Bai's Omega lies within about 7 % of the
    measured values there. kappa = (kappa A)/A.
-3. Quartic coefficients. a11 is fitted to Jacobsen's TASP parallel gaps at 3.4 and 6.8 kV/cm through
-   Delta(E)^2/Delta(0)^2 = 1 + 6 a11 P^2/a1(2 K), with 2 a1 P + 4 a11 P^3 = E and Delta(0) the TASP zero-field gap.
-   This TASP value is the central a11. The EIGER series (4.5 and 9 kV/cm) is calibrated separately with its own
-   zero-field point (``fit_a11("EIGER")``, constant A11_EIGER); the difference is an instrument systematic. TASP is
-   central for its finer low-energy resolution (cold triple-axis, E_f = 8 meV, against thermal, 14.7 meV).
-   a12 = a11 (1.37/1.70), which keeps Bai's ratio.
+3. Quartic coefficients. Delta(E) = Delta0 sqrt(1 + 6 a11 P^2/a1(2 K)), with 2 a1 P + 4 a11 P^3 = E and a1(2 K) of
+   the calibrated model held fixed. Central (``fit_a11_common``): one zero-field gap Delta0 and one a11 fitted to all
+   six parallel gaps of Jacobsen Fig. 5(a) (TASP 0, 3.4, 6.8 kV/cm; EIGER 0, 4.5, 9 kV/cm), the plotted vertical
+   errors taken as independent standard deviations; chi^2 and degrees of freedom are reported, the a11 interval is
+   the chi^2 profile (Delta0 refitted at each a11, Delta chi^2 = 1), and a11 with Delta0 fixed at its -1 and +1 sigma
+   ends is a separate uncertainty row. Sensitivity: each instrument fitted with its own zero-field point
+   (``fit_a11("TASP")``, ``fit_a11("EIGER")``; constants A11_TASP, A11_EIGER); their ratio is a sensitivity to fixing
+   the two inferred baselines, not a measured instrument systematic. One continuous model is used per curve; ratios
+   to different zero-field points are not combined. a12 = a11 (1.37/1.70), which keeps Bai's ratio.
 4. Perpendicular branch, three cases: "landau" 1 + a12 P^2/a1 (central), "zero" 1 (no hardening), "parallel"
    1 + 6 a11 P^2/a1 (parallel-like hardening).
 
@@ -51,6 +54,10 @@ __all__ = [
     "KAPPA",
     "A11",
     "A11_ERR",
+    "DELTA0_COMMON_MEV",
+    "DELTA0_COMMON_ERR_MEV",
+    "A11_TASP",
+    "A11_TASP_ERR",
     "A11_EIGER",
     "A11_EIGER_ERR",
     "A12",
@@ -66,8 +73,10 @@ __all__ = [
     "QpeShifts",
     "shifts",
     "fit_a11",
+    "CommonA11",
+    "fit_a11_common",
     "INSTRUMENTS",
-    "CENTRAL_INSTRUMENT",
+    "CENTRAL_CALIBRATION",
     "JACOBSEN_FIG5A",
     "InstrumentA11",
     "instrument_gaps",
@@ -97,10 +106,17 @@ KAPPA_A_CM2_PER_K = 31.405083533934036
 A = 713975.84988465
 #: kappa = Omega^2 / a1, cm^-2 per SI unit of a1.
 KAPPA = 4.398619860742887e-05
-#: a11 fitted to the TASP parallel gaps, SI units, and its one-standard-deviation error from the gap error bars.
-A11 = 2765899704.5548654
-A11_ERR = 212876184.51355556
-#: a11 from the EIGER series with its own zero-field point (instrument systematic), SI units, and its error.
+#: Central a11: common-gap fit to all six parallel gaps (fit_a11_common), SI units, and its linearised standard
+#: error (large: a11 and Delta0 are strongly correlated; the chi^2 profile interval is in the calibration table).
+A11 = 1809598493.4208045
+A11_ERR = 1654272082.076928
+#: Common zero-field gap of that fit, meV, and its standard error.
+DELTA0_COMMON_MEV = 1.4815470907996318
+DELTA0_COMMON_ERR_MEV = 0.24755417421749165
+#: Sensitivity: a11 from the TASP series with its own zero-field point, SI units, and its error.
+A11_TASP = 2765899704.5548654
+A11_TASP_ERR = 212876184.51355556
+#: Sensitivity: a11 from the EIGER series with its own zero-field point, SI units, and its error.
 A11_EIGER = 661471270.8233618
 A11_EIGER_ERR = 76587700.28499036
 #: a12 = a11 * A12_OVER_A11, SI units.
@@ -237,8 +253,8 @@ JACOBSEN_FIG5A = Path(__file__).resolve().parents[2] / "data" / "literature" / "
 #: Instruments of Fig. 5(a): TASP (cold triple-axis, E_f = 8 meV) at 0, 3.4, 6.8 kV/cm; EIGER (thermal, E_f = 14.7 meV)
 #: at 0, 4.5, 9 kV/cm. Each series is referred to its own zero-field point.
 INSTRUMENTS = ("TASP", "EIGER")
-#: Central calibration: TASP, for its finer energy resolution at low energy (not chosen by agreement with any model).
-CENTRAL_INSTRUMENT = "TASP"
+#: Central calibration: one common zero-field gap for both instruments (per-instrument fits are sensitivities).
+CENTRAL_CALIBRATION = "common"
 
 
 class InstrumentA11(NamedTuple):
@@ -277,6 +293,70 @@ def fit_a11_instrument(instrument, a1_value=None, path=JACOBSEN_FIG5A):
     minus = fit_a11(*args, d0 - s0, a1_value)[0]
     plus = fit_a11(*args, d0 + s0, a1_value)[0]
     return InstrumentA11(instrument, a11, err, minus, plus, d0, s0, tuple(float(f) for f in rows.field_kV_cm))
+
+
+class CommonA11(NamedTuple):
+    """Common-gap fit: zero-field gap (meV) and a11 (SI) with standard errors and covariance, chi^2 and degrees of
+    freedom; the chi^2-profile interval of a11 (Delta0 refitted); a11 with Delta0 fixed at its -1/+1 sigma ends; and
+    the summed chi^2 and degrees of freedom of the two per-instrument fits (each with its own zero)."""
+
+    delta0_meV: float
+    delta0_err_meV: float
+    a11: float
+    a11_err: float
+    covariance: np.ndarray
+    chi2: float
+    dof: int
+    a11_profile_lo: float
+    a11_profile_hi: float
+    a11_zero_minus: float
+    a11_zero_plus: float
+    chi2_per_instrument: float
+    dof_per_instrument: int
+
+
+def _gap_model(fields, delta0, a11, a1_value):
+    return np.array([delta0 * sqrt(1 + 6 * a11 * polarisation(f, a1_value, a11) ** 2 / a1_value) for f in fields])
+
+
+def fit_a11_common(a1_value=None, path=JACOBSEN_FIG5A, scale=1e9):
+    """One zero-field gap and one a11 for all points of Jacobsen Fig. 5(a) (both instruments), weighted by the plotted
+    errors as independent standard deviations, at fixed a1(2 K); returns CommonA11."""
+    a1_value = a1(2.0) if a1_value is None else a1_value
+    table = pd.read_csv(path, comment="#")
+    f, d, s = (table[c].to_numpy(float) for c in ("field_kV_cm", "delta_meV", "delta_err_meV"))
+
+    def resid(p, fields=f, gaps=d, sig=s):
+        return (_gap_model(fields, p[0], p[1] * scale, a1_value) - gaps) / sig
+
+    opts = dict(xtol=1e-15, ftol=1e-15, gtol=1e-15)
+    sol = least_squares(resid, [1.5, 2.0], bounds=([1e-6, 1e-6], [np.inf, np.inf]), **opts)
+    cov = np.linalg.inv(sol.jac.T @ sol.jac)
+    chi2 = float(sol.fun @ sol.fun)
+    d0, a11 = float(sol.x[0]), float(sol.x[1]) * scale
+    d0_err, a11_err = float(np.sqrt(cov[0, 0])), float(np.sqrt(cov[1, 1])) * scale
+
+    def chi2_at(a11_value):  # profile: refit Delta0 at fixed a11
+        r = least_squares(lambda p: resid([p[0], a11_value / scale]), [d0], **opts)
+        return float(r.fun @ r.fun)
+
+    from scipy.optimize import brentq
+    lo = brentq(lambda x: chi2_at(x) - chi2 - 1, a11 * 1e-3, a11, xtol=1e-6 * a11)
+    hi = brentq(lambda x: chi2_at(x) - chi2 - 1, a11, a11 * 50, xtol=1e-6 * a11)
+
+    def a11_at(delta0):  # Delta0 fixed, a11 refitted
+        r = least_squares(lambda p: resid([delta0, p[0]]), [a11 / scale], bounds=([1e-9], [np.inf]), **opts)
+        return float(r.x[0]) * scale
+
+    per_chi2, per_dof = 0.0, 0
+    for inst in INSTRUMENTS:
+        m = (table.instrument == inst).to_numpy()
+        r = least_squares(lambda p: resid(p, f[m], d[m], s[m]), [1.5, 2.0], bounds=([1e-6, 1e-6], [np.inf, np.inf]),
+                          **opts)
+        per_chi2 += float(r.fun @ r.fun)
+        per_dof += int(m.sum()) - 2
+    return CommonA11(d0, d0_err, a11, a11_err, cov * np.array([[1, scale], [scale, scale**2]]), chi2,
+                     len(f) - 2, lo, hi, a11_at(d0 - d0_err), a11_at(d0 + d0_err), per_chi2, per_dof)
 
 
 #: Cases for the perpendicular squared-frequency ratio (decision of 22 Dec 2026): central and two limits.

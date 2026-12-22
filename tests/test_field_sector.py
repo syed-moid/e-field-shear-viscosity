@@ -45,7 +45,7 @@ def test_zero_case_gives_no_change_at_any_field(table):
     assert len(rows) > 0
     assert (rows.delta_eta_Pas == 0).all()
     assert rows.S_D.isna().all() and rows.S_R.isna().all()  # zero by identity
-    for name in ("a11_zero_minus", "a11_zero_plus", "a11_EIGER", "pure_model"):
+    for name in ("a11_zero_minus", "a11_zero_plus", "a11_TASP", "a11_EIGER"):
         assert (rows[f"delta_eta_rel_{name}"] == 0).all()
 
 
@@ -92,6 +92,18 @@ def test_validity_summary_matches_rows(table):
                 assert bool(row.valid) == bool(part[f"valid_{X}"].iloc[0])
 
 
+def test_default_calibration_is_pure_model(xy, table):
+    assert xy.CALIBRATION == "pure_model" and (table.calibration == "pure_model").all()
+    assert set(table.ratio_source) <= {"none", "zero case", "model"}
+
+
+def test_ratio_points_are_markers_only():
+    pts = pd.read_csv(REPO / "data" / "processed" / "field_sector_xy_ratio_points.csv", comment="#")
+    assert set(pts.transport) == {"draft", "excess"} and set(pts.instrument) == {"TASP", "EIGER"}
+    two = pts[pts.T_K == pts.T_K.min()]
+    assert (pts.ratio_sq_T > 1).all() and len(two) > 0
+
+
 def test_pure_model_calibration_uses_model_everywhere(xy):
     measured = xy.measured_parallel_sq()
     for T in (2.0, 15.0, 40.0):
@@ -126,7 +138,7 @@ def test_small_field_change_is_quadratic(xy, table):
 def test_parallel_case_uses_measured_ratio_at_2K(xy):
     measured = xy.measured_parallel_sq()
     for field, (_, meas, _inst) in measured.items():
-        r2, source = xy.ratio_sq(field, 2.0, "parallel", q.A11, measured)
+        r2, source = xy.ratio_sq(field, 2.0, "parallel", q.A11, measured, "stitched")
         assert r2 == pytest.approx(meas, rel=1e-14)
         assert source == f"measured 2 K {_inst} x model T dependence"
         assert _inst == ("TASP" if field in (3.4, 6.8) else "EIGER")

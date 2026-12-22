@@ -54,8 +54,8 @@ def test_field_reversal(xz):
         for case in xy.CASES:
             out = []
             for f in (field, -field):
-                r2p, _ = xy.ratio_sq(f, T, "parallel", q.A11, measured)
-                r2q, _ = xy.ratio_sq(f, T, case, q.A11, measured)
+                r2p, _ = xy.ratio_sq(f, T, "parallel", q.A11, measured, "stitched")
+                r2q, _ = xy.ratio_sq(f, T, case, q.A11, measured, "stitched")
                 out.append(xz.point(d0, r2p, r2q, v, g, k, T))
             assert out[0] == pytest.approx(out[1], rel=0, abs=0, nan_ok=True)
 

@@ -9,11 +9,12 @@ analytic zone centre) with gap Delta_perp(E, T):
 - Delta_perp(E, T)^2 / Delta_perp(0, T)^2 in three cases: "landau" 1 + a12 P^2/a1 (central), "zero" 1 (no
   hardening; null test), "parallel" (parallel-like hardening; deliberately strong control). Neither the zero nor the
   parallel case is a confidence limit.
-- Calibration of the parallel ratio (column calibration): "pure_model" uses the calibrated model 1 + 6 a11 P^2/a1 at
-  every field; "stitched" (the earlier draft) uses Jacobsen's measured (Delta(E)/Delta(0))^2 at 2 K, TASP at 3.4 and
-  6.8 kV/cm and EIGER (with EIGER's own zero) at 4.5 and 9 kV/cm, carried to T by the model's T dependence of that
-  ratio, and the model at 1 and 2 kV/cm. The column calibration names the choice used for the central columns; the
-  other choice is the variant column of that name.
+- Calibration (column calibration): "pure_model", one continuous model over the whole field axis, a11 from the
+  common-gap fit to both instruments (src/efshear/landau_qpe.py, fit_a11_common). Ratios to different zero-field
+  points are not combined. The measured 2 K ratios (each instrument with its own zero) are written only as
+  ratio-derived scenario points for plotting (data/processed/field_sector_xy_ratio_points.csv), carried to T in two
+  stated ways (draft transport R_obs(2) R_model(T)/R_model(2); excess transport
+  1 + [R_obs(2) - 1][R_model(T) - 1]/[R_model(2) - 1]); both are modelling choices.
 Fixed inputs: |L| = rms of the two large Gamma-triplet eigenvalues of S. Moid, Eur. Phys. J. B 99, 187 (2026) at
 300 K (mode table); Gamma(T) = Vogt (1995) HWHM in that paper's reading, linearly interpolated, never extrapolated
 (temperatures outside 10.42-298.17 K are skipped and listed in the header); v = C D / hbar from Jacobsen's zero-field
@@ -23,8 +24,9 @@ result; model column "occupation_diagonal"), and the quantum Gaussian pair model
 "gaussian_pair": the doublet as one pair with identical spectra, src/efshear/kernels.py ``pair_quantum``), used for
 any comparison with xz. On gauss rows gauss_over_stress and gauss_over_occupation are D(gauss)/D(kernel) at the same
 point (a diagnostic, a ratio of absolute changes).
-Variant columns (sensitivities, reported separately, never combined): a11 at the -1 and +1 sigma ends of the TASP
-zero-field gap; a11(EIGER) with its own zero; the other calibration choice.
+Variant columns (sensitivities, reported separately, never combined): a11 with the common zero-field gap fixed at its
+-1 and +1 sigma ends (a11_zero_minus, a11_zero_plus); a11 from each instrument with its own zero (a11_TASP,
+a11_EIGER; sensitivity to fixing the two inferred baselines).
 
 Cutoff test (applies to every reported observable): with c = q_c/q_ref at 1, 1.5, 2 (q_ref = (1/11)(2 pi/a)), the
 zero-field sector value B(c), the change D(c) = eta(E, c) - eta(0, c) and the fraction R(c) = D(c)/B(c) are computed,
@@ -59,13 +61,14 @@ FITS = REPO / "data" / "processed" / "zero_field_dispersion_fits.csv"
 OUT = REPO / "data" / "processed" / "field_sector_xy.csv"
 OUT_VALIDITY = REPO / "data" / "processed" / "field_sector_xy_validity.csv"
 OUT_2K = REPO / "data" / "processed" / "field_sector_xy_2K_scenario.csv"
+OUT_POINTS = REPO / "data" / "processed" / "field_sector_xy_ratio_points.csv"
 
 TEMPERATURES = (10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0)
 FIELDS = (0.0, 1.0, 2.0, 3.4, 4.5, 6.8, 9.0)
 CASES = q.PERPENDICULAR_CASES
 XY_KERNELS = KERNELS + ("gauss",)
 CALIBRATIONS = ("stitched", "pure_model")
-CALIBRATION = "stitched"
+CALIBRATION = "pure_model"
 Q_REF = 2 * np.pi / A_CELL_M / MESH_N
 CUTOFF_FACTORS = (1.0, 1.5, 2.0)
 VALID_SPREAD = 0.05
@@ -199,12 +202,36 @@ def validity(frame, group, quantities, label_cols):
     return pd.DataFrame(summary)
 
 
+@lru_cache(maxsize=None)
 def variants():
-    """name -> (a11, calibration) for the sensitivity columns."""
-    tasp = q.fit_a11("TASP")
-    other = [c for c in CALIBRATIONS if c != CALIBRATION][0]
-    return {"a11_zero_minus": (tasp.a11_zero_minus, CALIBRATION), "a11_zero_plus": (tasp.a11_zero_plus, CALIBRATION),
-            "a11_EIGER": (q.A11_EIGER, CALIBRATION), other: (q.A11, other)}
+    """name -> (a11, calibration) for the sensitivity columns (all pure model)."""
+    common = q.fit_a11_common()
+    return {"a11_zero_minus": (common.a11_zero_minus, CALIBRATION),
+            "a11_zero_plus": (common.a11_zero_plus, CALIBRATION),
+            "a11_TASP": (q.A11_TASP, CALIBRATION), "a11_EIGER": (q.A11_EIGER, CALIBRATION)}
+
+
+def ratio_points(temperatures):
+    """Ratio-derived scenario points: the measured 2 K parallel ratio of each instrument (own zero), carried to T with
+    that instrument's own a11 in two stated ways, and the resulting xy sector fraction R (stress kernel) if the whole
+    perpendicular gap followed it (parallel-like case). For plotting as markers only."""
+    L, _ = pair_L_cm2()
+    own = {"TASP": q.A11_TASP, "EIGER": q.A11_EIGER}
+    rows = []
+    for nominal, (plotted, r_obs, inst) in sorted(measured_parallel_sq().items()):
+        for T in temperatures:
+            gamma = gamma_cm1(T)
+            if gamma is None:
+                continue
+            m_T = q.shifts(plotted, T, a11=own[inst]).parallel_sq
+            m_2 = q.shifts(plotted, T_JAC, a11=own[inst]).parallel_sq
+            for transport, r2 in (("draft", r_obs * m_T / m_2), ("excess", 1 + (r_obs - 1) * (m_T - 1) / (m_2 - 1))):
+                for vname, (v, _, _) in velocities().items():
+                    o = observables(lambda d, f: eta(d, v, gamma, L, T, "stress", f), q.omega_cm1(T), r2)
+                    rows.append({"T_K": T, "v_source": vname, "kernel": "stress", "instrument": inst,
+                                 "field_nominal_kV_cm": nominal, "field_kV_cm": plotted, "ratio_sq_2K": r_obs,
+                                 "transport": transport, "ratio_sq_T": r2, "delta_eta_rel": o["R"], "S_R": o["S_R"]})
+    return pd.DataFrame(rows)
 
 
 def table(temperatures, fields, gamma_of, delta0_of):
@@ -273,6 +300,10 @@ def main():
     write(OUT_VALIDITY, summary, "Validity summary per (T, v_source, quantity): worst S over rows (fields, cases, "
           "occupation and stress kernels), the worst row, rows passing and the point validity.",
           "field_sector_xy_validity")
+    write(OUT_POINTS, ratio_points(TEMPERATURES), "Ratio-derived scenario points (markers only): measured 2 K "
+          "parallel ratios of Jacobsen Fig. 5(a), each instrument with its own zero and its own a11, carried to T "
+          "(transport draft or excess), applied to the whole perpendicular gap; stress kernel. Not a reference result.",
+          "field_sector_xy_ratio_points")
     g2 = GAMMA_2K_MEV / q.MEV_PER_CM1
     two, _ = table([T_JAC], FIELDS, lambda T: g2, q.omega_cm1)
     write(OUT_2K, two, f"2 K scenario: Gamma = {GAMMA_2K_MEV} meV HWHM ({g2:.4f} cm^-1), the value Jacobsen et al. "

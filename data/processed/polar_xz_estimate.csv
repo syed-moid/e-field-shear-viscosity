@@ -9,93 +9,93 @@
 #     eta_polar = lambda^2 Gamma / (a_perp omega_perp^2) = (c44 Q44 P_z)^2 Gamma / (kappa a_perp^2),
 # c44 = 1.2350e+11 Pa. Columns: eta_polar_per_Q44sq in Pa s per (m^4 C^-2)^2; eta_polar = that x Q44^2; breakeven_Q44_m4_C2 = Q44 at which eta_polar equals reference_abs_Pas.
 T_K,field_kV_cm,extrapolated_field,case,P_z_C_m2,a_perp_SI,Gamma_hwhm_cm1,c44_Pa,eta_polar_per_Q44sq,reference,reference_abs_Pas,breakeven_Q44_m4_C2
-15,3.4,False,landau,0.0261846,4.22786e+06,0.494713,1.23499e+11,0.0349311,"low-T xy sector |Delta eta|, landau, stress",4.26796e-05,0.0349546
-15,3.4,False,zero,0.0261846,2.69959e+06,0.494713,1.23499e+11,0.0856755,"low-T xy sector |Delta eta|, landau, stress",4.26796e-05,0.0223194
-15,3.4,False,parallel,0.0261846,1.40779e+07,0.494713,1.23499e+11,0.00315047,"low-T xy sector |Delta eta|, landau, stress",4.26796e-05,0.116392
-15,4.5,False,landau,0.0296942,4.66499e+06,0.494713,1.23499e+11,0.036898,"low-T xy sector |Delta eta|, landau, stress",5.04019e-05,0.0369592
-15,4.5,False,zero,0.0296942,2.69959e+06,0.494713,1.23499e+11,0.110182,"low-T xy sector |Delta eta|, landau, stress",5.04019e-05,0.0213879
-15,4.5,False,parallel,0.0296942,1.73325e+07,0.494713,1.23499e+11,0.00267289,"low-T xy sector |Delta eta|, landau, stress",5.04019e-05,0.13732
-15,6.8,False,landau,0.0353588,5.48638e+06,0.494713,1.23499e+11,0.0378256,"low-T xy sector |Delta eta|, landau, stress",6.19788e-05,0.0404789
-15,6.8,False,zero,0.0353588,2.69959e+06,0.494713,1.23499e+11,0.156229,"low-T xy sector |Delta eta|, landau, stress",6.19788e-05,0.0199178
-15,6.8,False,parallel,0.0353588,2.34479e+07,0.494713,1.23499e+11,0.00207085,"low-T xy sector |Delta eta|, landau, stress",6.19788e-05,0.173001
-15,9,False,landau,0.0395852,6.1924e+06,0.494713,1.23499e+11,0.0372143,"low-T xy sector |Delta eta|, landau, stress",6.9739e-05,0.0432895
-15,9,False,zero,0.0395852,2.69959e+06,0.494713,1.23499e+11,0.195809,"low-T xy sector |Delta eta|, landau, stress",6.9739e-05,0.0188722
-15,9,False,parallel,0.0395852,2.87044e+07,0.494713,1.23499e+11,0.00173193,"low-T xy sector |Delta eta|, landau, stress",6.9739e-05,0.200666
-20,3.4,False,landau,0.0255387,4.5024e+06,0.578391,1.23499e+11,0.034256,"low-T xy sector |Delta eta|, landau, stress",4.31093e-05,0.0354746
-20,3.4,False,zero,0.0255387,3.04861e+06,0.578391,1.23499e+11,0.0747176,"low-T xy sector |Delta eta|, landau, stress",4.31093e-05,0.0240201
-20,3.4,False,parallel,0.0255387,1.38725e+07,0.578391,1.23499e+11,0.0036084,"low-T xy sector |Delta eta|, landau, stress",4.31093e-05,0.109302
-20,4.5,False,landau,0.0290982,4.93591e+06,0.578391,1.23499e+11,0.0370023,"low-T xy sector |Delta eta|, landau, stress",5.18252e-05,0.0374245
-20,4.5,False,zero,0.0290982,3.04861e+06,0.578391,1.23499e+11,0.0969974,"low-T xy sector |Delta eta|, landau, stress",5.18252e-05,0.0231148
-20,4.5,False,parallel,0.0290982,1.71001e+07,0.578391,1.23499e+11,0.00308296,"low-T xy sector |Delta eta|, landau, stress",5.18252e-05,0.129654
-20,6.8,False,landau,0.0348335,5.7532e+06,0.578391,1.23499e+11,0.0390305,"low-T xy sector |Delta eta|, landau, stress",6.52398e-05,0.0408841
-20,6.8,False,zero,0.0348335,3.04861e+06,0.578391,1.23499e+11,0.139002,"low-T xy sector |Delta eta|, landau, stress",6.52398e-05,0.0216644
-20,6.8,False,parallel,0.0348335,2.3185e+07,0.578391,1.23499e+11,0.00240331,"low-T xy sector |Delta eta|, landau, stress",6.52398e-05,0.16476
-20,9,False,landau,0.0391045,6.45709e+06,0.578391,1.23499e+11,0.0390489,"low-T xy sector |Delta eta|, landau, stress",7.44754e-05,0.0436719
-20,9,False,zero,0.0391045,3.04861e+06,0.578391,1.23499e+11,0.175178,"low-T xy sector |Delta eta|, landau, stress",7.44754e-05,0.0206189
-20,9,False,parallel,0.0391045,2.84257e+07,0.578391,1.23499e+11,0.00201494,"low-T xy sector |Delta eta|, landau, stress",7.44754e-05,0.192254
-25,3.4,False,landau,0.0241216,5.12587e+06,0.659532,1.23499e+11,0.0268857,"low-T xy sector |Delta eta|, landau, stress",3.30914e-05,0.035083
-25,3.4,False,zero,0.0241216,3.82893e+06,0.659532,1.23499e+11,0.048184,"low-T xy sector |Delta eta|, landau, stress",3.30914e-05,0.0262063
-25,3.4,False,parallel,0.0241216,1.3485e+07,0.659532,1.23499e+11,0.00388467,"low-T xy sector |Delta eta|, landau, stress",3.30914e-05,0.0922954
-25,4.5,False,landau,0.0277823,5.54939e+06,0.659532,1.23499e+11,0.0304292,"low-T xy sector |Delta eta|, landau, stress",4.1131e-05,0.0367654
-25,4.5,False,zero,0.0277823,3.82893e+06,0.659532,1.23499e+11,0.0639184,"low-T xy sector |Delta eta|, landau, stress",4.1131e-05,0.0253672
-25,4.5,False,parallel,0.0277823,1.66382e+07,0.659532,1.23499e+11,0.00338507,"low-T xy sector |Delta eta|, landau, stress",4.1131e-05,0.11023
-25,6.8,False,landau,0.0336668,6.35538e+06,0.659532,1.23499e+11,0.0340694,"low-T xy sector |Delta eta|, landau, stress",5.39807e-05,0.039805
-25,6.8,False,zero,0.0336668,3.82893e+06,0.659532,1.23499e+11,0.0938628,"low-T xy sector |Delta eta|, landau, stress",5.39807e-05,0.0239813
-25,6.8,False,parallel,0.0336668,2.2639e+07,0.659532,1.23499e+11,0.00268492,"low-T xy sector |Delta eta|, landau, stress",5.39807e-05,0.141793
-25,9,False,landau,0.0380345,7.05344e+06,0.659532,1.23499e+11,0.0353019,"low-T xy sector |Delta eta|, landau, stress",6.31327e-05,0.0422891
-25,9,False,zero,0.0380345,3.82893e+06,0.659532,1.23499e+11,0.119797,"low-T xy sector |Delta eta|, landau, stress",6.31327e-05,0.0229564
-25,9,False,parallel,0.0380345,2.78362e+07,0.659532,1.23499e+11,0.00226662,"low-T xy sector |Delta eta|, landau, stress",6.31327e-05,0.166893
-30,3.4,False,landau,0.02198,6.13865e+06,0.731918,1.23499e+11,0.0172735,"low-T xy sector |Delta eta|, landau, stress",2.12243e-05,0.0350531
-30,3.4,False,zero,0.02198,5.06178e+06,0.731918,1.23499e+11,0.025405,"low-T xy sector |Delta eta|, landau, stress",2.12243e-05,0.028904
-30,3.4,False,parallel,0.02198,1.30794e+07,0.731918,1.23499e+11,0.00380498,"low-T xy sector |Delta eta|, landau, stress",2.12243e-05,0.0746862
-30,4.5,False,landau,0.0257631,6.54124e+06,0.731918,1.23499e+11,0.0208999,"low-T xy sector |Delta eta|, landau, stress",2.76944e-05,0.0364019
-30,4.5,False,zero,0.0257631,5.06178e+06,0.731918,1.23499e+11,0.0349027,"low-T xy sector |Delta eta|, landau, stress",2.76944e-05,0.0281687
-30,4.5,False,parallel,0.0257631,1.60767e+07,0.731918,1.23499e+11,0.00345995,"low-T xy sector |Delta eta|, landau, stress",2.76944e-05,0.0894667
-30,6.8,False,landau,0.0318524,7.32326e+06,0.731918,1.23499e+11,0.0254886,"low-T xy sector |Delta eta|, landau, stress",3.85963e-05,0.0389135
-30,6.8,False,zero,0.0318524,5.06178e+06,0.731918,1.23499e+11,0.0533518,"low-T xy sector |Delta eta|, landau, stress",3.85963e-05,0.0268967
-30,6.8,False,parallel,0.0318524,2.18991e+07,0.731918,1.23499e+11,0.00285038,"low-T xy sector |Delta eta|, landau, stress",3.85963e-05,0.116365
-30,9,False,landau,0.0363615,8.00887e+06,0.731918,1.23499e+11,0.0277724,"low-T xy sector |Delta eta|, landau, stress",4.67108e-05,0.0410112
-30,9,False,zero,0.0363615,5.06178e+06,0.731918,1.23499e+11,0.0695261,"low-T xy sector |Delta eta|, landau, stress",4.67108e-05,0.02592
-30,9,False,parallel,0.0363615,2.70036e+07,0.731918,1.23499e+11,0.00244294,"low-T xy sector |Delta eta|, landau, stress",4.67108e-05,0.138278
-40,3.4,False,landau,0.0166714,9.27913e+06,0.913119,1.23499e+11,0.00542582,"low-T xy sector |Delta eta|, landau, stress",6.35806e-06,0.0342318
-40,3.4,False,zero,0.0166714,8.65961e+06,0.913119,1.23499e+11,0.00622992,"low-T xy sector |Delta eta|, landau, stress",6.35806e-06,0.0319463
-40,3.4,False,parallel,0.0166714,1.32721e+07,0.913119,1.23499e+11,0.00265218,"low-T xy sector |Delta eta|, landau, stress",6.35806e-06,0.0489622
-40,4.5,False,landau,0.0204885,9.5953e+06,0.913119,1.23499e+11,0.00766372,"low-T xy sector |Delta eta|, landau, stress",9.34602e-06,0.0349215
-40,4.5,False,zero,0.0204885,8.65961e+06,0.913119,1.23499e+11,0.00940936,"low-T xy sector |Delta eta|, landau, stress",9.34602e-06,0.0315162
-40,4.5,False,parallel,0.0204885,1.5626e+07,0.913119,1.23499e+11,0.00288975,"low-T xy sector |Delta eta|, landau, stress",9.34602e-06,0.05687
-40,6.8,False,landau,0.02687,1.02689e+07,0.913119,1.23499e+11,0.0115085,"low-T xy sector |Delta eta|, landau, stress",1.52112e-05,0.0363557
-40,6.8,False,zero,0.02687,8.65961e+06,0.913119,1.23499e+11,0.0161835,"low-T xy sector |Delta eta|, landau, stress",1.52112e-05,0.0306581
-40,6.8,False,parallel,0.02687,2.06414e+07,0.913119,1.23499e+11,0.00284833,"low-T xy sector |Delta eta|, landau, stress",1.52112e-05,0.073078
-40,9,False,landau,0.0316714,1.08955e+07,0.913119,1.23499e+11,0.0142029,"low-T xy sector |Delta eta|, landau, stress",2.01325e-05,0.0376496
-40,9,False,zero,0.0316714,8.65961e+06,0.913119,1.23499e+11,0.0224839,"low-T xy sector |Delta eta|, landau, stress",2.01325e-05,0.0299236
-40,9,False,parallel,0.0316714,2.5306e+07,0.913119,1.23499e+11,0.00263281,"low-T xy sector |Delta eta|, landau, stress",2.01325e-05,0.0874458
-300,3.4,False,landau,0.000933694,1.8207e+08,11.2969,1.23499e+11,5.46892e-07,300 K bound (a) soft manifold,8.86351e-09,0.127307
-300,3.4,False,landau,0.000933694,1.8207e+08,11.2969,1.23499e+11,5.46892e-07,300 K bound (b) all modes,7.67126e-08,0.374527
-300,3.4,False,zero,0.000933694,1.82068e+08,11.2969,1.23499e+11,5.46904e-07,300 K bound (a) soft manifold,8.86351e-09,0.127306
-300,3.4,False,zero,0.000933694,1.82068e+08,11.2969,1.23499e+11,5.46904e-07,300 K bound (b) all modes,7.67126e-08,0.374523
-300,3.4,False,parallel,0.000933694,1.82082e+08,11.2969,1.23499e+11,5.46817e-07,300 K bound (a) soft manifold,8.86351e-09,0.127316
-300,3.4,False,parallel,0.000933694,1.82082e+08,11.2969,1.23499e+11,5.46817e-07,300 K bound (b) all modes,7.67126e-08,0.374552
-300,6.8,False,landau,0.00186724,1.82075e+08,11.2969,1.23499e+11,2.18708e-06,300 K bound (a) soft manifold,3.54356e-08,0.127288
-300,6.8,False,landau,0.00186724,1.82075e+08,11.2969,1.23499e+11,2.18708e-06,300 K bound (b) all modes,3.06691e-07,0.374471
-300,6.8,False,zero,0.00186724,1.82068e+08,11.2969,1.23499e+11,2.18727e-06,300 K bound (a) soft manifold,3.54356e-08,0.127283
-300,6.8,False,zero,0.00186724,1.82068e+08,11.2969,1.23499e+11,2.18727e-06,300 K bound (b) all modes,3.06691e-07,0.374455
-300,6.8,False,parallel,0.00186724,1.82125e+08,11.2969,1.23499e+11,2.18588e-06,300 K bound (a) soft manifold,3.54356e-08,0.127323
-300,6.8,False,parallel,0.00186724,1.82125e+08,11.2969,1.23499e+11,2.18588e-06,300 K bound (b) all modes,3.06691e-07,0.374574
-300,9,False,landau,0.00247115,1.82081e+08,11.2969,1.23499e+11,3.83032e-06,300 K bound (a) soft manifold,6.20414e-08,0.127269
-300,9,False,landau,0.00247115,1.82081e+08,11.2969,1.23499e+11,3.83032e-06,300 K bound (b) all modes,5.36961e-07,0.374416
-300,9,False,zero,0.00247115,1.82068e+08,11.2969,1.23499e+11,3.83089e-06,300 K bound (a) soft manifold,6.20414e-08,0.12726
-300,9,False,zero,0.00247115,1.82068e+08,11.2969,1.23499e+11,3.83089e-06,300 K bound (b) all modes,5.36961e-07,0.374388
-300,9,False,parallel,0.00247115,1.82169e+08,11.2969,1.23499e+11,3.82663e-06,300 K bound (a) soft manifold,6.20414e-08,0.127331
-300,9,False,parallel,0.00247115,1.82169e+08,11.2969,1.23499e+11,3.82663e-06,300 K bound (b) all modes,5.36961e-07,0.374596
-300,25,True,landau,0.00685579,1.82172e+08,11.2969,1.23499e+11,2.94521e-05,300 K bound (a) soft manifold,4.74854e-07,0.126976
-300,25,True,landau,0.00685579,1.82172e+08,11.2969,1.23499e+11,2.94521e-05,300 K bound (b) all modes,4.10981e-06,0.373553
-300,25,True,zero,0.00685579,1.82068e+08,11.2969,1.23499e+11,2.9486e-05,300 K bound (a) soft manifold,4.74854e-07,0.126903
-300,25,True,zero,0.00685579,1.82068e+08,11.2969,1.23499e+11,2.9486e-05,300 K bound (b) all modes,4.10981e-06,0.373338
-300,25,True,parallel,0.00685579,1.82848e+08,11.2969,1.23499e+11,2.9235e-05,300 K bound (a) soft manifold,4.74854e-07,0.127447
-300,25,True,parallel,0.00685579,1.82848e+08,11.2969,1.23499e+11,2.9235e-05,300 K bound (b) all modes,4.10981e-06,0.374938
-300,50,True,landau,0.0136538,1.82483e+08,11.2969,1.23499e+11,0.000116421,300 K bound (a) soft manifold,1.84808e-06,0.125993
-300,50,True,landau,0.0136538,1.82483e+08,11.2969,1.23499e+11,0.000116421,300 K bound (b) all modes,1.5995e-05,0.370661
-300,50,True,zero,0.0136538,1.82068e+08,11.2969,1.23499e+11,0.000116953,300 K bound (a) soft manifold,1.84808e-06,0.125706
-300,50,True,zero,0.0136538,1.82068e+08,11.2969,1.23499e+11,0.000116953,300 K bound (b) all modes,1.5995e-05,0.369817
-300,50,True,parallel,0.0136538,1.85161e+08,11.2969,1.23499e+11,0.000113077,300 K bound (a) soft manifold,1.84808e-06,0.127842
-300,50,True,parallel,0.0136538,1.85161e+08,11.2969,1.23499e+11,0.000113077,300 K bound (b) all modes,1.5995e-05,0.376101
+15,3.4,False,landau,0.0292888,3.95059e+06,0.494713,1.23499e+11,0.0500542,"low-T xy sector |Delta eta|, landau, stress",3.70325e-05,0.0272001
+15,3.4,False,zero,0.0292888,2.69959e+06,0.494713,1.23499e+11,0.107194,"low-T xy sector |Delta eta|, landau, stress",3.70325e-05,0.0185869
+15,3.4,False,parallel,0.0292888,1.20136e+07,0.494713,1.23499e+11,0.00541275,"low-T xy sector |Delta eta|, landau, stress",3.70325e-05,0.0827147
+15,4.5,False,landau,0.0333989,4.32633e+06,0.494713,1.23499e+11,0.0542733,"low-T xy sector |Delta eta|, landau, stress",4.45357e-05,0.0286458
+15,4.5,False,zero,0.0333989,2.69959e+06,0.494713,1.23499e+11,0.139389,"low-T xy sector |Delta eta|, landau, stress",4.45357e-05,0.0178747
+15,4.5,False,parallel,0.0333989,1.48111e+07,0.494713,1.23499e+11,0.00463076,"low-T xy sector |Delta eta|, landau, stress",4.45357e-05,0.0980682
+15,6.8,False,landau,0.0400193,5.03516e+06,0.494713,1.23499e+11,0.0575273,"low-T xy sector |Delta eta|, landau, stress",5.60265e-05,0.0312076
+15,6.8,False,zero,0.0400193,2.69959e+06,0.494713,1.23499e+11,0.200127,"low-T xy sector |Delta eta|, landau, stress",5.60265e-05,0.0167319
+15,6.8,False,parallel,0.0400193,2.00885e+07,0.494713,1.23499e+11,0.00361414,"low-T xy sector |Delta eta|, landau, stress",5.60265e-05,0.124507
+15,9,False,landau,0.0449481,5.64588e+06,0.494713,1.23499e+11,0.0577191,"low-T xy sector |Delta eta|, landau, stress",6.38819e-05,0.0332682
+15,9,False,zero,0.0449481,2.69959e+06,0.494713,1.23499e+11,0.252457,"low-T xy sector |Delta eta|, landau, stress",6.38819e-05,0.0159073
+15,9,False,parallel,0.0449481,2.46355e+07,0.494713,1.23499e+11,0.00303152,"low-T xy sector |Delta eta|, landau, stress",6.38819e-05,0.145164
+20,3.4,False,landau,0.0284438,4.22846e+06,0.578391,1.23499e+11,0.0481769,"low-T xy sector |Delta eta|, landau, stress",3.68559e-05,0.0276588
+20,3.4,False,zero,0.0284438,3.04861e+06,0.578391,1.23499e+11,0.0926831,"low-T xy sector |Delta eta|, landau, stress",3.68559e-05,0.0199413
+20,3.4,False,parallel,0.0284438,1.18329e+07,0.578391,1.23499e+11,0.00615205,"low-T xy sector |Delta eta|, landau, stress",3.68559e-05,0.0774005
+20,4.5,False,landau,0.0326154,4.59992e+06,0.578391,1.23499e+11,0.0535272,"low-T xy sector |Delta eta|, landau, stress",4.51872e-05,0.029055
+20,4.5,False,zero,0.0326154,3.04861e+06,0.578391,1.23499e+11,0.121863,"low-T xy sector |Delta eta|, landau, stress",4.51872e-05,0.0192562
+20,4.5,False,parallel,0.0326154,1.45985e+07,0.578391,1.23499e+11,0.00531443,"low-T xy sector |Delta eta|, landau, stress",4.51872e-05,0.0922103
+20,6.8,False,landau,0.0393257,5.30392e+06,0.578391,1.23499e+11,0.0585313,"low-T xy sector |Delta eta|, landau, stress",5.829e-05,0.0315575
+20,6.8,False,zero,0.0393257,3.04861e+06,0.578391,1.23499e+11,0.177166,"low-T xy sector |Delta eta|, landau, stress",5.829e-05,0.0181387
+20,6.8,False,parallel,0.0393257,1.984e+07,0.578391,1.23499e+11,0.00418311,"low-T xy sector |Delta eta|, landau, stress",5.829e-05,0.118045
+20,9,False,landau,0.0443123,5.91214e+06,0.578391,1.23499e+11,0.059812,"low-T xy sector |Delta eta|, landau, stress",6.7486e-05,0.0335902
+20,9,False,zero,0.0443123,3.04861e+06,0.578391,1.23499e+11,0.224944,"low-T xy sector |Delta eta|, landau, stress",6.7486e-05,0.0173208
+20,9,False,parallel,0.0443123,2.43684e+07,0.578391,1.23499e+11,0.00352067,"low-T xy sector |Delta eta|, landau, stress",6.7486e-05,0.13845
+25,3.4,False,landau,0.0266029,4.861e+06,0.659532,1.23499e+11,0.0363622,"low-T xy sector |Delta eta|, landau, stress",2.74965e-05,0.0274988
+25,3.4,False,zero,0.0266029,3.82893e+06,0.659532,1.23499e+11,0.0586067,"low-T xy sector |Delta eta|, landau, stress",2.74965e-05,0.0216603
+25,3.4,False,parallel,0.0266029,1.1513e+07,0.659532,1.23499e+11,0.00648223,"low-T xy sector |Delta eta|, landau, stress",2.74965e-05,0.0651293
+25,4.5,False,landau,0.0308934,5.22076e+06,0.659532,1.23499e+11,0.0425117,"low-T xy sector |Delta eta|, landau, stress",3.49839e-05,0.0286866
+25,4.5,False,zero,0.0308934,3.82893e+06,0.659532,1.23499e+11,0.0790354,"low-T xy sector |Delta eta|, landau, stress",3.49839e-05,0.0210389
+25,4.5,False,parallel,0.0308934,1.41915e+07,0.659532,1.23499e+11,0.00575337,"low-T xy sector |Delta eta|, landau, stress",3.49839e-05,0.0779782
+25,6.8,False,landau,0.0377893,5.91146e+06,0.659532,1.23499e+11,0.0496126,"low-T xy sector |Delta eta|, landau, stress",4.72556e-05,0.0308625
+25,6.8,False,zero,0.0377893,3.82893e+06,0.659532,1.23499e+11,0.118257,"low-T xy sector |Delta eta|, landau, stress",4.72556e-05,0.01999
+25,6.8,False,parallel,0.0377893,1.93339e+07,0.659532,1.23499e+11,0.00463812,"low-T xy sector |Delta eta|, landau, stress",4.72556e-05,0.100938
+25,9,False,landau,0.0428996,6.51279e+06,0.659532,1.23499e+11,0.0526764,"low-T xy sector |Delta eta|, landau, stress",5.61843e-05,0.0326587
+25,9,False,zero,0.0428996,3.82893e+06,0.659532,1.23499e+11,0.152404,"low-T xy sector |Delta eta|, landau, stress",5.61843e-05,0.0192004
+25,9,False,parallel,0.0428996,2.3811e+07,0.659532,1.23499e+11,0.0039409,"low-T xy sector |Delta eta|, landau, stress",5.61843e-05,0.119401
+30,3.4,False,landau,0.0238657,5.8924e+06,0.731918,1.23499e+11,0.0221022,"low-T xy sector |Delta eta|, landau, stress",1.69209e-05,0.027669
+30,3.4,False,zero,0.0238657,5.06178e+06,0.731918,1.23499e+11,0.0299511,"low-T xy sector |Delta eta|, landau, stress",1.69209e-05,0.0237687
+30,3.4,False,parallel,0.0238657,1.1246e+07,0.731918,1.23499e+11,0.00606772,"low-T xy sector |Delta eta|, landau, stress",1.69209e-05,0.0528079
+30,4.5,False,landau,0.0282798,6.22807e+06,0.731918,1.23499e+11,0.0277789,"low-T xy sector |Delta eta|, landau, stress",2.27192e-05,0.0285982
+30,4.5,False,zero,0.0282798,5.06178e+06,0.731918,1.23499e+11,0.0420548,"low-T xy sector |Delta eta|, landau, stress",2.27192e-05,0.0232428
+30,4.5,False,parallel,0.0282798,1.37451e+07,0.731918,1.23499e+11,0.00570331,"low-T xy sector |Delta eta|, landau, stress",2.27192e-05,0.0631151
+30,6.8,False,landau,0.0354138,6.89072e+06,0.731918,1.23499e+11,0.0355866,"low-T xy sector |Delta eta|, landau, stress",3.2813e-05,0.0303654
+30,6.8,False,zero,0.0354138,5.06178e+06,0.731918,1.23499e+11,0.0659492,"low-T xy sector |Delta eta|, landau, stress",3.2813e-05,0.0223058
+30,6.8,False,parallel,0.0354138,1.86787e+07,0.731918,1.23499e+11,0.00484308,"low-T xy sector |Delta eta|, landau, stress",3.2813e-05,0.0823118
+30,9,False,landau,0.0406992,7.47739e+06,0.731918,1.23499e+11,0.0399156,"low-T xy sector |Delta eta|, landau, stress",4.05253e-05,0.0318634
+30,9,False,zero,0.0406992,5.06178e+06,0.731918,1.23499e+11,0.0871036,"low-T xy sector |Delta eta|, landau, stress",4.05253e-05,0.0215698
+30,9,False,parallel,0.0406992,2.30466e+07,0.731918,1.23499e+11,0.00420174,"low-T xy sector |Delta eta|, landau, stress",4.05253e-05,0.0982084
+40,3.4,False,landau,0.0174215,9.10223e+06,0.913119,1.23499e+11,0.00615758,"low-T xy sector |Delta eta|, landau, stress",4.61362e-06,0.0273726
+40,3.4,False,zero,0.0174215,8.65961e+06,0.913119,1.23499e+11,0.00680312,"low-T xy sector |Delta eta|, landau, stress",4.61362e-06,0.0260415
+40,3.4,False,parallel,0.0174215,1.1955e+07,0.913119,1.23499e+11,0.0035695,"low-T xy sector |Delta eta|, landau, stress",4.61362e-06,0.0359515
+40,4.5,False,landau,0.0217076,9.3468e+06,0.913119,1.23499e+11,0.00906633,"low-T xy sector |Delta eta|, landau, stress",7.01129e-06,0.0278089
+40,4.5,False,zero,0.0217076,8.65961e+06,0.913119,1.23499e+11,0.0105624,"low-T xy sector |Delta eta|, landau, stress",7.01129e-06,0.0257643
+40,4.5,False,parallel,0.0217076,1.37759e+07,0.913119,1.23499e+11,0.00417366,"low-T xy sector |Delta eta|, landau, stress",7.01129e-06,0.0409865
+40,6.8,False,landau,0.0290339,9.88893e+06,0.913119,1.23499e+11,0.0144893,"low-T xy sector |Delta eta|, landau, stress",1.1982e-05,0.0287569
+40,6.8,False,zero,0.0290339,8.65961e+06,0.913119,1.23499e+11,0.018895,"low-T xy sector |Delta eta|, landau, stress",1.1982e-05,0.025182
+40,6.8,False,parallel,0.0290339,1.78122e+07,0.913119,1.23499e+11,0.00446591,"low-T xy sector |Delta eta|, landau, stress",1.1982e-05,0.0517976
+40,9,False,landau,0.0346214,1.04076e+07,0.913119,1.23499e+11,0.0186004,"low-T xy sector |Delta eta|, landau, stress",1.6342e-05,0.0296409
+40,9,False,zero,0.0346214,8.65961e+06,0.913119,1.23499e+11,0.0268675,"low-T xy sector |Delta eta|, landau, stress",1.6342e-05,0.0246626
+40,9,False,parallel,0.0346214,2.1674e+07,0.913119,1.23499e+11,0.00428891,"low-T xy sector |Delta eta|, landau, stress",1.6342e-05,0.0617275
+300,3.4,False,landau,0.000933703,1.82069e+08,11.2969,1.23499e+11,5.46906e-07,300 K bound (a) soft manifold,8.86351e-09,0.127305
+300,3.4,False,landau,0.000933703,1.82069e+08,11.2969,1.23499e+11,5.46906e-07,300 K bound (b) all modes,7.67126e-08,0.374522
+300,3.4,False,zero,0.000933703,1.82068e+08,11.2969,1.23499e+11,5.46914e-07,300 K bound (a) soft manifold,8.86351e-09,0.127304
+300,3.4,False,zero,0.000933703,1.82068e+08,11.2969,1.23499e+11,5.46914e-07,300 K bound (b) all modes,7.67126e-08,0.374519
+300,3.4,False,parallel,0.000933703,1.82077e+08,11.2969,1.23499e+11,5.46857e-07,300 K bound (a) soft manifold,8.86351e-09,0.127311
+300,3.4,False,parallel,0.000933703,1.82077e+08,11.2969,1.23499e+11,5.46857e-07,300 K bound (b) all modes,7.67126e-08,0.374539
+300,6.8,False,landau,0.00186731,1.82073e+08,11.2969,1.23499e+11,2.18731e-06,300 K bound (a) soft manifold,3.54356e-08,0.127281
+300,6.8,False,landau,0.00186731,1.82073e+08,11.2969,1.23499e+11,2.18731e-06,300 K bound (b) all modes,3.06691e-07,0.374452
+300,6.8,False,zero,0.00186731,1.82068e+08,11.2969,1.23499e+11,2.18743e-06,300 K bound (a) soft manifold,3.54356e-08,0.127278
+300,6.8,False,zero,0.00186731,1.82068e+08,11.2969,1.23499e+11,2.18743e-06,300 K bound (b) all modes,3.06691e-07,0.374441
+300,6.8,False,parallel,0.00186731,1.82105e+08,11.2969,1.23499e+11,2.18652e-06,300 K bound (a) soft manifold,3.54356e-08,0.127304
+300,6.8,False,parallel,0.00186731,1.82105e+08,11.2969,1.23499e+11,2.18652e-06,300 K bound (b) all modes,3.06691e-07,0.374519
+300,9,False,landau,0.00247131,1.82077e+08,11.2969,1.23499e+11,3.83101e-06,300 K bound (a) soft manifold,6.20414e-08,0.127258
+300,9,False,landau,0.00247131,1.82077e+08,11.2969,1.23499e+11,3.83101e-06,300 K bound (b) all modes,5.36961e-07,0.374382
+300,9,False,zero,0.00247131,1.82068e+08,11.2969,1.23499e+11,3.83138e-06,300 K bound (a) soft manifold,6.20414e-08,0.127252
+300,9,False,zero,0.00247131,1.82068e+08,11.2969,1.23499e+11,3.83138e-06,300 K bound (b) all modes,5.36961e-07,0.374364
+300,9,False,parallel,0.00247131,1.82134e+08,11.2969,1.23499e+11,3.82859e-06,300 K bound (a) soft manifold,6.20414e-08,0.127298
+300,9,False,parallel,0.00247131,1.82134e+08,11.2969,1.23499e+11,3.82859e-06,300 K bound (b) all modes,5.36961e-07,0.3745
+300,25,True,landau,0.00685917,1.82136e+08,11.2969,1.23499e+11,2.94929e-05,300 K bound (a) soft manifold,4.74854e-07,0.126888
+300,25,True,landau,0.00685917,1.82136e+08,11.2969,1.23499e+11,2.94929e-05,300 K bound (b) all modes,4.10981e-06,0.373295
+300,25,True,zero,0.00685917,1.82068e+08,11.2969,1.23499e+11,2.95151e-05,300 K bound (a) soft manifold,4.74854e-07,0.126841
+300,25,True,zero,0.00685917,1.82068e+08,11.2969,1.23499e+11,2.95151e-05,300 K bound (b) all modes,4.10981e-06,0.373155
+300,25,True,parallel,0.00685917,1.82578e+08,11.2969,1.23499e+11,2.93502e-05,300 K bound (a) soft manifold,4.74854e-07,0.127196
+300,25,True,parallel,0.00685917,1.82578e+08,11.2969,1.23499e+11,2.93502e-05,300 K bound (b) all modes,4.10981e-06,0.374202
+300,50,True,landau,0.0136803,1.82341e+08,11.2969,1.23499e+11,0.000117055,300 K bound (a) soft manifold,1.84808e-06,0.125651
+300,50,True,landau,0.0136803,1.82341e+08,11.2969,1.23499e+11,0.000117055,300 K bound (b) all modes,1.5995e-05,0.369656
+300,50,True,zero,0.0136803,1.82068e+08,11.2969,1.23499e+11,0.000117406,300 K bound (a) soft manifold,1.84808e-06,0.125463
+300,50,True,zero,0.0136803,1.82068e+08,11.2969,1.23499e+11,0.000117406,300 K bound (b) all modes,1.5995e-05,0.369102
+300,50,True,parallel,0.0136803,1.841e+08,11.2969,1.23499e+11,0.000114829,300 K bound (a) soft manifold,1.84808e-06,0.126863
+300,50,True,parallel,0.0136803,1.841e+08,11.2969,1.23499e+11,0.000114829,300 K bound (b) all modes,1.5995e-05,0.373222

@@ -2,8 +2,10 @@
 
 Fit set: Vogt (1995) Fig. 6 as read in S. Moid, Eur. Phys. J. B 99, 187 (2026) (F1u at T >= 110 K, Eu below 105 K)
 and the 2 K zero-field TASP gap of Jacobsen et al. (2024), Fig. 5(a). Held out: Yamada-Shirane (1969) Omega(T) and the
-EIGER field points of Jacobsen Fig. 5(a). SI scale from the 150-300 K mean of the Bai et al. (2015) a1. a11 from the
-TASP gaps at 3.4 and 6.8 kV/cm.
+Yamada-Shirane points are held out. SI scale from the 150-300 K mean of the Bai et al. (2015) a1. a11 (central):
+one common zero-field gap and one a11 fitted to all six parallel gaps of Jacobsen Fig. 5(a), a1(2 K) held fixed;
+per-instrument fits (each with its own zero-field point, and with the two zero-field points swapped) are
+sensitivities.
 
 Outputs:
   data/processed/landau_qpe_calibration.csv  parameters, errors and sensitivities
@@ -35,9 +37,12 @@ HEADER = f"""# Calibrated quantum-paraelectric Landau model (scripts/calibrate_l
 # Scope: {q.SCOPE}.
 # Fit: Omega^2 = kappa A [(T1/2) coth(T1/2T) - T0] to Vogt (1995) Fig. 6 as read in Moid, Eur. Phys. J. B 99, 187
 # (2026) (F1u at T >= {F1U_MIN_K:g} K, Eu below {EU_MAX_K:g} K) and the {T_GAP_K:g} K zero-field TASP gap of Jacobsen et al.,
-# Phys. Rev. B 110, 054302 (2024), Fig. 5(a); residual ln(Omega^2), unit weights. SI scale A: mean a1 over 150-300 K
-# matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015). a11 per instrument, each with its own zero-field point:
-# TASP (3.4, 6.8 kV/cm; central, finer low-energy resolution) and EIGER (4.5, 9 kV/cm; instrument systematic).
+# Phys. Rev. B 110, 054302 (2024), Fig. 5(a); unit-weight least squares in ln(Omega^2), covariance scaled by the
+# residual variance. SI scale A: mean a1 over 150-300 K matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015).
+# a11 (central): common zero-field gap and one a11 for all six parallel gaps (TASP 0, 3.4, 6.8; EIGER 0, 4.5, 9 kV/cm),
+# plotted errors as independent standard deviations, a1(2 K) fixed; chi^2 profile interval. Per-instrument fits
+# (each with its own zero; also with the zero-field points swapped) are sensitivities to fixing the two inferred
+# baselines, not a measured instrument systematic.
 # Commonly quoted Barrett T1 = 84 K, T0 = 38 K: Sawaguchi et al. 1963, as quoted in the literature; not checked against
 # the original here; from the dielectric constant, so the phonon-fitted values need not match.
 # Model with stated inputs, not a measurement.
@@ -89,12 +94,18 @@ def main():
         raise SystemExit("STOP: a1 <= 0 somewhere in 0-300 K")
 
     tasp = jac[(jac.instrument == "TASP") & (jac.field_nominal_kV_cm > 0)]
-    a11, a11_err = q.fit_a11(tasp.field_kV_cm, tasp.delta_meV, tasp.delta_err_meV, d0, a1_2)
+    eig = jac[(jac.instrument == "EIGER") & (jac.field_nominal_kV_cm > 0)]
+    a11_t, a11_t_err = q.fit_a11(tasp.field_kV_cm, tasp.delta_meV, tasp.delta_err_meV, d0, a1_2)
     eiger = q.fit_a11_instrument("EIGER", a1_value=a1_2, path=JAC)
+    common = q.fit_a11_common(a1_value=a1_2, path=JAC)
+    a11, a11_err = common.a11, common.a11_err
+    rev_t = q.fit_a11(tasp.field_kV_cm, tasp.delta_meV, tasp.delta_err_meV, d0_eiger, a1_2)[0]
+    rev_e = q.fit_a11(eig.field_kV_cm, eig.delta_meV, eig.delta_err_meV, d0, a1_2)[0]
     sens = {}
-    for name, dd, aa in (("delta0_minus", d0 - s0, a1_2), ("delta0_plus", d0 + s0, a1_2),
-                         ("a1_2K_minus", d0, a1_2 - a1_2_err), ("a1_2K_plus", d0, a1_2 + a1_2_err)):
-        sens[name] = q.fit_a11(tasp.field_kV_cm, tasp.delta_meV, tasp.delta_err_meV, dd, aa)[0]
+    for name, aa in (("a1_2K_minus", a1_2 - a1_2_err), ("a1_2K_plus", a1_2 + a1_2_err)):
+        sens[name] = q.fit_a11_common(a1_value=aa, path=JAC).a11
+    for name, dd in (("delta0_minus", d0 - s0), ("delta0_plus", d0 + s0)):
+        sens[name] = q.fit_a11(tasp.field_kV_cm, tasp.delta_meV, tasp.delta_err_meV, dd, a1_2)[0]
 
     rows = [
         ("T1_K", fit.t1, err[0], "K", "Barrett T1, fitted"),
@@ -106,19 +117,39 @@ def main():
         ("kappa_cm2_per_SI", kappa, np.nan, "cm^-2 / (J m C^-2)", "(kappa A)/A"),
         ("a1_2K_SI", a1_2, a1_2_err, "J m C^-2", "error from the Barrett covariance through T1, T0"),
         ("a1_min_0_300K_SI", float(a1_grid.min()), np.nan, "J m C^-2", "minimum over 0-300 K; > 0 required"),
-        ("a11_SI", a11, a11_err, "J m^5 C^-4", "TASP 3.4 and 6.8 kV/cm; error from the gap error bars only"),
-        ("a11_if_delta0_minus_1sigma", sens["delta0_minus"], np.nan, "J m^5 C^-4", f"Delta(0) = {d0 - s0:.4f} meV"),
-        ("a11_if_delta0_plus_1sigma", sens["delta0_plus"], np.nan, "J m^5 C^-4", f"Delta(0) = {d0 + s0:.4f} meV"),
-        ("a11_if_a1_2K_minus_1sigma", sens["a1_2K_minus"], np.nan, "J m^5 C^-4", "a1(2 K) - 1 sigma"),
-        ("a11_if_a1_2K_plus_1sigma", sens["a1_2K_plus"], np.nan, "J m^5 C^-4", "a1(2 K) + 1 sigma"),
+        ("a11_SI", a11, a11_err, "J m^5 C^-4",
+         "central: common-gap fit to all six gaps; linearised error (strongly correlated with Delta0)"),
+        ("delta0_common_meV", common.delta0_meV, common.delta0_err_meV, "meV", "common zero-field gap of that fit"),
+        ("chi2_common", common.chi2, np.nan, "1", f"{common.dof} degrees of freedom; plotted errors as independent"),
+        ("chi2_per_instrument", common.chi2_per_instrument, np.nan, "1",
+         f"{common.dof_per_instrument} degrees of freedom; each instrument with its own Delta0 and a11"),
+        ("a11_profile_lo", common.a11_profile_lo, np.nan, "J m^5 C^-4", "chi^2 profile (Delta0 refitted), Delta chi^2 = 1"),
+        ("a11_profile_hi", common.a11_profile_hi, np.nan, "J m^5 C^-4", "chi^2 profile (Delta0 refitted), Delta chi^2 = 1"),
+        ("a11_if_common_delta0_minus_1sigma", common.a11_zero_minus, np.nan, "J m^5 C^-4",
+         f"common Delta0 fixed at {common.delta0_meV - common.delta0_err_meV:.4f} meV, a11 refitted"),
+        ("a11_if_common_delta0_plus_1sigma", common.a11_zero_plus, np.nan, "J m^5 C^-4",
+         f"common Delta0 fixed at {common.delta0_meV + common.delta0_err_meV:.4f} meV, a11 refitted"),
+        ("a11_if_a1_2K_minus_1sigma", sens["a1_2K_minus"], np.nan, "J m^5 C^-4", "common fit, a1(2 K) - 1 sigma"),
+        ("a11_if_a1_2K_plus_1sigma", sens["a1_2K_plus"], np.nan, "J m^5 C^-4", "common fit, a1(2 K) + 1 sigma"),
+        ("a11_TASP_SI", a11_t, a11_t_err, "J m^5 C^-4",
+         "sensitivity: TASP 3.4 and 6.8 kV/cm with the TASP zero; error from the gap error bars only"),
+        ("a11_if_delta0_minus_1sigma", sens["delta0_minus"], np.nan, "J m^5 C^-4",
+         f"TASP fit, Delta(0) = {d0 - s0:.4f} meV"),
+        ("a11_if_delta0_plus_1sigma", sens["delta0_plus"], np.nan, "J m^5 C^-4",
+         f"TASP fit, Delta(0) = {d0 + s0:.4f} meV"),
+        ("a11_TASP_reversed_zero", rev_t, np.nan, "J m^5 C^-4",
+         f"sensitivity: TASP field points with the other zero-field point ({d0_eiger:.4f} meV)"),
+        ("a11_EIGER_reversed_zero", rev_e, np.nan, "J m^5 C^-4",
+         f"sensitivity: EIGER field points with the other zero-field point ({d0:.4f} meV)"),
         ("a11_EIGER_SI", eiger.a11, eiger.a11_err, "J m^5 C^-4",
-         "EIGER 4.5 and 9 kV/cm with the EIGER zero; instrument systematic; error from the gap error bars only"),
+         "sensitivity: EIGER 4.5 and 9 kV/cm with the EIGER zero; error from the gap error bars only"),
         ("a11_EIGER_if_delta0_minus_1sigma", eiger.a11_zero_minus, np.nan, "J m^5 C^-4",
          f"Delta(0) = {eiger.delta0_meV - eiger.delta0_err_meV:.4f} meV"),
         ("a11_EIGER_if_delta0_plus_1sigma", eiger.a11_zero_plus, np.nan, "J m^5 C^-4",
          f"Delta(0) = {eiger.delta0_meV + eiger.delta0_err_meV:.4f} meV"),
-        ("a11_TASP_over_EIGER", a11 / eiger.a11, a11 / eiger.a11 * np.hypot(a11_err / a11, eiger.a11_err / eiger.a11),
-         "1", "instrument systematic; error from the two gap-error-bar errors"),
+        ("a11_TASP_over_EIGER", a11_t / eiger.a11,
+         a11_t / eiger.a11 * np.hypot(a11_t_err / a11_t, eiger.a11_err / eiger.a11),
+         "1", "sensitivity to fixing the two inferred baselines; error from the two gap-error-bar errors"),
         ("a11_Bai", landau.A11, np.nan, "J m^5 C^-4", "Bai et al. (2015), comparison"),
         ("a12_SI", a11 * q.A12_OVER_A11, a11_err * q.A12_OVER_A11, "J m^5 C^-4", "a11 x 1.37/1.70 (Bai ratio)"),
         ("T1_K_quoted", BARRETT_QUOTED["T1_K"], np.nan, "K", BARRETT_QUOTED_NOTE),
@@ -129,9 +160,9 @@ def main():
     def omega(T):
         return float(np.sqrt(fit.kappa_a * q.barrett(T, fit.t1, fit.t0)))
 
-    def gap_model(field, delta0):
-        pz = q.polarisation(field, a1_2, a11)
-        return delta0 * float(np.sqrt(1 + 6 * a11 * pz * pz / a1_2))
+    def gap_model(field, delta0, a11_value=a11):
+        pz = q.polarisation(field, a1_2, a11_value)
+        return delta0 * float(np.sqrt(1 + 6 * a11_value * pz * pz / a1_2))
 
     chk = []
     for label, frame in (("Vogt F1u (fit)", f1u), ("Vogt Eu (fit)", eu)):
@@ -142,13 +173,16 @@ def main():
     for _, r in ys.iterrows():
         chk.append(("Yamada-Shirane 1969", "held out", r.T_K, 0.0, r.omega_meV / q.MEV_PER_CM1,
                     r.omega_uncertainty_meV / q.MEV_PER_CM1, omega(r.T_K), "cm^-1", ""))
+    for _, r in jac.iterrows():
+        chk.append((f"Jacobsen {r.instrument} parallel gap", "fit (common gap)", T_GAP_K, r.field_kV_cm,
+                    r.delta_meV, r.delta_err_meV, gap_model(r.field_kV_cm, common.delta0_meV), "meV",
+                    "common Delta0"))
     for _, r in jac[jac.field_nominal_kV_cm > 0].iterrows():
-        role = "fit" if r.instrument == "TASP" else "held out"
-        chk.append((f"Jacobsen {r.instrument} parallel gap", role, T_GAP_K, r.field_kV_cm, r.delta_meV,
-                    r.delta_err_meV, gap_model(r.field_kV_cm, d0), "meV", "Delta(0) = TASP zero"))
-        if r.instrument == "EIGER":
-            chk.append((f"Jacobsen {r.instrument} parallel gap", "held out", T_GAP_K, r.field_kV_cm, r.delta_meV,
-                        r.delta_err_meV, gap_model(r.field_kV_cm, d0_eiger), "meV", "Delta(0) = EIGER zero"))
+        own = d0 if r.instrument == "TASP" else d0_eiger
+        a_own = a11_t if r.instrument == "TASP" else eiger.a11
+        chk.append((f"Jacobsen {r.instrument} parallel gap", "per-instrument sensitivity", T_GAP_K, r.field_kV_cm,
+                    r.delta_meV, r.delta_err_meV, gap_model(r.field_kV_cm, own, a_own), "meV",
+                    f"Delta(0) = {r.instrument} zero"))
     chk = pd.DataFrame(chk, columns=["series", "role", "T_K", "field_kV_cm", "measured", "measured_err", "model",
                                      "unit", "reference_zero"])
     chk["model_over_measured"] = chk.model / chk.measured
@@ -160,10 +194,12 @@ def main():
             frame.to_csv(handle, index=False, float_format="%.6g")
     with pd.option_context("display.width", 200, "display.max_rows", 200):
         print(par.to_string(index=False))
-        print(chk[chk.role == "held out"].to_string(index=False))
+        print(chk[chk.role != "fit"].to_string(index=False))
     print("constants for landau_qpe.py:")
     print(f"T1 = {fit.t1!r}\nT0 = {fit.t0!r}\nKAPPA_A_CM2_PER_K = {fit.kappa_a!r}\nA = {A!r}\nKAPPA = {kappa!r}\n"
-          f"A11 = {a11!r}\nA11_ERR = {a11_err!r}\nA11_EIGER = {eiger.a11!r}\nA11_EIGER_ERR = {eiger.a11_err!r}")
+          f"A11 = {a11!r}\nA11_ERR = {a11_err!r}\nDELTA0_COMMON_MEV = {common.delta0_meV!r}\n"
+          f"DELTA0_COMMON_ERR_MEV = {common.delta0_err_meV!r}\nA11_TASP = {a11_t!r}\nA11_TASP_ERR = {a11_t_err!r}\n"
+          f"A11_EIGER = {eiger.a11!r}\nA11_EIGER_ERR = {eiger.a11_err!r}")
 
 
 if __name__ == "__main__":

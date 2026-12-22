@@ -1,0 +1,106 @@
+# field_sector_xy_ratio_points - produced by scripts/field_sector_xy.py
+# Field-induced change of the near-Gamma xy soft sector at low temperature, with a cutoff test on every observable.
+# xy channel, near-Gamma perpendicular soft pair only, constant L and Gamma, isotropic dispersion; field-induced change; a model result with stated inputs, not a material prediction for the full crystal.
+# Model: src/efshear/sector.py, one branch of degeneracy 2 (the perpendicular pair, split by +-k66 with equal |L| at the analytic zone centre) with gap Delta_perp(E, T): - Delta_perp(0, T) = Omega(T) of the calibrated quantum-paraelectric model (src/efshear/landau_qpe.py); - Delta_perp(E, T)^2 / Delta_perp(0, T)^2 in three cases: "landau" 1 + a12 P^2/a1 (central), "zero" 1 (no   hardening; null test), "parallel" (parallel-like hardening; deliberately strong control). Neither the zero nor the   parallel case is a confidence limit. - Calibration (column calibration): "pure_model", one continuous model over the whole field axis, a11 from the   common-gap fit to both instruments (src/efshear/landau_qpe.py, fit_a11_common). Ratios to different zero-field   points are not combined. The measured 2 K ratios (each instrument with its own zero) are written only as   ratio-derived scenario points for plotting (data/processed/field_sector_xy_ratio_points.csv), carried to T in two   stated ways (draft transport R_obs(2) R_model(T)/R_model(2); excess transport   1 + [R_obs(2) - 1][R_model(T) - 1]/[R_model(2) - 1]); both are modelling choices. Fixed inputs: |L| = rms of the two large Gamma-triplet eigenvalues of S. Moid, Eur. Phys. J. B 99, 187 (2026) at 300 K (mode table); Gamma(T) = Vogt (1995) HWHM in that paper's reading, linearly interpolated, never extrapolated (temperatures outside 10.42-298.17 K are skipped and listed in the header); v = C D / hbar from Jacobsen's zero-field Fig. 4 fit (central, D = 2.74 A with C fixed) and from Yamada-Shirane [100] (alternative). Kernels: the occupation coefficient (paper 1's Eq. (2)) with the occupation time and with the stress-correlator time (the primary xy result; model column "occupation_diagonal"), and the quantum Gaussian pair model (kernel "gauss", model "gaussian_pair": the doublet as one pair with identical spectra, src/efshear/kernels.py ``pair_quantum``), used for any comparison with xz. On gauss rows gauss_over_stress and gauss_over_occupation are D(gauss)/D(kernel) at the same point (a diagnostic, a ratio of absolute changes). Variant columns (sensitivities, reported separately, never combined): a11 with the common zero-field gap fixed at its -1 and +1 sigma ends (a11_zero_minus, a11_zero_plus); a11 from each instrument with its own zero (a11_TASP, a11_EIGER; sensitivity to fixing the two inferred baselines).
+# Cutoff test (applies to every reported observable): with c = q_c/q_ref at 1, 1.5, 2 (q_ref = (1/11)(2 pi/a)), the zero-field sector value B(c), the change D(c) = eta(E, c) - eta(0, c) and the fraction R(c) = D(c)/B(c) are computed, and S[X] = (max X - min X)/|X(1)| over c. A row passes for X if S[X] <= 5 %; an exactly vanishing change (zero field, zero case) is zero by identity and passes. A (T, v) point is valid for X if every row of that point (fields, cases and, for the occupation coefficient, both kernels; the Gaussian pair model separately) passes; the worst row and the number of passing rows are written to data/processed/field_sector_xy_validity.csv. B is a diagnostic (its validity is reported, not required). This tests sensitivity to the integration domain only; it does not validate the dispersion, polarisation, width or coupling. Reported values: delta_eta_Pas (D) is left empty where the point is not valid for D, delta_eta_rel (R) where it is not valid for R ("not determined by the sector model"); a variant value is left empty if its own S[R] exceeds 5 %.
+# Outputs: data/processed/field_sector_xy.csv (10-50 K), data/processed/field_sector_xy_validity.csv and data/processed/field_sector_xy_2K_scenario.csv (2 K, with Gamma = 0.2 meV HWHM, the value Jacobsen et al. fixed in their fits from earlier neutron work, not a measured 2 K damping). 
+# Skipped temperatures (outside the Vogt damping range, no extrapolation): [10.0].
+# Ratio-derived scenario points (markers only): measured 2 K parallel ratios of Jacobsen Fig. 5(a), each instrument with its own zero and its own a11, carried to T (transport draft or excess), applied to the whole perpendicular gap; stress kernel. Not a reference result.
+# Units: SI (Pa s, m/s), cm^-1 for frequencies, kV/cm; S columns are fractions.
+T_K,v_source,kernel,instrument,field_nominal_kV_cm,field_kV_cm,ratio_sq_2K,transport,ratio_sq_T,delta_eta_rel,S_R
+15,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,draft,4.83666,-0.823995,0.00249438
+15,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,draft,4.83666,-0.830006,0.00962184
+15,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,excess,4.83951,-0.824141,0.00249378
+15,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,excess,4.83951,-0.830151,0.00961886
+20,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,draft,4.22048,-0.749731,0.00942411
+20,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,draft,4.22048,-0.762684,0.0254862
+20,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,excess,4.2346,-0.750713,0.00941412
+20,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,excess,4.2346,-0.763663,0.0254509
+25,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,draft,3.26649,-0.654695,0.0220385
+25,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,draft,3.26649,-0.674501,0.0481002
+25,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,excess,3.29806,-0.658161,0.0219831
+25,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,excess,3.29806,-0.677993,0.0479402
+30,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,draft,2.39642,-0.532437,0.0404211
+30,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,draft,2.39642,-0.556923,0.0764665
+30,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,excess,2.4439,-0.541271,0.0402429
+30,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,excess,2.4439,-0.565981,0.0760156
+40,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,draft,1.42069,-0.261565,0.0883792
+40,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,draft,1.42069,-0.28277,0.139786
+40,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,excess,1.48601,-0.291054,0.0876165
+40,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,excess,1.48601,-0.314278,0.138153
+50,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,draft,1.09321,-0.0766843,0.137385
+50,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,draft,1.09321,-0.0852181,0.194475
+50,Jacobsen_D_central,stress,TASP,3.4,3.40912,4.99266,excess,1.16451,-0.128433,0.135672
+50,Yamada_Shirane_100,stress,TASP,3.4,3.40912,4.99266,excess,1.16451,-0.14238,0.191184
+15,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,draft,4.04262,-0.775089,0.00266699
+15,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,draft,4.04262,-0.7813,0.0104946
+15,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,excess,4.03985,-0.774885,0.00266761
+15,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,excess,4.03985,-0.781097,0.0104978
+20,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,draft,3.52682,-0.692741,0.00993172
+20,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,draft,3.52682,-0.705682,0.0273009
+20,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,excess,3.51317,-0.691416,0.00994206
+20,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,excess,3.51317,-0.704353,0.0273383
+25,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,draft,2.74096,-0.587009,0.0229912
+25,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,draft,2.74096,-0.605996,0.050879
+25,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,excess,2.71072,-0.582434,0.0230478
+25,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,excess,2.71072,-0.601346,0.0510459
+30,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,draft,2.05016,-0.457788,0.0417591
+30,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,draft,2.05016,-0.48002,0.0798813
+30,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,excess,2.00533,-0.446569,0.0419374
+30,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,excess,2.00533,-0.468411,0.0803406
+40,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,draft,1.34938,-0.226718,0.0892256
+40,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,draft,1.34938,-0.245422,0.141607
+40,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,excess,1.28977,-0.195183,0.0899445
+40,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,excess,1.28977,-0.211525,0.14316
+50,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,draft,1.15298,-0.120422,0.135946
+50,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,draft,1.15298,-0.13355,0.19171
+50,Jacobsen_D_central,stress,EIGER,4.5,4.54545,4.17389,excess,1.08922,-0.0736262,0.137482
+50,Yamada_Shirane_100,stress,EIGER,4.5,4.54545,4.17389,excess,1.08922,-0.0818309,0.194662
+15,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,draft,8.8474,-0.932841,0.00179231
+15,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,draft,8.8474,-0.937161,0.0063165
+15,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,excess,8.84683,-0.932833,0.0017924
+15,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,excess,8.84683,-0.937153,0.00631687
+20,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,draft,7.74677,-0.887245,0.00728451
+20,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,draft,7.74677,-0.897782,0.018291
+20,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,excess,7.74395,-0.887185,0.00728598
+20,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,excess,7.74395,-0.897724,0.0182957
+25,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,draft,6.02294,-0.830004,0.0178204
+25,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,draft,6.02294,-0.848097,0.0364488
+25,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,excess,6.01657,-0.829773,0.0178289
+25,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,excess,6.01657,-0.847874,0.0364712
+30,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,draft,4.40717,-0.755479,0.0337648
+30,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,draft,4.40717,-0.781385,0.0602745
+30,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,excess,4.39749,-0.754849,0.0337931
+30,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,excess,4.39749,-0.780768,0.0603405
+40,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,draft,2.42792,-0.561056,0.0777251
+40,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,draft,2.42792,-0.597168,0.117597
+40,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,excess,2.41417,-0.55844,0.0778566
+40,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,excess,2.41417,-0.59449,0.117863
+50,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,draft,1.59994,-0.357716,0.125975
+50,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,draft,1.59994,-0.391405,0.172938
+50,Jacobsen_D_central,stress,TASP,6.8,6.81817,9.12502,excess,1.58449,-0.351438,0.126299
+50,Yamada_Shirane_100,stress,TASP,6.8,6.81817,9.12502,excess,1.58449,-0.384697,0.173536
+15,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,draft,6.08532,-0.87463,0.00224761
+15,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,draft,6.08532,-0.88015,0.00841508
+15,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,excess,6.08691,-0.87468,0.00224731
+15,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,excess,6.08691,-0.8802,0.00841365
+20,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,draft,5.31606,-0.811332,0.00868658
+20,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,draft,5.31606,-0.823763,0.0229229
+20,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,excess,5.32396,-0.811689,0.00868152
+20,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,excess,5.32396,-0.824115,0.0229056
+25,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,draft,4.11803,-0.7315,0.0206073
+25,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,draft,4.11803,-0.751423,0.0440276
+25,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,excess,4.13576,-0.732797,0.0205789
+25,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,excess,4.13576,-0.752713,0.0439478
+30,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,draft,3.01012,-0.627947,0.0382051
+30,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,draft,3.01012,-0.654254,0.0709284
+30,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,excess,3.03694,-0.631357,0.0381124
+30,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,excess,3.03694,-0.6577,0.0706998
+40,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,draft,1.71264,-0.378664,0.0850564
+40,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,draft,1.71264,-0.407291,0.13272
+40,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,excess,1.75011,-0.391307,0.0846453
+40,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,excess,1.75011,-0.420632,0.131855
+50,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,draft,1.2319,-0.172724,0.134088
+50,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,draft,1.2319,-0.191057,0.18816
+50,Jacobsen_D_central,stress,EIGER,9,9.09095,6.27971,excess,1.27331,-0.197992,0.13313
+50,Yamada_Shirane_100,stress,EIGER,9,9.09095,6.27971,excess,1.27331,-0.218717,0.186341

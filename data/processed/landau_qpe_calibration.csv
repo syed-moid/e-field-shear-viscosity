@@ -2,9 +2,12 @@
 # Scope: quantum-paraelectric Barrett form calibrated to measured soft-mode frequencies; single tetragonal domain with axis along the field assumed below about 105 K; antiferrodistortive coupling not included.
 # Fit: Omega^2 = kappa A [(T1/2) coth(T1/2T) - T0] to Vogt (1995) Fig. 6 as read in Moid, Eur. Phys. J. B 99, 187
 # (2026) (F1u at T >= 110 K, Eu below 105 K) and the 2 K zero-field TASP gap of Jacobsen et al.,
-# Phys. Rev. B 110, 054302 (2024), Fig. 5(a); residual ln(Omega^2), unit weights. SI scale A: mean a1 over 150-300 K
-# matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015). a11 per instrument, each with its own zero-field point:
-# TASP (3.4, 6.8 kV/cm; central, finer low-energy resolution) and EIGER (4.5, 9 kV/cm; instrument systematic).
+# Phys. Rev. B 110, 054302 (2024), Fig. 5(a); unit-weight least squares in ln(Omega^2), covariance scaled by the
+# residual variance. SI scale A: mean a1 over 150-300 K matched to Bai et al., J. Adv. Dielectr. 5, 1550031 (2015).
+# a11 (central): common zero-field gap and one a11 for all six parallel gaps (TASP 0, 3.4, 6.8; EIGER 0, 4.5, 9 kV/cm),
+# plotted errors as independent standard deviations, a1(2 K) fixed; chi^2 profile interval. Per-instrument fits
+# (each with its own zero; also with the zero-field points swapped) are sensitivities to fixing the two inferred
+# baselines, not a measured instrument systematic.
 # Commonly quoted Barrett T1 = 84 K, T0 = 38 K: Sawaguchi et al. 1963, as quoted in the literature; not checked against
 # the original here; from the dielectric constant, so the phonon-fitted values need not match.
 # Model with stated inputs, not a measurement.
@@ -18,16 +21,26 @@ A_SI_per_K,713976,,J m C^-2 K^-1,mean a1 over 150-300 K matched to Bai et al. (2
 kappa_cm2_per_SI,4.39862e-05,,cm^-2 / (J m C^-2),(kappa A)/A
 a1_2K_SI,2.62398e+06,91778.9,J m C^-2,"error from the Barrett covariance through T1, T0"
 a1_min_0_300K_SI,2.62398e+06,,J m C^-2,minimum over 0-300 K; > 0 required
-a11_SI,2.7659e+09,2.12876e+08,J m^5 C^-4,TASP 3.4 and 6.8 kV/cm; error from the gap error bars only
-a11_if_delta0_minus_1sigma,1.05789e+10,,J m^5 C^-4,Delta(0) = 1.0834 meV
-a11_if_delta0_plus_1sigma,9.62821e+08,,J m^5 C^-4,Delta(0) = 1.6740 meV
-a11_if_a1_2K_minus_1sigma,2.4857e+09,,J m^5 C^-4,a1(2 K) - 1 sigma
-a11_if_a1_2K_plus_1sigma,3.0664e+09,,J m^5 C^-4,a1(2 K) + 1 sigma
-a11_EIGER_SI,6.61471e+08,7.65877e+07,J m^5 C^-4,EIGER 4.5 and 9 kV/cm with the EIGER zero; instrument systematic; error from the gap error bars only
+a11_SI,1.8096e+09,1.65427e+09,J m^5 C^-4,central: common-gap fit to all six gaps; linearised error (strongly correlated with Delta0)
+delta0_common_meV,1.48155,0.247554,meV,common zero-field gap of that fit
+chi2_common,3.76039,,1,4 degrees of freedom; plotted errors as independent
+chi2_per_instrument,3.05292,,1,2 degrees of freedom; each instrument with its own Delta0 and a11
+a11_profile_lo,7.92528e+08,,J m^5 C^-4,"chi^2 profile (Delta0 refitted), Delta chi^2 = 1"
+a11_profile_hi,4.84904e+09,,J m^5 C^-4,"chi^2 profile (Delta0 refitted), Delta chi^2 = 1"
+a11_if_common_delta0_minus_1sigma,4.95577e+09,,J m^5 C^-4,"common Delta0 fixed at 1.2340 meV, a11 refitted"
+a11_if_common_delta0_plus_1sigma,7.83552e+08,,J m^5 C^-4,"common Delta0 fixed at 1.7291 meV, a11 refitted"
+a11_if_a1_2K_minus_1sigma,1.62628e+09,,J m^5 C^-4,"common fit, a1(2 K) - 1 sigma"
+a11_if_a1_2K_plus_1sigma,2.0062e+09,,J m^5 C^-4,"common fit, a1(2 K) + 1 sigma"
+a11_TASP_SI,2.7659e+09,2.12876e+08,J m^5 C^-4,sensitivity: TASP 3.4 and 6.8 kV/cm with the TASP zero; error from the gap error bars only
+a11_if_delta0_minus_1sigma,1.05789e+10,,J m^5 C^-4,"TASP fit, Delta(0) = 1.0834 meV"
+a11_if_delta0_plus_1sigma,9.62821e+08,,J m^5 C^-4,"TASP fit, Delta(0) = 1.6740 meV"
+a11_TASP_reversed_zero,7.35467e+08,,J m^5 C^-4,sensitivity: TASP field points with the other zero-field point (1.7600 meV)
+a11_EIGER_reversed_zero,2.50176e+09,,J m^5 C^-4,sensitivity: EIGER field points with the other zero-field point (1.3787 meV)
+a11_EIGER_SI,6.61471e+08,7.65877e+07,J m^5 C^-4,sensitivity: EIGER 4.5 and 9 kV/cm with the EIGER zero; error from the gap error bars only
 a11_EIGER_if_delta0_minus_1sigma,3.67622e+09,,J m^5 C^-4,Delta(0) = 1.2861 meV
 a11_EIGER_if_delta0_plus_1sigma,1.8235e+08,,J m^5 C^-4,Delta(0) = 2.2340 meV
-a11_TASP_over_EIGER,4.18144,0.581347,1,instrument systematic; error from the two gap-error-bar errors
+a11_TASP_over_EIGER,4.18144,0.581347,1,sensitivity to fixing the two inferred baselines; error from the two gap-error-bar errors
 a11_Bai,1.7e+09,,J m^5 C^-4,"Bai et al. (2015), comparison"
-a12_SI,2.22899e+09,1.71553e+08,J m^5 C^-4,a11 x 1.37/1.70 (Bai ratio)
+a12_SI,1.45832e+09,1.33315e+09,J m^5 C^-4,a11 x 1.37/1.70 (Bai ratio)
 T1_K_quoted,84,,K,"commonly quoted Barrett value (Sawaguchi et al. 1963, as quoted in the literature; not checked against the original here)"
 T0_K_quoted,38,,K,"commonly quoted Barrett value (Sawaguchi et al. 1963, as quoted in the literature; not checked against the original here)"
