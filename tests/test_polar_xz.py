@@ -45,6 +45,7 @@ def test_formula_equals_green_kubo_form(polar):
 
 def test_output_breakeven_consistent():
     t = pd.read_csv(REPO / "data" / "processed" / "polar_xz_estimate.csv", comment="#")
-    assert (t.eta_polar_per_Q44sq * t.breakeven_Q44_m4_C2**2 / t.reference_abs_Pas).sub(1).abs().max() < 1e-5
+    # three columns at 6 significant figures (one squared): relative rounding up to 4 x 5e-6
+    assert (t.eta_polar_per_Q44sq * t.breakeven_Q44_m4_C2**2 / t.reference_abs_Pas).sub(1).abs().max() < 2.1e-5
     lit = pd.read_csv(REPO / "data" / "literature" / "electrostriction.csv", comment="#")
     assert lit.value.isna().all()  # no unchecked value entered

@@ -184,3 +184,11 @@ def test_synthetic_refit_per_instrument(tmp_path, instrument, fields, a11, delta
 def test_unknown_instrument_rejected():
     with pytest.raises(ValueError):
         q.fit_a11("IN8")
+
+
+def test_derived_outputs_use_current_calibration():
+    """Outputs computed from the central a11 must be regenerated when the calibration changes."""
+    bound = pd.read_csv(REPO / "data" / "processed" / "field_bound_mesh.csv", comment="#")
+    row = bound[bound.field_kV_cm == 9].iloc[0]
+    s = q.shifts(9.0, 300.0)
+    assert row.frac_omega2_shift == pytest.approx(s.parallel_sq - 1, rel=1e-4)
