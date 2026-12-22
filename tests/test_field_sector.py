@@ -35,39 +35,77 @@ def bound():
 
 
 def test_zero_field_change_is_exactly_zero(table):
-    zero = table[(table.field_kV_cm == 0) & table.valid]
+    zero = table[(table.field_kV_cm == 0) & table.valid_D & table.valid_R]
     assert len(zero) > 0
     assert (zero.delta_eta_Pas == 0).all() and (zero.delta_eta_rel == 0).all()
 
 
 def test_zero_case_gives_no_change_at_any_field(table):
-    rows = table[(table.case == "zero") & table.valid]
+    rows = table[(table.case == "zero") & table.valid_D & table.valid_R]
     assert len(rows) > 0
     assert (rows.delta_eta_Pas == 0).all()
-    for name in ("a11_zero_minus", "a11_zero_plus", "a11_EIGER"):
+    assert rows.S_D.isna().all() and rows.S_R.isna().all()  # zero by identity
+    for name in ("a11_zero_minus", "a11_zero_plus", "a11_EIGER", "pure_model"):
         assert (rows[f"delta_eta_rel_{name}"] == 0).all()
 
 
 def test_hardening_alone_lowers_the_sector(table):
-    rows = table[table.valid & (table.case != "zero") & (table.field_kV_cm > 0)]
+    rows = table[table.valid_D & (table.case != "zero") & (table.field_kV_cm > 0)]
     assert len(rows) > 0
     assert (rows.delta_perpE_cm1 > rows.delta_perp0_cm1).all()
     assert (rows.delta_eta_Pas < 0).all()
 
 
 def test_invalid_points_have_no_numbers(table):
-    bad = table[~table.valid]
-    assert bad.delta_eta_Pas.isna().all() and bad.delta_eta_rel.isna().all()
-    assert (bad.point_spread > 0.05).all()
-    good = table[table.valid]
-    assert (good.point_spread <= 0.05).all() and good.delta_eta_rel.notna().all()
+    for X, col in (("D", "delta_eta_Pas"), ("R", "delta_eta_rel")):
+        bad = table[~table[f"valid_{X}"]]
+        assert bad[col].isna().all()
+        assert (bad[f"point_S_{X}"] > 0.05).all()
+        good = table[table[f"valid_{X}"]]
+        assert (good[f"point_S_{X}"] <= 0.05).all() and good[col].notna().all()
+        assert (good[f"S_{X}"].fillna(0) <= 0.05).all()
     assert set(table.T_K) == {15.0, 20.0, 25.0, 30.0, 40.0, 50.0}  # 10 K outside the damping range: skipped
+
+
+def test_validity_per_quantity_windows(table):
+    """R is the stricter test: its window is contained in the window for D."""
+    for v in table.v_source.unique():
+        sub = table[table.v_source == v].groupby("T_K")[["valid_D", "valid_R"]].first()
+        assert (~sub.valid_R | sub.valid_D).all()
+
+
+def test_validity_summary_matches_rows(table):
+    summary = pd.read_csv(REPO / "data" / "processed" / "field_sector_xy_validity.csv", comment="#")
+    for (T, v), part in table.groupby(["T_K", "v_source"]):
+        for X in ("B", "D", "R"):
+            row = summary[(summary.T_K == T) & (summary.v_source == v) & (summary.quantity == X)].iloc[0]
+            s = part[f"S_{X}"]
+            assert row.n_rows == len(part) and row.n_pass == int((~(s > 0.05)).sum())
+            assert row.worst_S == pytest.approx(s.max(), rel=1e-5)
+            if X != "B":
+                assert bool(row.valid) == bool(part[f"valid_{X}"].iloc[0])
+
+
+def test_pure_model_calibration_uses_model_everywhere(xy):
+    measured = xy.measured_parallel_sq()
+    for T in (2.0, 15.0, 40.0):
+        for field in (1.0, 3.4, 4.5, 6.8, 9.0):
+            r2, source = xy.ratio_sq(field, T, "parallel", q.A11, measured, "pure_model")
+            assert source == "model" and r2 == pytest.approx(q.shifts(field, T).parallel_sq, rel=1e-14)
+            r2l, _ = xy.ratio_sq(field, T, "landau", q.A11, measured, "pure_model")
+            assert r2l == pytest.approx(q.shifts(field, T).perpendicular_sq, rel=1e-14)
+
+
+def test_spread_definition(xy):
+    assert xy.spread([2.0, 2.1, 1.9]) == pytest.approx(0.1)
+    assert np.isnan(xy.spread([0.0, 0.0, 0.0]))
+    assert bool(xy.passes(np.nan)) and bool(xy.passes(0.05)) and not bool(xy.passes(0.0501))
 
 
 def test_small_field_change_is_quadratic(xy, table):
     L, _ = xy.pair_L_cm2()
     v = xy.velocities()["Jacobsen_D_central"][0]
-    valid_T = sorted(set(table[table.valid].T_K))
+    valid_T = sorted(set(table[table.valid_D].T_K))
     for T in valid_T:
         gamma, d0 = xy.gamma_cm1(T), q.omega_cm1(T)
         for case in ("landau", "parallel"):

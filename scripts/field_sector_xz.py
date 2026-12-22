@@ -1,34 +1,31 @@
 """Field-induced change of the near-Gamma xz soft sector (pair term) and the field-induced shear anisotropy.
 
-Classical pair term, near-Gamma sector, constant k and Gamma; the quantum extension of the pair term is not
-available; the direct polar (piezoelectric) contribution is excluded and estimated separately
-(scripts/estimate_polar_xz.py).
+Classical pair term, near-Gamma sector, constant k and Gamma, cubic (equal-gap) zero-field reference; the direct polar
+(piezoelectric) contribution is excluded and estimated separately (scripts/estimate_polar_xz.py).
 
 Model: under a [001] field the xz derivative couples the field-parallel singlet (gap Delta_par) to one member of the
 perpendicular pair (gap Delta_perp) through an off-diagonal k44; it has no first-order diagonal shift. The xz sector
-is the classical pair term of src/efshear/sector.py (``sector_eta_pair``, theory Eq. (8)), one pair per q, both
-branches with the isotropic dispersion omega^2 = Delta^2 + v^2 q^2 and the same Gamma. At E = 0 the two gaps are equal
-and the pair term equals the classical stress-kernel xy sector of the perpendicular pair for |k44| = |k66| (tested).
+is the classical pair term of src/efshear/sector.py (``sector_eta_pair``), one pair per q, both branches with the
+isotropic dispersion omega^2 = Delta^2 + v^2 q^2 and the same Gamma. At E = 0 the two gaps are equal and the pair term
+equals the classical stress-kernel xy sector of the perpendicular pair for |k44| = |k66| (tested). This cubic
+equal-gap reference is a consistency limit; the tetragonal reference is treated in scripts/field_sector_tetragonal.py.
 Inputs as in scripts/field_sector_xy.py: |k44| = |k66| = rms of the two large Gamma-triplet eigenvalues of S. Moid,
-Eur. Phys. J. B 99, 187 (2026) (cubic symmetry at E = 0), held fixed; Delta(0, T) = Omega(T) of the calibrated
-quantum-paraelectric model; Gamma(T) = Vogt (1995) HWHM in that paper's reading, interpolated, not extrapolated;
-both velocities. Delta_par(E) from the parallel ratio (measured TASP at 3.4 and 6.8, measured EIGER with its own zero
-at 4.5 and 9 kV/cm, model at 1 and 2 kV/cm, carried to T by the model); Delta_perp(E) in the three perpendicular
-cases (landau, zero, parallel).
+Eur. Phys. J. B 99, 187 (2026), held fixed; Delta(0, T) = Omega(T) of the calibrated quantum-paraelectric model;
+Gamma(T) = Vogt (1995) HWHM in that paper's reading, interpolated, not extrapolated; both velocities. Delta_par(E)
+from the parallel ratio and Delta_perp(E) in the three perpendicular cases, with the calibration choice of
+scripts/field_sector_xy.py applied to both gaps (column calibration; the other choice is a variant column).
 
-Columns: delta_eta_xz_rel = [eta_xz(E) - eta_xz(0)] / eta_sector(0); delta_eta_xy_cl_rel the same for the xy sector
-with classical weights and the stress kernel; anisotropy_rel = [eta_xz(E) - eta_xy(E)] / eta_sector(0) =
-delta_eta_xz_rel - delta_eta_xy_cl_rel (both classical; equal at E = 0), with eta_sector(0) the common classical
-zero-field value. q_ratio = Delta eta_xy(quantum weights) / Delta eta_xy(classical weights), stress kernel, at the same
-point; classical_flag = q_ratio outside [0.8, 1.25]. xz is a classical model result and is not rescaled by q_ratio.
-Validity: q_c = 1, 1.5, 2 x (1/11)(2 pi/a); a (T, v) point is valid if the largest relative cutoff spread of
-Delta eta_xz, Delta eta_xy (classical) and Delta eta_xy (quantum) over all fields and cases is at most 5 %; invalid
-points keep their inputs and have empty xz and anisotropy results. q_ratio and delta_eta_xy_cl_rel depend on xy only
-and carry their own validity (q_ratio_valid: the same rule applied to the two xy spreads). Uncertainty rows (separate, never combined): a11 at the -1/+1 sigma
-ends of the TASP zero-field gap, a11(EIGER), and the TASP-calibrated model ratio at 4.5 and 9 kV/cm
-(parallel_model).
+Observables (decision of 22 Dec 2026; same statistics in both channels, here classical weights and the stress
+kernel for xy): D_xz = eta_xz(E) - eta_xz(0); D_xy = eta_xy(E) - eta_xy(0) (classical); the field-induced
+anisotropy A(E) = D_xz - D_xy, normalised by the single common denominator B_xy = eta_xy(0) (classical):
+delta_eta_xz_rel = D_xz/B_xy, delta_eta_xy_cl_rel = D_xy/B_xy, anisotropy_rel = A/B_xy. Each is tested with the
+cutoff test of scripts/field_sector_xy.py (S over q_c = 1, 1.5, 2 x the reference); a (T, v) point is valid for a
+quantity if every row (fields, cases) passes; invalid values are left empty. The worst row and the number of passing
+rows are in data/processed/field_sector_xz_validity.csv. Where the two gaps are equal (no detuning, e.g. the parallel
+case) A = 0 by identity and D_xz = D_xy. For near cancellations abs_spread_anisotropy_rel gives the spread of
+anisotropy_rel over the cutoffs in units of B_xy (a diagnostic alongside the relative test).
 
-Output: data/processed/field_sector_xz.csv
+Output: data/processed/field_sector_xz.csv, data/processed/field_sector_xz_validity.csv
 """
 
 import sys
@@ -46,7 +43,8 @@ from efshear.sector import Branch, sector_eta, sector_eta_pair  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "data" / "processed" / "field_sector_xz.csv"
-Q_RATIO_BAND = (0.8, 1.25)
+OUT_VALIDITY = REPO / "data" / "processed" / "field_sector_xz_validity.csv"
+QUANTITIES = ("D_xz", "D_xy", "A", "R_xz", "R_xy", "R_A")
 
 
 def eta_xz(d_par, d_perp, v, gamma, k, T, factor):
@@ -60,26 +58,28 @@ def eta_xy(d_perp, v, gamma, k, T, factor, classical):
     return sector_eta([branch], k * CM1_TO_RAD_S**2, T, "stress", q_cut=factor * xy.Q_REF, classical=classical).eta
 
 
-def _spread(d):
-    d = np.asarray(d)
-    return float((d.max() - d.min()) / abs(d[0])) if d[0] != 0 else np.nan
-
-
 def point(d0, r2_par, r2_perp, v, gamma, k, T):
-    """Changes at the reference cutoff and their spreads over the cutoff factors."""
-    out = {"xz": [], "xy_cl": [], "xy_q": []}
-    base = {}
+    """Observables at the reference cutoff and their S over the cutoff factors."""
+    vals = {X: [] for X in QUANTITIES}
+    base = []
+    split = r2_par != 1 or r2_perp != 1
     for f in xy.CUTOFF_FACTORS:
-        e0_cl = eta_xy(d0, v, gamma, k, T, f, True)
-        e0_q = eta_xy(d0, v, gamma, k, T, f, False)
-        base.setdefault("cl", e0_cl)
-        base.setdefault("q", e0_q)
+        b_xy = eta_xy(d0, v, gamma, k, T, f, True)
         dpar, dperp = d0 * np.sqrt(r2_par), d0 * np.sqrt(r2_perp)
-        out["xz"].append(eta_xz(dpar, dperp, v, gamma, k, T, f) - eta_xz(d0, d0, v, gamma, k, T, f)
-                         if (r2_par != 1 or r2_perp != 1) else 0.0)
-        out["xy_cl"].append(eta_xy(dperp, v, gamma, k, T, f, True) - e0_cl if r2_perp != 1 else 0.0)
-        out["xy_q"].append(eta_xy(dperp, v, gamma, k, T, f, False) - e0_q if r2_perp != 1 else 0.0)
-    return base, {key: (val[0], _spread(val)) for key, val in out.items()}
+        d_xy = eta_xy(dperp, v, gamma, k, T, f, True) - b_xy if r2_perp != 1 else 0.0
+        if r2_par == r2_perp:  # no detuning: the pair term equals the xy sector (identity, tested), A = 0 exactly
+            d_xz = d_xy
+        else:
+            d_xz = eta_xz(dpar, dperp, v, gamma, k, T, f) - eta_xz(d0, d0, v, gamma, k, T, f) if split else 0.0
+        base.append(b_xy)
+        for X, val in (("D_xz", d_xz), ("D_xy", d_xy), ("A", d_xz - d_xy)):
+            vals[X].append(val)
+            vals["R_" + X.replace("D_", "")].append(val / b_xy)
+    out = {X: v_[0] for X, v_ in vals.items()}
+    out.update({f"S_{X}": xy.spread(v_) for X, v_ in vals.items()})
+    out["B_xy"], out["S_B_xy"] = base[0], xy.spread(base)
+    out["abs_spread_R_A"] = float(np.ptp(vals["R_A"]))  # near cancellation: spread of A in units of B_xy
+    return out
 
 
 def table():
@@ -98,59 +98,52 @@ def table():
                 for field in xy.FIELDS:
                     r2_par, par_src = xy.ratio_sq(field, T, "parallel", q.A11, measured)
                     r2_perp, perp_src = xy.ratio_sq(field, T, case, q.A11, measured)
-                    base, ch = point(d0, r2_par, r2_perp, v, gamma, k, T)
-                    e0 = base["cl"]
+                    o = point(d0, r2_par, r2_perp, v, gamma, k, T)
                     row = {"T_K": T, "field_kV_cm": field, "case": case, "v_source": vname, "v_m_s": v,
                            "C_D_meV_A": cd, "Gamma_hwhm_cm1": gamma, "k_cm2": k, "delta0_cm1": d0,
                            "delta_par_cm1": d0 * np.sqrt(r2_par), "delta_perp_cm1": d0 * np.sqrt(r2_perp),
-                           "par_ratio_source": par_src, "perp_ratio_source": perp_src,
-                           "eta_sector0_classical_Pas": e0, "eta_sector0_quantum_Pas": base["q"],
-                           "delta_eta_xz_Pas": ch["xz"][0], "delta_eta_xz_rel": ch["xz"][0] / e0,
-                           "delta_eta_xy_cl_rel": ch["xy_cl"][0] / e0,
-                           "anisotropy_rel": (ch["xz"][0] - ch["xy_cl"][0]) / e0,
-                           "q_ratio": ch["xy_q"][0] / ch["xy_cl"][0] if ch["xy_cl"][0] else np.nan,
-                           "spread_xz": ch["xz"][1], "spread_xy_cl": ch["xy_cl"][1], "spread_xy_q": ch["xy_q"][1]}
-                    for name, (a11, eiger) in var.items():
-                        r2p, _ = xy.ratio_sq(field, T, "parallel", a11, measured, eiger)
-                        r2q, _ = xy.ratio_sq(field, T, case, a11, measured, eiger)
-                        _, cv = point(d0, r2p, r2q, v, gamma, k, T)
-                        own = np.nanmax([cv["xz"][1], cv["xy_cl"][1], 0.0])
-                        ok = own <= xy.VALID_SPREAD
-                        row[f"delta_eta_xz_rel_{name}"] = cv["xz"][0] / e0 if ok else np.nan
-                        row[f"anisotropy_rel_{name}"] = (cv["xz"][0] - cv["xy_cl"][0]) / e0 if ok else np.nan
-                        row[f"cutoff_spread_{name}"] = own
+                           "calibration": xy.CALIBRATION, "par_ratio_source": par_src,
+                           "perp_ratio_source": perp_src, "eta_xy0_classical_Pas": o["B_xy"],
+                           "S_B_xy": o["S_B_xy"], "delta_eta_xz_Pas": o["D_xz"], "delta_eta_xy_cl_Pas": o["D_xy"],
+                           "anisotropy_Pas": o["A"], "delta_eta_xz_rel": o["R_xz"],
+                           "delta_eta_xy_cl_rel": o["R_xy"], "anisotropy_rel": o["R_A"],
+                           "abs_spread_anisotropy_rel": o["abs_spread_R_A"]}
+                    row.update({f"S_{X}": o[f"S_{X}"] for X in QUANTITIES})
+                    for name, (a11, cal) in var.items():
+                        r2p, _ = xy.ratio_sq(field, T, "parallel", a11, measured, cal)
+                        r2q, _ = xy.ratio_sq(field, T, case, a11, measured, cal)
+                        ov = point(d0, r2p, r2q, v, gamma, k, T)
+                        for X, col in (("R_xz", "delta_eta_xz_rel"), ("R_A", "anisotropy_rel")):
+                            row[f"{col}_{name}"] = ov[X] if xy.passes(ov[f"S_{X}"]) else np.nan
+                            row[f"S_{X}_{name}"] = ov[f"S_{X}"]
                     rows.append(row)
     frame = pd.DataFrame(rows)
-    frame["row_spread"] = frame[["spread_xz", "spread_xy_cl", "spread_xy_q"]].max(axis=1, skipna=True).fillna(0.0)
-    frame["point_spread"] = frame.groupby(["T_K", "v_source"]).row_spread.transform("max")
-    frame["valid"] = frame.point_spread <= xy.VALID_SPREAD
-    xy_spread = frame[["spread_xy_cl", "spread_xy_q"]].max(axis=1, skipna=True).fillna(0.0)
-    frame["xy_point_spread"] = xy_spread.groupby([frame.T_K, frame.v_source]).transform("max")
-    frame["q_ratio_valid"] = frame.xy_point_spread <= xy.VALID_SPREAD
-    frame.loc[~frame.q_ratio_valid, ["q_ratio", "delta_eta_xy_cl_rel"]] = np.nan
-    frame["classical_flag"] = ~frame.q_ratio.between(*Q_RATIO_BAND) & frame.q_ratio.notna()
-    blank = [c for c in frame.columns if c.startswith(("delta_eta_xz", "anisotropy_rel"))]
-    frame.loc[~frame.valid, blank] = np.nan
-    return frame
+    summary = xy.validity(frame, ["T_K", "v_source"], QUANTITIES, ("case", "field_kV_cm"))
+    blanks = {"D_xz": ["delta_eta_xz_Pas"], "D_xy": ["delta_eta_xy_cl_Pas"], "A": ["anisotropy_Pas"],
+              "R_xz": [c for c in frame if c.startswith("delta_eta_xz_rel")], "R_xy": ["delta_eta_xy_cl_rel"],
+              "R_A": [c for c in frame if c.startswith("anisotropy_rel")]}
+    for X, cols in blanks.items():
+        frame.loc[~frame[f"valid_{X}"], cols] = np.nan
+    return frame, summary
 
 
 def main():
-    frame = table()
+    frame, summary = table()
     skipped = [T for T in xy.TEMPERATURES if xy.gamma_cm1(T) is None]
-    head = ["field_sector_xz - produced by scripts/field_sector_xz.py", *__doc__.split("\n\n")[:5],
-            f"Skipped temperatures (outside the Vogt damping range, no extrapolation): {skipped or 'none'}.",
-            "Units: SI (Pa s, m/s), cm^-1 for frequencies and k, kV/cm."]
-    with OUT.open("w", encoding="utf-8") as handle:
-        handle.write("".join("# " + line + "\n" for block in head for line in block.split("\n")))
-        frame.to_csv(handle, index=False, float_format="%.6g")
-    print(frame.groupby(["T_K", "v_source"]).agg(point_spread=("point_spread", "first"),
-                                                  valid=("valid", "first")).to_string())
-    print(frame.groupby(["T_K", "v_source"]).agg(xy_point_spread=("xy_point_spread", "first"),
-                                                  q_ratio_valid=("q_ratio_valid", "first")).to_string())
-    sel = frame[frame.q_ratio_valid & frame.field_kV_cm.isin([3.4, 6.8, 9.0]) & (frame.case != "zero")]
-    with pd.option_context("display.width", 250, "display.max_rows", 500):
-        print(sel[["T_K", "v_source", "field_kV_cm", "case", "delta_eta_xz_rel", "delta_eta_xy_cl_rel",
-                   "anisotropy_rel", "q_ratio", "classical_flag"]].round(3).to_string(index=False))
+    doc = __doc__.split("\n\n")
+    for path, name, data, extra in ((OUT, "field_sector_xz", frame, "Rows per (T, v, case, field)."),
+                                    (OUT_VALIDITY, "field_sector_xz_validity", summary,
+                                     "Validity summary per (T, v_source, quantity).")):
+        head = [f"{name} - produced by scripts/field_sector_xz.py", *[b.replace("\n", " ") for b in doc[:4]],
+                f"Skipped temperatures (outside the Vogt damping range, no extrapolation): {skipped or 'none'}.",
+                extra, "Units: SI (Pa s, m/s), cm^-1 for frequencies and k, kV/cm; S columns are fractions."]
+        with path.open("w", encoding="utf-8") as handle:
+            handle.write("".join("# " + line + "\n" for line in head))
+            data.to_csv(handle, index=False, float_format="%.6g")
+    with pd.option_context("display.width", 250, "display.max_rows", 500, "display.max_colwidth", 50):
+        print(summary.pivot_table(index=["T_K", "v_source"], columns="quantity", values="worst_S").round(4))
+        print(summary[summary.quantity.isin(["D_xz", "A"])][["T_K", "v_source", "quantity", "worst_row", "n_pass",
+                                                             "n_rows", "valid"]].to_string(index=False))
 
 
 if __name__ == "__main__":

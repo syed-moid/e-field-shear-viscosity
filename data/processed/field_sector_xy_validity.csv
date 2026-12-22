@@ -1,0 +1,46 @@
+# field_sector_xy_validity - produced by scripts/field_sector_xy.py
+# Field-induced change of the near-Gamma xy soft sector at low temperature, with a cutoff test on every observable.
+# xy channel, near-Gamma perpendicular soft pair only, constant L and Gamma, isotropic dispersion; field-induced change; a model result with stated inputs, not a material prediction for the full crystal.
+# Model: src/efshear/sector.py, one branch of degeneracy 2 (the perpendicular pair, split by +-k66 with equal |L| at the analytic zone centre) with gap Delta_perp(E, T): - Delta_perp(0, T) = Omega(T) of the calibrated quantum-paraelectric model (src/efshear/landau_qpe.py); - Delta_perp(E, T)^2 / Delta_perp(0, T)^2 in three cases: "landau" 1 + a12 P^2/a1 (central), "zero" 1 (no   hardening; null test), "parallel" (parallel-like hardening; deliberately strong control). Neither the zero nor the   parallel case is a confidence limit. - Calibration of the parallel ratio (column calibration): "pure_model" uses the calibrated model 1 + 6 a11 P^2/a1 at   every field; "stitched" (the earlier draft) uses Jacobsen's measured (Delta(E)/Delta(0))^2 at 2 K, TASP at 3.4 and   6.8 kV/cm and EIGER (with EIGER's own zero) at 4.5 and 9 kV/cm, carried to T by the model's T dependence of that   ratio, and the model at 1 and 2 kV/cm. The column calibration names the choice used for the central columns; the   other choice is the variant column of that name. Fixed inputs: |L| = rms of the two large Gamma-triplet eigenvalues of S. Moid, Eur. Phys. J. B 99, 187 (2026) at 300 K (mode table); Gamma(T) = Vogt (1995) HWHM in that paper's reading, linearly interpolated, never extrapolated (temperatures outside 10.42-298.17 K are skipped and listed in the header); v = C D / hbar from Jacobsen's zero-field Fig. 4 fit (central, D = 2.74 A with C fixed) and from Yamada-Shirane [100] (alternative); both kernels. Variant columns (sensitivities, reported separately, never combined): a11 at the -1 and +1 sigma ends of the TASP zero-field gap; a11(EIGER) with its own zero; the other calibration choice.
+# Cutoff test (applies to every reported observable): with c = q_c/q_ref at 1, 1.5, 2 (q_ref = (1/11)(2 pi/a)), the zero-field sector value B(c), the change D(c) = eta(E, c) - eta(0, c) and the fraction R(c) = D(c)/B(c) are computed, and S[X] = (max X - min X)/|X(1)| over c. A row passes for X if S[X] <= 5 %; an exactly vanishing change (zero field, zero case) is zero by identity and passes. A (T, v) point is valid for X if every row of that point (fields, cases, occupation and stress kernels) passes; the worst row and the number of passing rows are written to data/processed/field_sector_xy_validity.csv. B is a diagnostic (its validity is reported, not required). This tests sensitivity to the integration domain only; it does not validate the dispersion, polarisation, width or coupling. Reported values: delta_eta_Pas (D) is left empty where the point is not valid for D, delta_eta_rel (R) where it is not valid for R ("not determined by the sector model"); a variant value is left empty if its own S[R] exceeds 5 %.
+# Outputs: data/processed/field_sector_xy.csv (10-50 K), data/processed/field_sector_xy_validity.csv and data/processed/field_sector_xy_2K_scenario.csv (2 K, with Gamma = 0.2 meV HWHM, the value Jacobsen et al. fixed in their fits from earlier neutron work, not a measured 2 K damping). 
+# Skipped temperatures (outside the Vogt damping range, no extrapolation): [10.0].
+# Validity summary per (T, v_source, quantity): worst S over rows (fields, cases, occupation and stress kernels), the worst row, rows passing and the point validity.
+# Units: SI (Pa s, m/s), cm^-1 for frequencies, kV/cm; S columns are fractions.
+T_K,v_source,quantity,worst_S,worst_row,n_rows,n_pass,valid
+15,Jacobsen_D_central,B,0.00392079,kernel=occupation; case=landau; field_kV_cm=0.0,42,42,True
+15,Jacobsen_D_central,D,0.00211628,kernel=occupation; case=parallel; field_kV_cm=6.8,42,42,True
+15,Jacobsen_D_central,R,0.00343761,kernel=occupation; case=landau; field_kV_cm=1.0,42,42,True
+15,Yamada_Shirane_100,B,0.0177243,kernel=occupation; case=landau; field_kV_cm=0.0,42,42,True
+15,Yamada_Shirane_100,D,0.0112783,kernel=occupation; case=parallel; field_kV_cm=6.8,42,42,True
+15,Yamada_Shirane_100,R,0.0146593,kernel=occupation; case=landau; field_kV_cm=1.0,42,42,True
+20,Jacobsen_D_central,B,0.0137658,kernel=occupation; case=landau; field_kV_cm=0.0,42,42,True
+20,Jacobsen_D_central,D,0.00635771,kernel=occupation; case=parallel; field_kV_cm=6.8,42,42,True
+20,Jacobsen_D_central,R,0.012059,kernel=occupation; case=landau; field_kV_cm=1.0,42,42,True
+20,Yamada_Shirane_100,B,0.0432616,kernel=occupation; case=landau; field_kV_cm=0.0,42,42,True
+20,Yamada_Shirane_100,D,0.0241224,kernel=occupation; case=parallel; field_kV_cm=6.8,42,42,True
+20,Yamada_Shirane_100,R,0.0353065,kernel=occupation; case=landau; field_kV_cm=1.0,42,42,True
+25,Jacobsen_D_central,B,0.0309834,kernel=occupation; case=landau; field_kV_cm=0.0,42,42,True
+25,Jacobsen_D_central,D,0.0125545,kernel=occupation; case=parallel; field_kV_cm=6.8,42,42,True
+25,Jacobsen_D_central,R,0.0265681,kernel=occupation; case=landau; field_kV_cm=1.0,42,42,True
+25,Yamada_Shirane_100,B,0.0787445,kernel=occupation; case=landau; field_kV_cm=0.0,42,0,False
+25,Yamada_Shirane_100,D,0.0393131,kernel=occupation; case=parallel; field_kV_cm=6.8,42,42,True
+25,Yamada_Shirane_100,R,0.0617098,kernel=occupation; case=landau; field_kV_cm=1.0,42,24,False
+30,Jacobsen_D_central,B,0.0560879,kernel=occupation; case=landau; field_kV_cm=0.0,42,0,False
+30,Jacobsen_D_central,D,0.0203335,kernel=occupation; case=parallel; field_kV_cm=6.8,42,42,True
+30,Jacobsen_D_central,R,0.0462715,kernel=occupation; case=landau; field_kV_cm=1.0,42,42,True
+30,Yamada_Shirane_100,B,0.1245,kernel=occupation; case=landau; field_kV_cm=0.0,42,0,False
+30,Yamada_Shirane_100,D,0.0565542,kernel=occupation; case=parallel; field_kV_cm=6.8,42,40,False
+30,Yamada_Shirane_100,R,0.0916728,kernel=occupation; case=landau; field_kV_cm=1.0,42,18,False
+40,Jacobsen_D_central,B,0.126737,kernel=occupation; case=landau; field_kV_cm=0.0,42,0,False
+40,Jacobsen_D_central,D,0.0389736,kernel=occupation; case=parallel; field_kV_cm=6.8,42,42,True
+40,Jacobsen_D_central,R,0.0936854,kernel=occupation; case=landau; field_kV_cm=1.0,42,18,False
+40,Yamada_Shirane_100,B,0.241134,kernel=occupation; case=landau; field_kV_cm=0.0,42,0,False
+40,Yamada_Shirane_100,D,0.0949099,kernel=occupation; case=parallel; field_kV_cm=6.8,42,18,False
+40,Yamada_Shirane_100,R,0.151169,kernel=occupation; case=landau; field_kV_cm=1.0,42,18,False
+50,Jacobsen_D_central,B,0.214797,kernel=occupation; case=landau; field_kV_cm=0.0,42,0,False
+50,Jacobsen_D_central,D,0.0613718,kernel=occupation; case=parallel; field_kV_cm=6.8,42,40,False
+50,Jacobsen_D_central,R,0.144903,kernel=occupation; case=parallel; field_kV_cm=4.5,42,18,False
+50,Yamada_Shirane_100,B,0.377634,kernel=occupation; case=landau; field_kV_cm=0.0,42,0,False
+50,Yamada_Shirane_100,D,0.138905,kernel=occupation; case=parallel; field_kV_cm=6.8,42,18,False
+50,Yamada_Shirane_100,R,0.208815,kernel=occupation; case=parallel; field_kV_cm=4.5,42,18,False

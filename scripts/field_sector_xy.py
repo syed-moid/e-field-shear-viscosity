@@ -1,34 +1,42 @@
-"""Field-induced change of the near-Gamma xy soft sector at low temperature, where the sector model is valid.
+"""Field-induced change of the near-Gamma xy soft sector at low temperature, with a cutoff test on every observable.
 
 xy channel, near-Gamma perpendicular soft pair only, constant L and Gamma, isotropic dispersion; field-induced
 change; a model result with stated inputs, not a material prediction for the full crystal.
 
-Model: src/efshear/sector.py (unchanged), one branch of degeneracy 2 (the perpendicular pair, split by +-k66 with equal
-|L| at the analytic zone centre) with gap Delta_perp(E, T):
+Model: src/efshear/sector.py, one branch of degeneracy 2 (the perpendicular pair, split by +-k66 with equal |L| at the
+analytic zone centre) with gap Delta_perp(E, T):
 - Delta_perp(0, T) = Omega(T) of the calibrated quantum-paraelectric model (src/efshear/landau_qpe.py);
 - Delta_perp(E, T)^2 / Delta_perp(0, T)^2 in three cases: "landau" 1 + a12 P^2/a1 (central), "zero" 1 (no
-  hardening), "parallel" (parallel-like hardening). In the parallel case the limit is defined by measurement where
-  one exists: Jacobsen's measured (Delta(E)/Delta(0))^2 at 2 K, TASP at 3.4 and 6.8 kV/cm and EIGER (with EIGER's
-  own zero) at 4.5 and 9 kV/cm, carried to T by the calibrated model's T dependence of that ratio; at 1 and 2 kV/cm
-  it is the model's 1 + 6 a11 P^2/a1 (column ratio_source). The TASP-calibrated model ratio at 4.5 and 9 kV/cm is
-  given as the extra column delta_eta_rel_parallel_model.
+  hardening; null test), "parallel" (parallel-like hardening; deliberately strong control). Neither the zero nor the
+  parallel case is a confidence limit.
+- Calibration of the parallel ratio (column calibration): "pure_model" uses the calibrated model 1 + 6 a11 P^2/a1 at
+  every field; "stitched" (the earlier draft) uses Jacobsen's measured (Delta(E)/Delta(0))^2 at 2 K, TASP at 3.4 and
+  6.8 kV/cm and EIGER (with EIGER's own zero) at 4.5 and 9 kV/cm, carried to T by the model's T dependence of that
+  ratio, and the model at 1 and 2 kV/cm. The column calibration names the choice used for the central columns; the
+  other choice is the variant column of that name.
 Fixed inputs: |L| = rms of the two large Gamma-triplet eigenvalues of S. Moid, Eur. Phys. J. B 99, 187 (2026) at
 300 K (mode table); Gamma(T) = Vogt (1995) HWHM in that paper's reading, linearly interpolated, never extrapolated
 (temperatures outside 10.42-298.17 K are skipped and listed in the header); v = C D / hbar from Jacobsen's zero-field
 Fig. 4 fit (central, D = 2.74 A with C fixed) and from Yamada-Shirane [100] (alternative); both kernels.
-a11 rows: central TASP; uncertainty rows with a11 at the -1 and +1 sigma ends of the TASP zero-field gap and with
-a11(EIGER) (instrument systematic). Each is reported separately, never combined.
+Variant columns (sensitivities, reported separately, never combined): a11 at the -1 and +1 sigma ends of the TASP
+zero-field gap; a11(EIGER) with its own zero; the other calibration choice.
 
-Validity (decision of 22 Dec 2026): Delta eta is evaluated at q_c = 1, 1.5, 2 x the reference cutoff (1/11)(2 pi/a).
-A (T, v) point is valid if the largest relative spread of the central Delta eta over all fields, cases and kernels
-is at most 5 %. Invalid points keep their inputs, but Delta eta is left empty ("not determined by the sector model").
-An uncertainty-row value is also left empty if its own spread exceeds 5 %.
+Cutoff test (applies to every reported observable): with c = q_c/q_ref at 1, 1.5, 2 (q_ref = (1/11)(2 pi/a)), the
+zero-field sector value B(c), the change D(c) = eta(E, c) - eta(0, c) and the fraction R(c) = D(c)/B(c) are computed,
+and S[X] = (max X - min X)/|X(1)| over c. A row passes for X if S[X] <= 5 %; an exactly vanishing change (zero field,
+zero case) is zero by identity and passes. A (T, v) point is valid for X if every row of that point (fields, cases,
+occupation and stress kernels) passes; the worst row and the number of passing rows are written to
+data/processed/field_sector_xy_validity.csv. B is a diagnostic (its validity is reported, not required). This tests
+sensitivity to the integration domain only; it does not validate the dispersion, polarisation, width or coupling.
+Reported values: delta_eta_Pas (D) is left empty where the point is not valid for D, delta_eta_rel (R) where it is
+not valid for R ("not determined by the sector model"); a variant value is left empty if its own S[R] exceeds 5 %.
 
-Outputs: data/processed/field_sector_xy.csv (10-50 K) and data/processed/field_sector_xy_2K_scenario.csv (2 K, with
-Gamma = 0.2 meV HWHM, the value Jacobsen et al. fixed in their fits from earlier neutron work, not a measured 2 K
-damping).
+Outputs: data/processed/field_sector_xy.csv (10-50 K), data/processed/field_sector_xy_validity.csv and
+data/processed/field_sector_xy_2K_scenario.csv (2 K, with Gamma = 0.2 meV HWHM, the value Jacobsen et al. fixed in
+their fits from earlier neutron work, not a measured 2 K damping).
 """
 
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -44,11 +52,14 @@ REPO = Path(__file__).resolve().parents[1]
 VOGT = REPO / "data" / "paper1" / "softmode_inputs_SrTiO3.csv"
 FITS = REPO / "data" / "processed" / "zero_field_dispersion_fits.csv"
 OUT = REPO / "data" / "processed" / "field_sector_xy.csv"
+OUT_VALIDITY = REPO / "data" / "processed" / "field_sector_xy_validity.csv"
 OUT_2K = REPO / "data" / "processed" / "field_sector_xy_2K_scenario.csv"
 
 TEMPERATURES = (10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0)
 FIELDS = (0.0, 1.0, 2.0, 3.4, 4.5, 6.8, 9.0)
 CASES = q.PERPENDICULAR_CASES
+CALIBRATIONS = ("stitched", "pure_model")
+CALIBRATION = "stitched"
 Q_REF = 2 * np.pi / A_CELL_M / MESH_N
 CUTOFF_FACTORS = (1.0, 1.5, 2.0)
 VALID_SPREAD = 0.05
@@ -77,18 +88,24 @@ def velocities():
             "Yamada_Shirane_100": (ys.C_D_meV_A * to_v, ys.C_D_meV_A, ys.C_D_err_meV_A)}
 
 
-def gamma_cm1(T):
-    """Vogt HWHM interpolated; None outside the digitised range (no extrapolation)."""
+@lru_cache(maxsize=None)
+def _vogt_gamma():
     v = pd.read_csv(VOGT, comment="#")
     g = v[v.quantity == "Gamma_HWHM_cm1"].sort_values("T_K")
-    if not g.T_K.min() <= T <= g.T_K.max():
+    return g.T_K.to_numpy(), g.value_cm1.to_numpy()
+
+
+def gamma_cm1(T):
+    """Vogt HWHM interpolated; None outside the digitised range (no extrapolation)."""
+    t, g = _vogt_gamma()
+    if not t.min() <= T <= t.max():
         return None
-    return float(np.interp(T, g.T_K, g.value_cm1))
+    return float(np.interp(T, t, g))
 
 
 def measured_parallel_sq():
     """Jacobsen's (Delta(E)/Delta(0))^2 at 2 K, each instrument with its own zero, keyed by nominal field:
-    {field: (plotted field, ratio, instrument)}."""
+    {field: (plotted field, ratio, instrument)}. Used by the "stitched" calibration and for plot markers."""
     out = {}
     for instrument in q.INSTRUMENTS:
         zero, rows = q.instrument_gaps(instrument)
@@ -97,17 +114,20 @@ def measured_parallel_sq():
     return out
 
 
-def ratio_sq(field, T, case, a11, measured, eiger_measured=True):
-    """Delta(E)^2/Delta(0)^2 for the case and its source. ``eiger_measured=False`` uses the model ratio at the EIGER
-    fields (extra column). Even in the field."""
+def ratio_sq(field, T, case, a11, measured, calibration=CALIBRATION, a12=None):
+    """Delta(E)^2/Delta(0)^2 for the case and its source, even in the field.
+
+    calibration "pure_model": the calibrated model at every field; "stitched": measured 2 K ratios (TASP at 3.4 and
+    6.8, EIGER with its own zero at 4.5 and 9 kV/cm) carried to T by the model in the parallel case; "stitched_tasp":
+    measured TASP ratios only (model at the EIGER fields)."""
     f = abs(field)
     if f == 0 or case == "zero":
         return 1.0, "none" if f == 0 else "zero case"
-    s = q.shifts(f, T, a11=a11)
+    s = q.shifts(f, T, a11=a11, a12=a12)
     if case == "landau":
         return s.perpendicular_sq, "model"
-    m = measured.get(f)
-    if m is not None and (m[2] == "TASP" or eiger_measured):
+    m = measured.get(f) if calibration != "pure_model" else None
+    if m is not None and (m[2] == "TASP" or calibration == "stitched"):
         plotted, meas, instrument = m
         model_T = q.shifts(plotted, T, a11=a11).parallel_sq
         model_2 = q.shifts(plotted, T_JAC, a11=a11).parallel_sq
@@ -115,34 +135,71 @@ def ratio_sq(field, T, case, a11, measured, eiger_measured=True):
     return s.parallel_sq, "model"
 
 
+@lru_cache(maxsize=None)
 def eta(delta_cm1, v, gamma, L, T, kernel, factor):
     branch = Branch(delta_cm1 * CM1_TO_RAD_S, v, gamma * CM1_TO_RAD_S, 2, "perpendicular pair")
     return sector_eta([branch], L * CM1_TO_RAD_S**2, T, kernel, q_cut=factor * Q_REF).eta
 
 
-def change(delta0, r2, v, gamma, L, T, kernel):
-    """(eta(0), Delta eta, Delta eta/eta(0), spread) with the spread over the cutoff factors; Delta eta is exactly 0
-    when r2 == 1."""
-    base = [eta(delta0, v, gamma, L, T, kernel, f) for f in CUTOFF_FACTORS]
+def spread(values):
+    """S[X] = (max - min)/|X(1)| over the cutoff factors; NaN for an identically vanishing X (zero by identity)."""
+    x = np.asarray(values, float)
+    return float((x.max() - x.min()) / abs(x[0])) if x[0] != 0 else np.nan
+
+
+def observables(eta_of, d0, r2):
+    """B, D, R at the reference cutoff and S[B], S[D], S[R]; ``eta_of(delta, factor)`` gives eta in Pa s.
+    D and R are exactly zero (S NaN) when r2 == 1."""
+    B = [eta_of(d0, f) for f in CUTOFF_FACTORS]
     if r2 == 1.0:
-        return base[0], 0.0, 0.0, np.nan
-    d = np.array([eta(delta0 * np.sqrt(r2), v, gamma, L, T, kernel, f) - b for f, b in zip(CUTOFF_FACTORS, base)])
-    return base[0], float(d[0]), float(d[0] / base[0]), float((d.max() - d.min()) / abs(d[0]))
+        D = [0.0] * len(B)
+    else:
+        D = [eta_of(d0 * np.sqrt(r2), f) - b for f, b in zip(CUTOFF_FACTORS, B)]
+    R = [d / b for d, b in zip(D, B)]
+    return {"B": B[0], "D": D[0], "R": R[0], "S_B": spread(B), "S_D": spread(D), "S_R": spread(R)}
 
 
-VARIANTS = {}  # filled in table(): name -> (a11, eiger_measured)
+def change(delta0, r2, v, gamma, L, T, kernel):
+    """(eta(0), Delta eta, Delta eta/eta(0), S[D]) at the reference cutoff (kept for checks)."""
+    o = observables(lambda d, f: eta(d, v, gamma, L, T, kernel, f), delta0, r2)
+    return o["B"], o["D"], o["R"], o["S_D"]
+
+
+def passes(s):
+    return np.logical_not(np.greater(s, VALID_SPREAD))  # NaN (zero by identity) passes
+
+
+def validity(frame, group, quantities, label_cols):
+    """Add point_S_<X> and valid_<X> per group; return the summary (worst S, worst row, rows passing)."""
+    summary = []
+    for X in quantities:
+        col = f"S_{X}"
+        frame[f"point_S_{X}"] = frame.groupby(group)[col].transform(lambda s: s.max(skipna=True)).fillna(0.0)
+        frame[f"valid_{X}"] = frame.groupby(group)[col].transform(lambda s: passes(s).all())
+    for key, part in frame.groupby(group):
+        for X in quantities:
+            s = part[f"S_{X}"]
+            worst = s.idxmax() if s.notna().any() else None
+            summary.append({**dict(zip(group, key)), "quantity": X,
+                            "worst_S": float(s.max()) if worst is not None else 0.0,
+                            "worst_row": "; ".join(f"{c}={part.loc[worst, c]}" for c in label_cols)
+                            if worst is not None else "zero by identity",
+                            "n_rows": len(s), "n_pass": int(passes(s).sum()), "valid": bool(passes(s).all())})
+    return pd.DataFrame(summary)
 
 
 def variants():
+    """name -> (a11, calibration) for the sensitivity columns."""
     tasp = q.fit_a11("TASP")
-    return {"a11_zero_minus": (tasp.a11_zero_minus, True), "a11_zero_plus": (tasp.a11_zero_plus, True),
-            "a11_EIGER": (q.A11_EIGER, True), "parallel_model": (q.A11, False)}
+    other = [c for c in CALIBRATIONS if c != CALIBRATION][0]
+    return {"a11_zero_minus": (tasp.a11_zero_minus, CALIBRATION), "a11_zero_plus": (tasp.a11_zero_plus, CALIBRATION),
+            "a11_EIGER": (q.A11_EIGER, CALIBRATION), other: (q.A11, other)}
 
 
 def table(temperatures, fields, gamma_of, delta0_of):
     L, _ = pair_L_cm2()
     vs = velocities()
-    VARIANTS.update(variants())
+    var = variants()
     measured = measured_parallel_sq()
     rows = []
     for T in temperatures:
@@ -152,67 +209,61 @@ def table(temperatures, fields, gamma_of, delta0_of):
         d0 = delta0_of(T)
         for vname, (v, cd, cd_err) in vs.items():
             for kernel in KERNELS:
+                eta_of = lambda d, f, k=kernel: eta(d, v, gamma, L, T, k, f)  # noqa: E731
                 for case in CASES:
                     for field in fields:
                         r2, source = ratio_sq(field, T, case, q.A11, measured)
-                        e0, de, rel, spread = change(d0, r2, v, gamma, L, T, kernel)
+                        o = observables(eta_of, d0, r2)
                         row = {"T_K": T, "field_kV_cm": field, "case": case, "v_source": vname, "v_m_s": v,
                                "C_D_meV_A": cd, "C_D_err_meV_A": cd_err, "kernel": kernel, "Gamma_hwhm_cm1": gamma,
                                "L_pair_cm2": L, "delta_perp0_cm1": d0, "delta_perpE_cm1": d0 * np.sqrt(r2),
-                               "ratio_source": source, "eta_sector0_Pas": e0, "delta_eta_Pas": de,
-                               "delta_eta_rel": rel, "cutoff_spread": spread}
-                        for name, (a11, eiger) in VARIANTS.items():
-                            r2v, _ = ratio_sq(field, T, case, a11, measured, eiger)
-                            _, dev, relv, spv = change(d0, r2v, v, gamma, L, T, kernel)
-                            ok = not spv > VALID_SPREAD
-                            row[f"delta_eta_rel_{name}"] = relv if ok else np.nan
-                            row[f"cutoff_spread_{name}"] = spv
+                               "calibration": CALIBRATION, "ratio_source": source, "eta_sector0_Pas": o["B"],
+                               "delta_eta_Pas": o["D"], "delta_eta_rel": o["R"], "S_B": o["S_B"],
+                               "S_D": o["S_D"], "S_R": o["S_R"]}
+                        for name, (a11, cal) in var.items():
+                            r2v, _ = ratio_sq(field, T, case, a11, measured, cal)
+                            ov = observables(eta_of, d0, r2v)
+                            row[f"delta_eta_rel_{name}"] = ov["R"] if passes(ov["S_R"]) else np.nan
+                            row[f"S_R_{name}"] = ov["S_R"]
                         rows.append(row)
     frame = pd.DataFrame(rows)
-    point = frame.groupby(["T_K", "v_source"]).cutoff_spread.transform(lambda s: s.max(skipna=True))
-    frame["point_spread"] = point.fillna(0.0)
-    frame["valid"] = frame.point_spread <= VALID_SPREAD
-    blank = ["delta_eta_Pas", "delta_eta_rel"] + [f"delta_eta_rel_{n}" for n in VARIANTS]
-    frame.loc[~frame.valid, blank] = np.nan
-    return frame
+    summary = validity(frame, ["T_K", "v_source"], ("B", "D", "R"), ("kernel", "case", "field_kV_cm"))
+    frame.loc[~frame.valid_D, "delta_eta_Pas"] = np.nan
+    blank = ["delta_eta_rel"] + [f"delta_eta_rel_{n}" for n in var]
+    frame.loc[~frame.valid_R, blank] = np.nan
+    return frame, summary
 
 
-def header(extra):
+def header(extra, name="field_sector_xy"):
     skipped = [T for T in TEMPERATURES if gamma_cm1(T) is None]
     doc = __doc__.split("\n\n")
-    lines = ["field_sector_xy - produced by scripts/field_sector_xy.py", doc[0].replace("\n", " "), doc[1], doc[2],
-             doc[3], f"Skipped temperatures (outside the Vogt damping range, no extrapolation): {skipped or 'none'}.",
-             extra,
-             "Columns: delta_eta_rel = Delta eta / eta_sector(0); cutoff_spread = (max - min)/|Delta eta| over q_c "
-             "factors 1, 1.5, 2 (empty where Delta eta is identically 0); point_spread = largest cutoff_spread of the "
-             "(T, v_source) point; valid = point_spread <= 0.05. delta_eta_rel_a11_zero_minus/plus: a11 at the -1/+1 "
-             "sigma ends of the TASP zero-field gap; delta_eta_rel_a11_EIGER: a11 from the EIGER series "
-             "(instrument systematic); delta_eta_rel_parallel_model: TASP-calibrated model ratio at 4.5 and 9 kV/cm "
-             "in the parallel case. Units: SI (Pa s, m/s), cm^-1 for frequencies, kV/cm."]
-    return "".join("# " + line + "\n" for block in lines for line in block.split("\n"))
+    lines = [f"{name} - produced by scripts/field_sector_xy.py", *[b.replace("\n", " ") for b in doc[:5]],
+             f"Skipped temperatures (outside the Vogt damping range, no extrapolation): {skipped or 'none'}.", extra,
+             "Units: SI (Pa s, m/s), cm^-1 for frequencies, kV/cm; S columns are fractions."]
+    return "".join("# " + line + "\n" for line in lines)
 
 
-def write(path, frame, extra):
+def write(path, frame, extra, name):
     with path.open("w", encoding="utf-8") as handle:
-        handle.write(header(extra))
+        handle.write(header(extra, name))
         frame.to_csv(handle, index=False, float_format="%.6g")
 
 
 def main():
-    low = table(TEMPERATURES, FIELDS, gamma_cm1, q.omega_cm1)
-    write(OUT, low, "Temperatures 10-50 K. Sector quantities.")
+    low, summary = table(TEMPERATURES, FIELDS, gamma_cm1, q.omega_cm1)
+    write(OUT, low, "Temperatures 10-50 K. Sector quantities.", "field_sector_xy")
+    write(OUT_VALIDITY, summary, "Validity summary per (T, v_source, quantity): worst S over rows (fields, cases, "
+          "occupation and stress kernels), the worst row, rows passing and the point validity.",
+          "field_sector_xy_validity")
     g2 = GAMMA_2K_MEV / q.MEV_PER_CM1
-    two = table([T_JAC], FIELDS, lambda T: g2, q.omega_cm1)
+    two, _ = table([T_JAC], FIELDS, lambda T: g2, q.omega_cm1)
     write(OUT_2K, two, f"2 K scenario: Gamma = {GAMMA_2K_MEV} meV HWHM ({g2:.4f} cm^-1), the value Jacobsen et al. "
           "fixed in their fits (from earlier neutron work), not a measured 2 K damping. Delta_perp(0) = model "
-          "Omega(2 K). Scenario, not a reference result.")
-    summary = low.groupby(["T_K", "v_source"]).agg(point_spread=("point_spread", "first"), valid=("valid", "first"))
-    print(summary.to_string())
-    sel = low[(low.kernel == "stress") & low.field_kV_cm.isin([3.4, 6.8, 9.0])]
-    with pd.option_context("display.width", 250, "display.max_rows", 500):
-        print(sel.pivot_table(index=["T_K", "v_source", "field_kV_cm"], columns="case", values="delta_eta_rel"))
-        print(two[(two.kernel == "stress") & two.field_kV_cm.isin([3.4, 6.8, 9.0])][
-            ["v_source", "field_kV_cm", "case", "delta_eta_rel", "point_spread", "valid"]].to_string(index=False))
+          "Omega(2 K). Scenario, not a reference result.", "field_sector_xy_2K_scenario")
+    with pd.option_context("display.width", 250, "display.max_rows", 500, "display.max_colwidth", 60):
+        print(summary.pivot_table(index=["T_K", "v_source"], columns="quantity", values="worst_S").round(4))
+        print(summary[summary.quantity != "B"][["T_K", "v_source", "quantity", "worst_row", "n_pass", "n_rows",
+                                                "valid"]].to_string(index=False))
 
 
 if __name__ == "__main__":

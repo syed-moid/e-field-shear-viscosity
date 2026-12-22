@@ -56,11 +56,12 @@ def test_field_reversal(xz):
             for f in (field, -field):
                 r2p, _ = xy.ratio_sq(f, T, "parallel", q.A11, measured)
                 r2q, _ = xy.ratio_sq(f, T, case, q.A11, measured)
-                out.append(xz.point(d0, r2p, r2q, v, g, k, T)[1])
-            assert out[0] == out[1]
+                out.append(xz.point(d0, r2p, r2q, v, g, k, T))
+            assert out[0] == pytest.approx(out[1], rel=0, abs=0, nan_ok=True)
 
 
 def test_no_splitting_gives_xy_change(xz):
+    """Equal gaps: the computed pair-term change equals the classical xy change (the identity used for A = 0)."""
     xy = xz.xy
     k, _ = xy.pair_L_cm2()
     v = xy.velocities()["Yamada_Shirane_100"][0]
@@ -69,8 +70,12 @@ def test_no_splitting_gives_xy_change(xz):
         g, d0 = xy.gamma_cm1(T), q.omega_cm1(T)
         for field in (2.0, 6.8, 9.0):
             r2, _ = xy.ratio_sq(field, T, "parallel", q.A11, measured)
-            _, ch = xz.point(d0, r2, r2, v, g, k, T)  # perpendicular case = parallel case
-            assert ch["xz"][0] == pytest.approx(ch["xy_cl"][0], rel=1e-10)
+            d = d0 * np.sqrt(r2)
+            d_xz = xz.eta_xz(d, d, v, g, k, T, 1.0) - xz.eta_xz(d0, d0, v, g, k, T, 1.0)
+            d_xy = xz.eta_xy(d, v, g, k, T, 1.0, True) - xz.eta_xy(d0, v, g, k, T, 1.0, True)
+            assert d_xz == pytest.approx(d_xy, rel=1e-9)
+            o = xz.point(d0, r2, r2, v, g, k, T)
+            assert o["A"] == 0.0 and o["D_xz"] == o["D_xy"]
 
 
 @pytest.mark.parametrize("detune", [0.0, 0.3, 1.0, 3.0])
@@ -89,11 +94,19 @@ def test_pair_integral_degenerate_is_half_stress_time():
 
 def test_csv_validity_and_blanks():
     t = pd.read_csv(REPO / "data" / "processed" / "field_sector_xz.csv", comment="#")
-    assert (t.valid == (t.point_spread <= 0.05)).all()
-    bad = t[~t.valid]
-    assert bad.delta_eta_xz_rel.isna().all() and bad.anisotropy_rel.isna().all()
-    assert t[~t.q_ratio_valid].q_ratio.isna().all()
-    good_q = t[t.q_ratio_valid & t.q_ratio.notna()]
-    assert ((good_q.q_ratio > 0) & (good_q.q_ratio < 1.5)).all()
-    assert (t.classical_flag == (~t.q_ratio.between(0.8, 1.25) & t.q_ratio.notna())).all()
-    assert np.isfinite(t.spread_xz.dropna()).all()
+    for X, col in (("D_xz", "delta_eta_xz_Pas"), ("A", "anisotropy_Pas"), ("R_xz", "delta_eta_xz_rel"),
+                   ("R_A", "anisotropy_rel")):
+        assert (t[f"valid_{X}"] == (t[f"point_S_{X}"] <= 0.05)).all()
+        assert t[~t[f"valid_{X}"]][col].isna().all()
+    finite = t.dropna(subset=["anisotropy_Pas", "delta_eta_xz_Pas", "delta_eta_xy_cl_Pas"])
+    assert np.allclose(finite.anisotropy_Pas, finite.delta_eta_xz_Pas - finite.delta_eta_xy_cl_Pas, rtol=1e-5)
+
+
+def test_anisotropy_uses_common_denominator(xz):
+    xy = xz.xy
+    k, _ = xy.pair_L_cm2()
+    v = xy.velocities()["Jacobsen_D_central"][0]
+    g, d0 = xy.gamma_cm1(15.0), q.omega_cm1(15.0)
+    o = xz.point(d0, 1.6, 1.1, v, g, k, 15.0)
+    assert o["R_A"] == pytest.approx((o["D_xz"] - o["D_xy"]) / o["B_xy"], rel=1e-12)
+    assert o["R_xz"] == pytest.approx(o["D_xz"] / o["B_xy"], rel=1e-12)

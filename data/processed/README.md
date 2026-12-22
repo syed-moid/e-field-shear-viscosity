@@ -16,10 +16,15 @@ results from different regimes are never mixed or interpolated.
 | about 50–250 K | **not determined** | — |
 | 300 K | upper bound from the finite-mesh model, at fixed L and Γ | `field_bound_mesh.csv` |
 
-**Validity of the sector model.** The near-Γ continuum sector holds only where the soft gap is small compared with
-the dispersion energy at the cutoff (Δ⊥ ≪ v·q_c). It is tested by recomputing the field-induced change Δη with
-q_c at 1, 1.5 and 2 times the reference cutoff (1/11)(2π/a). A (T, v) point is valid if the spread is at most 5 %.
-Invalid points keep their inputs, but carry no Δη ("not determined by the sector model").
+**Cutoff test on every reported observable.** The near-Γ continuum sector holds only where the soft gap is small
+compared with the dispersion energy at the cutoff (Δ⊥ ≪ v·q_c). For each quantity quoted (the zero-field sector value
+B, the change D = η(E) − η(0), the fraction R = D/B, and for xz the anisotropy) the value is recomputed with q_c at 1,
+1.5 and 2 times the reference cutoff (1/11)(2π/a), and S[X] = (max − min)/|X(1)|. A (T, v) point is valid for a
+quantity if every row of that point passes S ≤ 5 %. An exactly vanishing change (zero field, zero-hardening case,
+equal gaps in the pair term) is zero by identity and passes. B is a diagnostic. The worst row and the number of
+passing rows are in `field_sector_xy_validity.csv` and `field_sector_xz_validity.csv`. The test measures sensitivity
+to the integration domain only; it does not validate the dispersion, polarisation, linewidth or coupling. Values that
+fail are left empty ("not determined by the sector model").
 
 **About 50–250 K: not determined.** No method in this repository covers this range:
 - The sector model fails its validity test. With the central velocity it passes up to 40 K and fails at 50 K, and with
@@ -33,14 +38,12 @@ interpolated.
 ## xz channel (pair term) and shear anisotropy
 
 `field_sector_xz.csv` evaluates the classical pair term of the xz sector: the field-parallel singlet coupled to one
-member of the perpendicular pair. At zero field it equals the classical xy sector exactly (tested).
+member of the perpendicular pair, with a cubic (equal-gap) zero-field reference. At zero field it equals the classical
+xy sector exactly (tested). The field-induced anisotropy is A(E) = [η_xz(E) − η_xz(0)] − [η_xy(E) − η_xy(0)], with
+both channels in the same (classical) statistics and one common denominator η_xy(0).
 
-Under field, **no (T, v) point passes the validity test** (cutoff spread 12–31 %). The xz change and the anisotropy
-η_xz − η_xy are therefore "not determined by the sector model" at every grid point. The reason is that the field
-detunes the pair by (Δ∥² − Δ⊥²)/(2vq). With Γ ≈ 0.5–1 cm⁻¹ the detuning stays much larger than the linewidth up to the
-cutoff, so the field removes the pair term throughout the sphere. The change then follows the cutoff-dependent classical
-zero-field integral, which has no Boltzmann cutoff.
-
-`q_ratio` (quantum over classical xy change) depends only on xy and carries its own validity flag.
+Under field the classical xz change fails the cutoff test at every (T, v) point: the field detunes the pair by
+(Δ∥² − Δ⊥²)/(2vq), which stays much larger than the linewidth up to the cutoff, so the change follows the
+cutoff-dependent classical zero-field integral. The worst row is always the zero-hardening case at 6.8 kV/cm.
 
 The direct polar xz term is excluded from all η values. Its scale estimate is in `polar_xz_estimate.csv`.

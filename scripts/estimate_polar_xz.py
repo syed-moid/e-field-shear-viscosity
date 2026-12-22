@@ -68,7 +68,7 @@ def main():
     c44 = c44_pa()
     xyt = pd.read_csv(XY, comment="#")
     ref_xy = xyt[(xyt.kernel == "stress") & (xyt.case == "landau") & (xyt.v_source == "Jacobsen_D_central")
-                 & xyt.valid]
+                 & xyt.valid_D]
     bound = pd.read_csv(BOUND, comment="#").set_index("field_kV_cm")
     rows = []
     for T in sorted(ref_xy.T_K.unique()):
