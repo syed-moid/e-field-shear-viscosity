@@ -45,6 +45,13 @@ passing rows are in `field_sector_xy_validity.csv` and `field_sector_xz_validity
 to the integration domain only; it does not validate the dispersion, polarisation, linewidth or coupling. Values that
 fail are left empty ("not determined by the sector model").
 
+**Cutoff test against the dispersion length.** `cutoff_vs_D.csv` (`scripts/cutoff_vs_D.py`) repeats the group test
+with the Jacobsen dispersion length at its fit value and ±1 conditional standard error (C fixed). At 30 K the nominal
+worst change spread is 4.987 % (parallel-like control, occupation kernel, 9 kV/cm; central case alone 3.285 %), a
+marginal pass; it crosses 5 % about 0.003 Å below the nominal length. The classification at 30 K is therefore
+sensitive to the dispersion length, while the central fraction itself moves little. 15 and 20 K pass for both
+dispersion fits.
+
 **About 40–250 K: not determined.** No method in this repository covers this range:
 - The sector model fails its cutoff test. With the central dispersion (Jacobsen Eq. (2) form, Jacobsen's D) the change
   and the fraction pass up to 30 K and fail at 40 K; with the Yamada–Shirane D they already fail at 25 K.
