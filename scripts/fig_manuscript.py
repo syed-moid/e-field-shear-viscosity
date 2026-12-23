@@ -192,24 +192,24 @@ def fig3(out):
     save(fig, out, "fig3_lowT_sector")
 
 
-def imposed_shift(fields):
+def imposed_shift(fields, kernel="occupation"):
     frame = read_mode_table().frame
     soft = frame.sector.isin(fb.SOFT).to_numpy()
     every = np.ones(len(frame), bool)
-    base = fb.eta(frame, 0.0, every)
+    base = fb.eta(frame, 0.0, every, kernel=kernel)
     a, b = [], []
     for f in fields:
         s = q.shifts(f, fb.T_K).parallel_sq - 1.0 if f else 0.0
-        a.append(fb.eta(frame, s, soft) / base - 1)
-        b.append(fb.eta(frame, s, every) / base - 1)
+        a.append(fb.eta(frame, s, soft, kernel=kernel) / base - 1)
+        b.append(fb.eta(frame, s, every, kernel=kernel) / base - 1)
     return np.array(a), np.array(b)
 
 
 def shift_panel(fields, out, name, shade=False):
-    a, b = imposed_shift(fields)
+    a, b = imposed_shift(fields, kernel="occupation")
     fig, ax = plt.subplots(figsize=(3.4, 2.6))
-    ax.plot(fields, 100 * a, "-", color=BLUE, lw=1.4, label="(a) soft manifold")
-    ax.plot(fields, 100 * b, "--", color=RED, lw=1.4, label="(b) every mode")
+    ax.plot(fields, 100 * a, "-", color=BLUE, lw=1.4, label="Soft manifold")
+    ax.plot(fields, 100 * b, "--", color=RED, lw=1.4, label="Every mode")
     ax.axhline(0, color=GREY, lw=0.8, ls=":")
     if shade:
         ax.axvspan(fb.MEASURED_MAX_KV_CM, fields.max(), color="0.92", lw=0)
@@ -217,7 +217,7 @@ def shift_panel(fields, out, name, shade=False):
     else:
         ax.set_xticks([0, 3, 6, 9])
     ax.set_xlabel("Field $E$ (kV/cm)")
-    ax.set_ylabel(r"$\Delta\eta_{xy}/\eta_{xy}$ at 300 K (%)")
+    ax.set_ylabel(r"$\Delta\eta_{xy}/\eta_{xy}(0)$ at 300 K (%)")
     ax.legend(fontsize=7, frameon=False, loc="lower left")
     tidy(ax)
     save(fig, out, name)
