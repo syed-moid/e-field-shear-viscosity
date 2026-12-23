@@ -9,6 +9,13 @@ quantities are labelled "sector". Values from the finite-mesh model of S. Moid, 
 The field result is given only where a method in this repository determines it. Each regime has its own method, and
 results from different regimes are never mixed or interpolated.
 
+**Kernel columns.** The primary column is the occupation coefficient with the occupation relaxation time τ = 1/(2Γ),
+the relaxation time that belongs to the occupation coefficient. The stress-correlator time τ_σ = 1/(2Γ) + 2Γ/ω² (the
+zero-field study's production kernel) is kept as a continuity column (ledger keys with suffix `_stress`). Wherever xy
+and xz are compared, both channels use the quantum Gaussian pair. Absolute 300 K changes in Pa s
+(`delta_eta_*_stress_Pas` in `field_bound_mesh.csv`) stay on the stress-kernel production anchor of the zero-field
+study; the relative 300 K changes of the two kernels agree to the printed precision except where noted in the ledger.
+
 | Regime | Method | File |
 |---|---|---|
 | 15–30 K (10 K: no measured damping, skipped) | near-Γ xy soft sector, valid points only (window per quantity and dispersion source in `field_sector_xy_validity.csv`) | `field_sector_xy.csv` |

@@ -22,8 +22,9 @@ of Jacobsen et al. (2024) Eq. (2), hbar omega = Delta/2 + sqrt(Delta^2/4 + C^2 s
 replaced by Delta_perp; C and D from data/processed/zero_field_dispersion_fits.csv: central "Jacobsen_D_central"
 (Fig. 4 points, C fixed to the TASP zero-field C, D = 2.74 A) and the sensitivity "Yamada_Shirane_D" (Yamada-Shirane
 [100] points with the same C, D = 2.12 A). v = C D/hbar is the slope scale; v_m_s gives it. Kernels: the occupation
-coefficient (paper 1's Eq. (2)) with the occupation time and with the stress-correlator time (the primary xy
-result; model column "occupation_diagonal"), and the quantum Gaussian pair model (kernel "gauss", model
+coefficient (paper 1's Eq. (2)) with the occupation time (the primary xy result, consistent with the relaxation
+time of the occupation coefficient) and with the stress-correlator time (the continuity column of the zero-field study's
+production kernel); model column "occupation_diagonal", and the quantum Gaussian pair model (kernel "gauss", model
 "gaussian_pair": the doublet as one pair with identical spectra, src/efshear/kernels.py ``pair_quantum``), used for
 any comparison with xz. On gauss rows gauss_over_stress and gauss_over_occupation are D(gauss)/D(kernel) at the same
 point (a diagnostic, a ratio of absolute changes).
@@ -250,7 +251,7 @@ def variants():
 
 def ratio_points(temperatures):
     """Ratio-derived scenario points: the measured 2 K parallel ratio of each instrument (own zero), carried to T with
-    that instrument's own a11 in two stated ways, and the resulting xy sector fraction R (stress kernel) if the whole
+    that instrument's own a11 in two stated ways, and the resulting xy sector fraction R (occupation kernel) if the whole
     perpendicular gap followed it (parallel-like case). For plotting as markers only."""
     L, _ = pair_L_cm2()
     own = {"TASP": q.A11_TASP, "EIGER": q.A11_EIGER}
@@ -264,8 +265,9 @@ def ratio_points(temperatures):
             m_2 = q.shifts(plotted, T_JAC, a11=own[inst]).parallel_sq
             for transport, r2 in (("draft", r_obs * m_T / m_2), ("excess", 1 + (r_obs - 1) * (m_T - 1) / (m_2 - 1))):
                 for vname, (v, _, _, _, dd) in dispersions().items():
-                    o = observables(lambda d, f: eta(d, v, gamma, L, T, "stress", f, "sine", dd), q.omega_cm1(T), r2)
-                    rows.append({"T_K": T, "v_source": vname, "kernel": "stress", "instrument": inst,
+                    o = observables(lambda d, f: eta(d, v, gamma, L, T, "occupation", f, "sine", dd), q.omega_cm1(T),
+                                    r2)
+                    rows.append({"T_K": T, "v_source": vname, "kernel": "occupation", "instrument": inst,
                                  "field_nominal_kV_cm": nominal, "field_kV_cm": plotted, "ratio_sq_2K": r_obs,
                                  "transport": transport, "ratio_sq_T": r2, "delta_eta_rel": o["R"], "S_R": o["S_R"]})
     return pd.DataFrame(rows)
@@ -340,7 +342,7 @@ def main():
           "field_sector_xy_validity")
     write(OUT_POINTS, ratio_points(TEMPERATURES), "Ratio-derived scenario points (markers only): measured 2 K "
           "parallel ratios of Jacobsen Fig. 5(a), each instrument with its own zero and its own a11, carried to T "
-          "(transport draft or excess), applied to the whole perpendicular gap; stress kernel. Not a reference result.",
+          "(transport draft or excess), applied to the whole perpendicular gap; occupation kernel. Not a reference result.",
           "field_sector_xy_ratio_points")
     g2 = GAMMA_2K_MEV / q.MEV_PER_CM1
     two, _ = table([T_JAC], FIELDS, lambda T: g2, q.omega_cm1)

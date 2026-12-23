@@ -78,7 +78,7 @@ def main():
     c44 = c44_pa()
     q_eng = q_eng_li()
     xyt = pd.read_csv(XY, comment="#")
-    ref_xy = xyt[(xyt.kernel == "stress") & (xyt.case == "landau") & (xyt.v_source == "Jacobsen_D_central")
+    ref_xy = xyt[(xyt.kernel == "occupation") & (xyt.case == "landau") & (xyt.v_source == "Jacobsen_D_central")
                  & xyt.valid_D]
     bound = pd.read_csv(BOUND, comment="#").set_index("field_kV_cm")
     rows = []
@@ -90,7 +90,7 @@ def main():
                 c, pz, ap = eta_per_q44sq(field, T, case, gamma, c44)
                 rows.append({"T_K": T, "field_kV_cm": field, "extrapolated_field": False, "case": case,
                              "P_z_C_m2": pz, "a_perp_SI": ap, "Gamma_hwhm_cm1": gamma, "c44_Pa": c44,
-                             "eta_polar_per_Q44sq": c, "reference": "low-T xy sector |Delta eta|, landau, stress",
+                             "eta_polar_per_Q44sq": c, "reference": "low-T xy sector |Delta eta|, landau, occupation",
                              "reference_abs_Pas": abs(ref.delta_eta_Pas),
                              "breakeven_Q44_m4_C2": np.sqrt(abs(ref.delta_eta_Pas) / c)})
     for field in HIGH_FIELDS:

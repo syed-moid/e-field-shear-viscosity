@@ -93,90 +93,138 @@ xy_pR_40K_J,0,1,0,f0,data/processed/field_sector_xy.csv,same rows; S_R <= 0.05; 
 xy_SR_50K_J,0.126786,%,12.7,pct1,data/processed/field_sector_xy_validity.csv,"Jacobsen_D_central, R, T 50; worst_S",scripts/field_sector_xy.py
 xy_nR_50K_J,24,1,24,f0,data/processed/field_sector_xy.csv,"Jacobsen_D_central, T 50, nonzero-change rows with S_R defined; count",scripts/field_sector_xy.py
 xy_pR_50K_J,0,1,0,f0,data/processed/field_sector_xy.csv,same rows; S_R <= 0.05; count,scripts/field_sector_xy.py
-xy_15K_J_3p4_landau,-0.310795,%,−31,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 15, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_J_3p4_parallel,-0.820431,%,−82,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 15, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_J_4p5_landau,-0.372774,%,−37,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 15, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_J_4p5_parallel,-0.868584,%,−87,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 15, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_J_6p8_landau,-0.466892,%,−47,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 15, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_J_6p8_parallel,-0.920261,%,−92,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 15, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_J_9_landau,-0.530609,%,−53,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 15, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_J_9_landau_a11_zero_minus,-0.639959,%,−64,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
-xy_15K_J_9_landau_a11_zero_plus,-0.435246,%,−44,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
-xy_15K_J_9_landau_a11_TASP,-0.577747,%,−58,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
-xy_15K_J_9_landau_a11_EIGER,-0.415884,%,−42,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
-xy_15K_J_9_landau_iso_slope,-0.508779,%,−51,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
-xy_15K_J_9_landau_iso_curv,-0.507294,%,−51,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_15K_J_9_parallel,-0.944854,%,−94,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 15, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_J_3p4_landau,-0.250409,%,−25,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 20, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_J_3p4_parallel,-0.74356,%,−74,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 20, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_J_4p5_landau,-0.30638,%,−31,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 20, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_J_4p5_parallel,-0.802329,%,−80,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 20, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_J_6p8_landau,-0.393836,%,−39,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 20, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_J_6p8_parallel,-0.86929,%,−87,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 20, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_J_9_landau,-0.454751,%,−45,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 20, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_J_9_landau_a11_zero_minus,-0.562849,%,−56,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
-xy_20K_J_9_landau_a11_zero_plus,-0.364101,%,−36,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
-xy_20K_J_9_landau_a11_TASP,-0.500763,%,−50,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
-xy_20K_J_9_landau_a11_EIGER,-0.346073,%,−35,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
-xy_20K_J_9_landau_iso_slope,-0.435653,%,−44,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
-xy_20K_J_9_landau_iso_curv,-0.431427,%,−43,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_20K_J_9_parallel,-0.90343,%,−90,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 20, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_J_3p4_landau,-0.182648,%,−18,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 25, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_J_3p4_parallel,-0.642207,%,−64,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 25, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_J_4p5_landau,-0.232006,%,−23,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 25, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_J_4p5_parallel,-0.715622,%,−72,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 25, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_J_6p8_landau,-0.312498,%,−31,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 25, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_J_6p8_parallel,-0.802858,%,−80,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 25, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_J_9_landau,-0.370714,%,−37,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 25, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_J_9_landau_a11_zero_minus,-0.478123,%,−48,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
-xy_25K_J_9_landau_a11_zero_plus,-0.284706,%,−28,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
-xy_25K_J_9_landau_a11_TASP,-0.415794,%,−42,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
-xy_25K_J_9_landau_a11_EIGER,-0.268064,%,−27,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
-xy_25K_J_9_landau_iso_slope,-0.355442,%,−36,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
-xy_25K_J_9_landau_iso_curv,-0.348247,%,−35,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_25K_J_9_parallel,-0.849131,%,−85,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 25, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_J_3p4_landau,-0.119631,%,−12,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 30, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_J_3p4_parallel,-0.512666,%,−51,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 30, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_J_4p5_landau,-0.160423,%,−16,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 30, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_J_4p5_parallel,-0.602243,%,−60,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 30, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_J_6p8_landau,-0.23116,%,−23,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 30, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_J_6p8_parallel,-0.714723,%,−71,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 30, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_J_9_landau,-0.284956,%,−28,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 30, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_J_9_landau_a11_zero_minus,-0.389098,%,−39,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
-xy_30K_J_9_landau_a11_zero_plus,-0.206218,%,−21,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
-xy_30K_J_9_landau_a11_TASP,-0.32793,%,−33,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
-xy_30K_J_9_landau_a11_EIGER,-0.191534,%,−19,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
-xy_30K_J_9_landau_iso_slope,-0.273798,%,−27,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
-xy_30K_J_9_landau_iso_curv,-0.26458,%,−26,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_30K_J_9_parallel,-0.776758,%,−78,pct0,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 30, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_J_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 40, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_J_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 40, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_J_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 40, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_J_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 40, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_J_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 40, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_J_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 40, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_J_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 40, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_J_3p4_landau,-0.310283,%,−31,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 15, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_J_3p4_landau_stress,-0.310795,%,−31.1,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 15, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_3p4_parallel,-0.82008,%,−82,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 15, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_J_3p4_parallel_stress,-0.820431,%,−82.0,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 15, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_4p5_landau,-0.372216,%,−37,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 15, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_J_4p5_landau_stress,-0.372774,%,−37.3,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 15, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_4p5_parallel,-0.868309,%,−87,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 15, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_J_4p5_parallel_stress,-0.868584,%,−86.9,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 15, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_6p8_landau,-0.466301,%,−47,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 15, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_J_6p8_landau_stress,-0.466892,%,−46.7,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 15, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_6p8_parallel,-0.920082,%,−92,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 15, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_J_6p8_parallel_stress,-0.920261,%,−92.0,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 15, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_9_landau,-0.53002,%,−53,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 15, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_J_9_landau_stress,-0.530609,%,−53.1,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 15, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_J_9_landau_a11_zero_minus,-0.639414,%,−64,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_15K_J_9_landau_a11_zero_plus,-0.434662,%,−43,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_15K_J_9_landau_a11_TASP,-0.57717,%,−58,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
+xy_15K_J_9_landau_a11_EIGER,-0.415306,%,−42,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_15K_J_9_landau_iso_slope,-0.508048,%,−51,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
+xy_15K_J_9_landau_iso_curv,-0.506561,%,−51,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
+xy_15K_J_9_parallel,-0.944725,%,−94,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 15, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_J_9_parallel_stress,-0.944854,%,−94.5,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 15, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_3p4_landau,-0.249855,%,−25,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 20, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_J_3p4_landau_stress,-0.250409,%,−25.0,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 20, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_3p4_parallel,-0.743023,%,−74,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 20, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_J_3p4_parallel_stress,-0.74356,%,−74.4,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 20, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_4p5_landau,-0.305757,%,−31,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 20, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_J_4p5_landau_stress,-0.30638,%,−30.6,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 20, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_4p5_parallel,-0.801883,%,−80,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 20, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_J_4p5_parallel_stress,-0.802329,%,−80.2,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 20, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_6p8_landau,-0.393143,%,−39,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 20, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_J_6p8_landau_stress,-0.393836,%,−39.4,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 20, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_6p8_parallel,-0.86897,%,−87,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 20, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_J_6p8_parallel_stress,-0.86929,%,−86.9,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 20, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_9_landau,-0.454036,%,−45,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 20, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_J_9_landau_stress,-0.454751,%,−45.5,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 20, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_J_9_landau_a11_zero_minus,-0.562147,%,−56,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_20K_J_9_landau_a11_zero_plus,-0.363427,%,−36,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_20K_J_9_landau_a11_TASP,-0.500045,%,−50,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
+xy_20K_J_9_landau_a11_EIGER,-0.345413,%,−35,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_20K_J_9_landau_iso_slope,-0.434762,%,−43,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
+xy_20K_J_9_landau_iso_curv,-0.430532,%,−43,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
+xy_20K_J_9_parallel,-0.903183,%,−90,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 20, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_J_9_parallel_stress,-0.90343,%,−90.3,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 20, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_3p4_landau,-0.182185,%,−18,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 25, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_J_3p4_landau_stress,-0.182648,%,−18.3,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 25, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_3p4_parallel,-0.641536,%,−64,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 25, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_J_3p4_parallel_stress,-0.642207,%,−64.2,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 25, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_4p5_landau,-0.231458,%,−23,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 25, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_J_4p5_landau_stress,-0.232006,%,−23.2,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 25, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_4p5_parallel,-0.715032,%,−72,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 25, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_J_4p5_parallel_stress,-0.715622,%,−71.6,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 25, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_6p8_landau,-0.311844,%,−31,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 25, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_J_6p8_landau_stress,-0.312498,%,−31.2,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 25, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_6p8_parallel,-0.802402,%,−80,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 25, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_J_6p8_parallel_stress,-0.802858,%,−80.3,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 25, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_9_landau,-0.37001,%,−37,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 25, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_J_9_landau_stress,-0.370714,%,−37.1,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 25, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_J_9_landau_a11_zero_minus,-0.47738,%,−48,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_25K_J_9_landau_a11_zero_plus,-0.284083,%,−28,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_25K_J_9_landau_a11_TASP,-0.415065,%,−42,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
+xy_25K_J_9_landau_a11_EIGER,-0.267463,%,−27,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_25K_J_9_landau_iso_slope,-0.354567,%,−35,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
+xy_25K_J_9_landau_iso_curv,-0.34737,%,−35,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
+xy_25K_J_9_parallel,-0.848762,%,−85,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 25, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_J_9_parallel_stress,-0.849131,%,−84.9,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 25, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_3p4_landau,-0.119324,%,−12,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 30, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_J_3p4_landau_stress,-0.119631,%,−12.0,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 30, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_3p4_parallel,-0.511976,%,−51,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 30, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_J_3p4_parallel_stress,-0.512666,%,−51.3,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 30, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_4p5_landau,-0.160032,%,−16,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 30, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_J_4p5_landau_stress,-0.160423,%,−16.0,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 30, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_4p5_parallel,-0.601588,%,−60,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 30, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_J_4p5_parallel_stress,-0.602243,%,−60.2,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 30, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_6p8_landau,-0.23065,%,−23,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 30, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_J_6p8_landau_stress,-0.23116,%,−23.1,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 30, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_6p8_parallel,-0.714171,%,−71,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 30, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_J_6p8_parallel_stress,-0.714723,%,−71.5,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 30, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_9_landau,-0.284376,%,−28,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 30, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_J_9_landau_stress,-0.284956,%,−28.5,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 30, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_J_9_landau_a11_zero_minus,-0.38843,%,−39,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_30K_J_9_landau_a11_zero_plus,-0.205747,%,−21,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_30K_J_9_landau_a11_TASP,-0.327307,%,−33,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
+xy_30K_J_9_landau_a11_EIGER,-0.191088,%,−19,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_30K_J_9_landau_iso_slope,-0.273083,%,−27,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
+xy_30K_J_9_landau_iso_curv,-0.263866,%,−26,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
+xy_30K_J_9_parallel,-0.776291,%,−78,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 30, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_J_9_parallel_stress,-0.776758,%,−77.7,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 30, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 40, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_J_3p4_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 40, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 40, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_J_3p4_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 40, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 40, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_J_4p5_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 40, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 40, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_J_4p5_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 40, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 40, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_J_6p8_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 40, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 40, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_J_6p8_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 40, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_J_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 40, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_J_9_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 40, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
 xy_40K_J_9_landau_a11_zero_minus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
 xy_40K_J_9_landau_a11_zero_plus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
 xy_40K_J_9_landau_a11_TASP,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
 xy_40K_J_9_landau_a11_EIGER,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
 xy_40K_J_9_landau_iso_slope,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
 xy_40K_J_9_landau_iso_curv,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_40K_J_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 40, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_J_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 50, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_J_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 50, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_J_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 50, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_J_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 50, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_J_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 50, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_J_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 50, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_J_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 50, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_J_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 40, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_J_9_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 40, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_J_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 50, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_J_3p4_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 50, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_J_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 50, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_J_3p4_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 50, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_J_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 50, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_J_4p5_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 50, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_J_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 50, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_J_4p5_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 50, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_J_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 50, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_J_6p8_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 50, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_J_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 50, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_J_6p8_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 50, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_J_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 50, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_J_9_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 50, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
 xy_50K_J_9_landau_a11_zero_minus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
 xy_50K_J_9_landau_a11_zero_plus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
 xy_50K_J_9_landau_a11_TASP,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
 xy_50K_J_9_landau_a11_EIGER,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
 xy_50K_J_9_landau_iso_slope,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
 xy_50K_J_9_landau_iso_curv,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_50K_J_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Jacobsen_D_central, T 50, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_J_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Jacobsen_D_central, T 50, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_J_9_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Jacobsen_D_central, T 50, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
 xy_D_Tmax_YS,20,K,20,f0,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, occupation_diagonal, quantity D; max T_K with valid",scripts/field_sector_xy.py
 xy_SD_15K_YS,0.0160875,%,1.6,pct1,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, D, T 15; worst_S",scripts/field_sector_xy.py
 xy_nD_15K_YS,24,1,24,f0,data/processed/field_sector_xy.csv,"Yamada_Shirane_D, T 15, nonzero-change rows with S_D defined; count",scripts/field_sector_xy.py
@@ -215,96 +263,144 @@ xy_pR_40K_YS,0,1,0,f0,data/processed/field_sector_xy.csv,same rows; S_R <= 0.05;
 xy_SR_50K_YS,0.160382,%,16.0,pct1,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, R, T 50; worst_S",scripts/field_sector_xy.py
 xy_nR_50K_YS,24,1,24,f0,data/processed/field_sector_xy.csv,"Yamada_Shirane_D, T 50, nonzero-change rows with S_R defined; count",scripts/field_sector_xy.py
 xy_pR_50K_YS,0,1,0,f0,data/processed/field_sector_xy.csv,same rows; S_R <= 0.05; count,scripts/field_sector_xy.py
-xy_15K_YS_3p4_landau,-0.313022,%,−31,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 15, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_YS_3p4_parallel,-0.823684,%,−82,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 15, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_YS_4p5_landau,-0.375354,%,−38,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 15, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_YS_4p5_parallel,-0.871504,%,−87,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 15, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_YS_6p8_landau,-0.469927,%,−47,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 15, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_YS_6p8_parallel,-0.922592,%,−92,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 15, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_YS_9_landau,-0.533888,%,−53,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 15, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_15K_YS_9_landau_a11_zero_minus,-0.643493,%,−64,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
-xy_15K_YS_9_landau_a11_zero_plus,-0.43814,%,−44,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
-xy_15K_YS_9_landau_a11_TASP,-0.581164,%,−58,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
-xy_15K_YS_9_landau_a11_EIGER,-0.418686,%,−42,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
-xy_15K_YS_9_landau_iso_slope,-0.513458,%,−51,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
-xy_15K_YS_9_landau_iso_curv,-0.508058,%,−51,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_15K_YS_9_parallel,-0.946769,%,−95,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 15, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_YS_3p4_landau,-0.254704,%,−25,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 20, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_YS_3p4_parallel,-0.751577,%,−75,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 20, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_YS_4p5_landau,-0.311488,%,−31,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 20, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_YS_4p5_parallel,-0.809889,%,−81,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 20, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_YS_6p8_landau,-0.400074,%,−40,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 20, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_YS_6p8_parallel,-0.875796,%,−88,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 20, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_YS_9_landau,-0.461657,%,−46,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 20, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_20K_YS_9_landau_a11_zero_minus,-0.57064,%,−57,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
-xy_20K_YS_9_landau_a11_zero_plus,-0.369976,%,−37,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
-xy_20K_YS_9_landau_a11_TASP,-0.508097,%,−51,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
-xy_20K_YS_9_landau_a11_EIGER,-0.351717,%,−35,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
-xy_20K_YS_9_landau_iso_slope,-0.444629,%,−44,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
-xy_20K_YS_9_landau_iso_curv,-0.433868,%,−43,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_20K_YS_9_parallel,-0.909076,%,−91,pct0,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 20, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_YS_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 25, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_YS_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 25, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_YS_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 25, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_YS_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 25, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_YS_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 25, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_YS_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 25, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_25K_YS_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 25, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_YS_3p4_landau,-0.312509,%,−31,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 15, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_YS_3p4_landau_stress,-0.313022,%,−31.3,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 15, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_3p4_parallel,-0.823336,%,−82,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 15, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_YS_3p4_parallel_stress,-0.823684,%,−82.4,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 15, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_4p5_landau,-0.374795,%,−37,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 15, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_YS_4p5_landau_stress,-0.375354,%,−37.5,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 15, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_4p5_parallel,-0.871233,%,−87,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 15, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_YS_4p5_parallel_stress,-0.871504,%,−87.2,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 15, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_6p8_landau,-0.469337,%,−47,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 15, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_YS_6p8_landau_stress,-0.469927,%,−47.0,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 15, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_6p8_parallel,-0.922417,%,−92,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 15, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_YS_6p8_parallel_stress,-0.922592,%,−92.3,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 15, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_9_landau,-0.533299,%,−53,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 15, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_YS_9_landau_stress,-0.533888,%,−53.4,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 15, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_15K_YS_9_landau_a11_zero_minus,-0.64295,%,−64,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_15K_YS_9_landau_a11_zero_plus,-0.437556,%,−44,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_15K_YS_9_landau_a11_TASP,-0.580588,%,−58,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
+xy_15K_YS_9_landau_a11_EIGER,-0.418107,%,−42,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_15K_YS_9_landau_iso_slope,-0.512732,%,−51,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
+xy_15K_YS_9_landau_iso_curv,-0.507326,%,−51,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
+xy_15K_YS_9_parallel,-0.946644,%,−95,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 15, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_15K_YS_9_parallel_stress,-0.946769,%,−94.7,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 15, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_3p4_landau,-0.254145,%,−25,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 20, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_YS_3p4_landau_stress,-0.254704,%,−25.5,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 20, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_3p4_parallel,-0.751047,%,−75,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 20, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_YS_3p4_parallel_stress,-0.751577,%,−75.2,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 20, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_4p5_landau,-0.31086,%,−31,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 20, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_YS_4p5_landau_stress,-0.311488,%,−31.1,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 20, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_4p5_parallel,-0.809452,%,−81,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 20, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_YS_4p5_parallel_stress,-0.809889,%,−81.0,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 20, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_6p8_landau,-0.399378,%,−40,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 20, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_YS_6p8_landau_stress,-0.400074,%,−40.0,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 20, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_6p8_parallel,-0.875486,%,−88,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 20, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_YS_6p8_parallel_stress,-0.875796,%,−87.6,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 20, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_9_landau,-0.46094,%,−46,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 20, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_YS_9_landau_stress,-0.461657,%,−46.2,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 20, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_20K_YS_9_landau_a11_zero_minus,-0.569939,%,−57,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
+xy_20K_YS_9_landau_a11_zero_plus,-0.369297,%,−37,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
+xy_20K_YS_9_landau_a11_TASP,-0.507379,%,−51,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
+xy_20K_YS_9_landau_a11_EIGER,-0.351052,%,−35,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
+xy_20K_YS_9_landau_iso_slope,-0.443745,%,−44,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
+xy_20K_YS_9_landau_iso_curv,-0.432976,%,−43,pct0,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
+xy_20K_YS_9_parallel,-0.908839,%,−91,pct0,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 20, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_20K_YS_9_parallel_stress,-0.909076,%,−90.9,pct1,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 20, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 25, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_YS_3p4_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 25, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 25, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_YS_3p4_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 25, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 25, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_YS_4p5_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 25, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 25, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_YS_4p5_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 25, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 25, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_YS_6p8_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 25, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 25, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_YS_6p8_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 25, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_25K_YS_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 25, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_YS_9_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 25, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
 xy_25K_YS_9_landau_a11_zero_minus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
 xy_25K_YS_9_landau_a11_zero_plus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
 xy_25K_YS_9_landau_a11_TASP,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
 xy_25K_YS_9_landau_a11_EIGER,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
 xy_25K_YS_9_landau_iso_slope,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
 xy_25K_YS_9_landau_iso_curv,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_25K_YS_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 25, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_YS_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 30, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_YS_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 30, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_YS_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 30, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_YS_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 30, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_YS_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 30, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_YS_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 30, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_30K_YS_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 30, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_YS_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 25, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_25K_YS_9_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 25, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_YS_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 30, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_YS_3p4_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 30, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_YS_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 30, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_YS_3p4_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 30, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_YS_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 30, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_YS_4p5_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 30, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_YS_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 30, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_YS_4p5_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 30, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_YS_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 30, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_YS_6p8_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 30, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_YS_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 30, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_YS_6p8_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 30, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_30K_YS_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 30, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_YS_9_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 30, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
 xy_30K_YS_9_landau_a11_zero_minus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
 xy_30K_YS_9_landau_a11_zero_plus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
 xy_30K_YS_9_landau_a11_TASP,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
 xy_30K_YS_9_landau_a11_EIGER,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
 xy_30K_YS_9_landau_iso_slope,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
 xy_30K_YS_9_landau_iso_curv,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_30K_YS_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 30, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_YS_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 40, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_YS_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 40, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_YS_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 40, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_YS_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 40, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_YS_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 40, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_YS_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 40, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_40K_YS_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 40, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_YS_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 30, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_30K_YS_9_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 30, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_YS_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 40, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_YS_3p4_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 40, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_YS_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 40, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_YS_3p4_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 40, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_YS_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 40, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_YS_4p5_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 40, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_YS_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 40, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_YS_4p5_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 40, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_YS_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 40, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_YS_6p8_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 40, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_YS_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 40, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_YS_6p8_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 40, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_40K_YS_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 40, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_YS_9_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 40, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
 xy_40K_YS_9_landau_a11_zero_minus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
 xy_40K_YS_9_landau_a11_zero_plus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
 xy_40K_YS_9_landau_a11_TASP,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
 xy_40K_YS_9_landau_a11_EIGER,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
 xy_40K_YS_9_landau_iso_slope,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
 xy_40K_YS_9_landau_iso_curv,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_40K_YS_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 40, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_YS_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 50, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_YS_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 50, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_YS_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 50, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_YS_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 50, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_YS_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 50, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_YS_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 50, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
-xy_50K_YS_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 50, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_YS_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 40, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_40K_YS_9_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 40, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_YS_3p4_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 50, field 3.4, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_YS_3p4_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 50, field 3.4, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_YS_3p4_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 50, field 3.4, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_YS_3p4_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 50, field 3.4, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_YS_4p5_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 50, field 4.5, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_YS_4p5_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 50, field 4.5, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_YS_4p5_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 50, field 4.5, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_YS_4p5_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 50, field 4.5, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_YS_6p8_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 50, field 6.8, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_YS_6p8_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 50, field 6.8, landau; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_YS_6p8_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 50, field 6.8, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_YS_6p8_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 50, field 6.8, parallel; delta_eta_rel",scripts/field_sector_xy.py
+xy_50K_YS_9_landau,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 50, field 9.0, landau; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_YS_9_landau_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 50, field 9.0, landau; delta_eta_rel",scripts/field_sector_xy.py
 xy_50K_YS_9_landau_a11_zero_minus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_minus,scripts/field_sector_xy.py
 xy_50K_YS_9_landau_a11_zero_plus,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_zero_plus,scripts/field_sector_xy.py
 xy_50K_YS_9_landau_a11_TASP,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_TASP,scripts/field_sector_xy.py
 xy_50K_YS_9_landau_a11_EIGER,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_a11_EIGER,scripts/field_sector_xy.py
 xy_50K_YS_9_landau_iso_slope,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_slope,scripts/field_sector_xy.py
 xy_50K_YS_9_landau_iso_curv,,%,not determined,text,data/processed/field_sector_xy.csv,same row; delta_eta_rel_iso_curv,scripts/field_sector_xy.py
-xy_50K_YS_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"stress, Yamada_Shirane_D, T 50, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_YS_9_parallel,,%,not determined,text,data/processed/field_sector_xy.csv,"occupation, Yamada_Shirane_D, T 50, field 9.0, parallel; delta_eta_rel (blank if invalid)",scripts/field_sector_xy.py
+xy_50K_YS_9_parallel_stress,,%,not determined,text,data/processed/field_sector_xy.csv,"stress (continuity column), Yamada_Shirane_D, T 50, field 9.0, parallel; delta_eta_rel",scripts/field_sector_xy.py
 gauss_over_occ_min,1.00381,1,1.004,f3,data/processed/field_sector_xy.csv,gaussian_pair valid_R nonzero rows; min gauss_over_occupation,scripts/field_sector_xy.py
 gauss_over_occ_max,1.00677,1,1.007,f3,data/processed/field_sector_xy.csv,same; max,scripts/field_sector_xy.py
 gauss_over_stress_min,1.00042,1,1.0004,f4,data/processed/field_sector_xy.csv,same; min gauss_over_stress,scripts/field_sector_xy.py
 gauss_over_stress_max,1.00084,1,1.0008,f4,data/processed/field_sector_xy.csv,same; max,scripts/field_sector_xy.py
-xy_2K_scenario_J_3p4_landau,-0.835384,%,−84,pct0,data/processed/field_sector_xy_2K_scenario.csv,"stress, Jacobsen, landau, 3.4 kV/cm; delta_eta_rel",scripts/field_sector_xy.py
-xy_2K_scenario_eta0,8.16742e-09,10^-8 Pa s,0.82,f2,data/processed/field_sector_xy_2K_scenario.csv,same row; eta_sector0_Pas,scripts/field_sector_xy.py
+xy_2K_scenario_J_3p4_landau,-0.83236,%,−83,pct0,data/processed/field_sector_xy_2K_scenario.csv,"occupation, Jacobsen, landau, 3.4 kV/cm; delta_eta_rel",scripts/field_sector_xy.py
+xy_2K_scenario_eta0,7.66372e-09,10^-8 Pa s,0.77,f2,data/processed/field_sector_xy_2K_scenario.csv,same row; eta_sector0_Pas,scripts/field_sector_xy.py
 gamma_2K_meV,0.2,meV,0.2,f1,scripts/field_sector_xy.py,GAMMA_2K_MEV (fit setting of Jacobsen et al.),scripts/field_sector_xy.py
 xz_D_xz_Tmax_J,25,K,25,f0,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, quantity D_xz (Gaussian pair); max T_K with valid",scripts/field_sector_xz.py
 xz_A_Tmax_J,20,K,20,f0,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, quantity A (Gaussian pair); max T_K with valid",scripts/field_sector_xz.py
@@ -443,24 +539,28 @@ cancel_ell_15K_9_occupation,1.45868,1,1.46,f2,data/processed/cancellation.csv,"l
 cancel_width_15K_9_occupation,0.4699805,1,0.47,f2,data/processed/cancellation.csv,same row; width_ratio,scripts/cancellation.py
 cancel_ell_15K_9_stress,1.459596,1,1.46,f2,data/processed/cancellation.csv,"low T, 15 K, Jacobsen, landau, 9.0 kV/cm, stress; ell",scripts/cancellation.py
 cancel_width_15K_9_stress,0.4688181,1,0.47,f2,data/processed/cancellation.csv,same row; width_ratio,scripts/cancellation.py
-cancel_ell_15K_9_parallel,4.258349,1,4.26,f2,data/processed/cancellation.csv,"15 K, Jacobsen, parallel, 9, stress; ell",scripts/cancellation.py
-cancel_ell300_a_soft,0.00427531,%,0.004,f3,data/processed/cancellation.csv,"300 K, a_soft, 9 kV/cm, stress; ell_minus_1_percent",scripts/cancellation.py
-cancel_width300_a_soft,0.0007521,%,0.075,pct3,data/processed/cancellation.csv,"300 K, a_soft, 9 kV/cm, stress; 1 - width_ratio",scripts/cancellation.py
-cancel_ell300_b_all,0.03702045,%,0.037,f3,data/processed/cancellation.csv,"300 K, b_all, 9 kV/cm, stress; ell_minus_1_percent",scripts/cancellation.py
-cancel_width300_b_all,0.0007427,%,0.074,pct3,data/processed/cancellation.csv,"300 K, b_all, 9 kV/cm, stress; 1 - width_ratio",scripts/cancellation.py
-bound_a_9,-8.55007e-05,%,−0.0086,f4,data/processed/field_bound_mesh.csv,field 9.0; rel_a_soft_stress,scripts/field_bound_mesh.py
-bound_b_9,-0.000739998,%,−0.074,f3,data/processed/field_bound_mesh.csv,field 9.0; rel_b_all_stress,scripts/field_bound_mesh.py
+cancel_ell_15K_9_parallel,4.253392,1,4.25,f2,data/processed/cancellation.csv,"15 K, Jacobsen, parallel, 9, occupation; ell",scripts/cancellation.py
+cancel_ell300_a_soft,0.004208821,%,0.004,f3,data/processed/cancellation.csv,"300 K, a_soft, 9 kV/cm, occupation; ell_minus_1_percent",scripts/cancellation.py
+cancel_width300_a_soft,0.0007304,%,0.073,pct3,data/processed/cancellation.csv,"300 K, a_soft, 9 kV/cm, occupation; 1 - width_ratio",scripts/cancellation.py
+cancel_ell300_b_all,0.036988,%,0.037,f3,data/processed/cancellation.csv,"300 K, b_all, 9 kV/cm, occupation; ell_minus_1_percent",scripts/cancellation.py
+cancel_width300_b_all,0.0007393,%,0.074,pct3,data/processed/cancellation.csv,"300 K, b_all, 9 kV/cm, occupation; 1 - width_ratio",scripts/cancellation.py
+bound_a_9,-8.41711e-05,%,−0.0084,f4,data/processed/field_bound_mesh.csv,field 9.0; rel_a_soft_occupation,scripts/field_bound_mesh.py
+bound_b_9,-0.00073935,%,−0.074,f3,data/processed/field_bound_mesh.csv,field 9.0; rel_b_all_occupation,scripts/field_bound_mesh.py
+bound_a_9_stress,-8.55007e-05,%,−0.0086,f4,data/processed/field_bound_mesh.csv,field 9.0; rel_a_soft_stress,scripts/field_bound_mesh.py
+bound_b_9_stress,-0.000739998,%,−0.074,f3,data/processed/field_bound_mesh.csv,field 9.0; rel_b_all_stress,scripts/field_bound_mesh.py
 bound_s_9,0.000364213,1,0.000364,g3,data/processed/field_bound_mesh.csv,field 9.0; frac_omega2_shift,scripts/field_bound_mesh.py
-bound_a_50,-0.00257793,%,−0.258,f3,data/processed/field_bound_mesh.csv,field 50.0; rel_a_soft_stress,scripts/field_bound_mesh.py
-bound_b_50,-0.0223118,%,−2.23,f2,data/processed/field_bound_mesh.csv,field 50.0; rel_b_all_stress,scripts/field_bound_mesh.py
+bound_a_50,-0.00253807,%,−0.254,f3,data/processed/field_bound_mesh.csv,field 50.0; rel_a_soft_occupation,scripts/field_bound_mesh.py
+bound_b_50,-0.0222925,%,−2.23,f2,data/processed/field_bound_mesh.csv,field 50.0; rel_b_all_occupation,scripts/field_bound_mesh.py
+bound_a_50_stress,-0.00257793,%,−0.258,f3,data/processed/field_bound_mesh.csv,field 50.0; rel_a_soft_stress,scripts/field_bound_mesh.py
+bound_b_50_stress,-0.0223118,%,−2.23,f2,data/processed/field_bound_mesh.csv,field 50.0; rel_b_all_stress,scripts/field_bound_mesh.py
 bound_s_50,0.0111607,1,0.0112,g3,data/processed/field_bound_mesh.csv,field 50.0; frac_omega2_shift,scripts/field_bound_mesh.py
-bound_b_9_Pas,-3.51456e-07,10^-7 Pa s,−3.51,f2,data/processed/field_bound_mesh.csv,field 9; delta_eta_b_all_stress_Pas,scripts/field_bound_mesh.py
-polar_breakeven_lowT_min,0.0211246,m^4 C^-2,0.021,f3,data/processed/polar_xz_estimate.csv,"T_K < 300, landau; min breakeven_Q44_m4_C2",scripts/estimate_polar_xz.py
-polar_breakeven_lowT_max,0.026345,m^4 C^-2,0.026,f3,data/processed/polar_xz_estimate.csv,"T_K < 300, landau; max breakeven_Q44_m4_C2",scripts/estimate_polar_xz.py
-polar_frac_lowT_min,0.527822,%,53,pct0,data/processed/polar_xz_estimate.csv,"T_K < 300, landau; min polar_over_reference_Li",scripts/estimate_polar_xz.py
-polar_frac_lowT_max,0.820933,%,82,pct0,data/processed/polar_xz_estimate.csv,"T_K < 300, landau; max polar_over_reference_Li",scripts/estimate_polar_xz.py
+bound_b_9_Pas,-3.51456e-07,10^-7 Pa s,−3.51,f2,data/processed/field_bound_mesh.csv,field 9; delta_eta_b_all_stress_Pas (absolute change on the zero-field study's stress-kernel production anchor),scripts/field_bound_mesh.py
+polar_breakeven_lowT_min,0.0210774,m^4 C^-2,0.021,f3,data/processed/polar_xz_estimate.csv,"T_K < 300, landau; min breakeven_Q44_m4_C2",scripts/estimate_polar_xz.py
+polar_breakeven_lowT_max,0.0262826,m^4 C^-2,0.026,f3,data/processed/polar_xz_estimate.csv,"T_K < 300, landau; max breakeven_Q44_m4_C2",scripts/estimate_polar_xz.py
+polar_frac_lowT_min,0.530332,%,53,pct0,data/processed/polar_xz_estimate.csv,"T_K < 300, landau; min polar_over_reference_Li",scripts/estimate_polar_xz.py
+polar_frac_lowT_max,0.82461,%,82,pct0,data/processed/polar_xz_estimate.csv,"T_K < 300, landau; max polar_over_reference_Li",scripts/estimate_polar_xz.py
 polar_eta_15K_9,2.11448e-05,10^-5 Pa s,2.11,f2,data/processed/polar_xz_estimate.csv,"15 K, 9, landau; eta_polar_Li_Pas",scripts/estimate_polar_xz.py
-polar_frac_15K_9,0.554481,%,55,pct0,data/processed/polar_xz_estimate.csv,"15 K, 9, landau; polar_over_reference_Li",scripts/estimate_polar_xz.py
+polar_frac_15K_9,0.556665,%,56,pct0,data/processed/polar_xz_estimate.csv,"15 K, 9, landau; polar_over_reference_Li",scripts/estimate_polar_xz.py
 polar_eta_300K_9,1.40345e-09,10^-9 Pa s,1.40,f2,data/processed/polar_xz_estimate.csv,"300 K, 9, landau; eta_polar_Li_Pas",scripts/estimate_polar_xz.py
 polar_frac_300K_a,0.0345611,%,3.5,pct1,data/processed/polar_xz_estimate.csv,"300 K, 9, reference (a)",scripts/estimate_polar_xz.py
 polar_frac_300K_b,0.00399325,%,0.40,pct2,data/processed/polar_xz_estimate.csv,"300 K, 9, reference (b)",scripts/estimate_polar_xz.py

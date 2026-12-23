@@ -4,14 +4,15 @@ Fig. 1  (a) measured parallel gap at 2 K vs field (Jacobsen et al. 2024, Fig. 5(
         zero-field gap and one a11 for both instruments, central) and the per-instrument fits (sensitivity); zero-field
         points are open (their instrument assignment is a reading of the figures). (b) Omega(T): calibrated model,
         fitted and held-out data. (c) model/measured for the fitted and held-out low-temperature points.
-Fig. 3  low-temperature near-Gamma sector, central dispersion (Jacobsen Eq. (2) form, Jacobsen D), stress kernel:
+Fig. 3  low-temperature near-Gamma sector, central dispersion (Jacobsen Eq. (2) form, Jacobsen D), occupation kernel:
         (a) continuous central curves at the temperatures where the fraction passes the cutoff test; (b) 15 K
         perpendicular-gap cases (zero shift, central, parallel-like model) and the ratio-derived scenario points
         (measured 2 K ratios of each instrument with its own zero, open symbols); (c) cutoff test: worst relative
         spread over fields and cases for the xz change (Gaussian pair; classical pair as diagnostic), the xy fraction
         and the xy change.
 Fig. 4  300 K imposed-shift sensitivity calculations on the finite-mesh model of the zero-field study, 0-9 kV/cm.
-Fig. 5  cancellation curves: coupling multiplier ell against the width ratio that leave eta unchanged.
+Fig. 5  cancellation curves: coupling multiplier ell against the width ratio that leave eta unchanged (occupation
+        kernel solid, stress-correlator kernel dotted).
 Fig. S1 the 300 K imposed-shift calculations extended to 50 kV/cm (beyond the measured field range).
 
 Usage: python scripts/fig_manuscript.py [OUTDIR] (default figures/).
@@ -119,16 +120,16 @@ def fig1(out):
 
 
 def sector_curve(T, case, fields, a11=None):
-    """Central-dispersion stress-kernel xy fraction R(E) on a field grid, pure model."""
+    """Central-dispersion occupation-kernel xy fraction R(E) on a field grid, pure model."""
     L, _ = xy.pair_L_cm2()
     v, _, _, _, dd = xy.dispersions()[CENTRAL]
     gamma, d0 = xy.gamma_cm1(T), q.omega_cm1(T)
     a11 = q.A11 if a11 is None else a11
-    base = xy.eta(d0, v, gamma, L, T, "stress", 1.0, "sine", dd)
+    base = xy.eta(d0, v, gamma, L, T, "occupation", 1.0, "sine", dd)
     out = []
     for f in fields:
         r2, _ = xy.ratio_sq(f, T, case, a11, None, "pure_model")
-        out.append(xy.eta(d0 * np.sqrt(r2), v, gamma, L, T, "stress", 1.0, "sine", dd) / base - 1 if f else 0.0)
+        out.append(xy.eta(d0 * np.sqrt(r2), v, gamma, L, T, "occupation", 1.0, "sine", dd) / base - 1 if f else 0.0)
     return np.array(out)
 
 
@@ -227,7 +228,7 @@ def fig5(out):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 2.6))
     low = cur[cur.regime == "low_T_sector"]
     for field, c in ((3.4, BLUE), (9.0, RED)):
-        for kernel, ls in (("stress", "-"), ("occupation", ":")):
+        for kernel, ls in (("occupation", "-"), ("stress", ":")):
             s = low[(low.field_kV_cm == field) & (low.kernel == kernel)].sort_values("width_ratio")
             ax1.plot(s.width_ratio, s.ell, ls, color=c, lw=1.3, label=f"{field:g} kV/cm, {kernel}")
     ax1.axhline(1, color=GREY, lw=0.8, ls=":")
@@ -237,7 +238,7 @@ def fig5(out):
     ax1.legend(fontsize=6, frameon=False, loc="upper left")
     ax1.set_title(r"(a)  $xy$ sector, 15 K, central", loc="left", fontsize=9)
     hi = cur[cur.regime == "300K_imposed_shift"]
-    for kernel, ls in (("stress", "-"), ("occupation", ":")):
+    for kernel, ls in (("occupation", "-"), ("stress", ":")):
         s = hi[hi.kernel == kernel].sort_values("width_ratio")
         ax2.plot(s.width_ratio, 100 * (s.ell - 1), ls, color=PURPLE, lw=1.3, label=kernel)
     ax2.axhline(0, color=GREY, lw=0.8, ls=":")

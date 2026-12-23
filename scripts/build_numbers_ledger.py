@@ -192,15 +192,19 @@ def xy_low_t():
                     f"{name}, T {T}, nonzero-change rows with S_{X} defined; count", prod)
                 add(f"xy_p{X}_{T}K_{k}", float((rows_T[f"S_{X}"] <= 0.05).sum()), "1", "f0", src,
                     f"same rows; S_{X} <= 0.05; count", prod)
-        stress = occ[(occ.kernel == "stress") & (occ.v_source == name)]
+        prim = occ[(occ.kernel == "occupation") & (occ.v_source == name)]
         for T in LOW_T:
             for fk, field in FIELDS.items():
-                sel = stress[(stress.T_K == T) & (stress.field_kV_cm == field)]
+                sel = prim[(prim.T_K == T) & (prim.field_kV_cm == field)]
                 for case in ("landau", "parallel"):
                     r = sel[sel.case == case].iloc[0]
                     base = f"xy_{T}K_{k}_{fk}_{case}"
                     add(base, r.delta_eta_rel, "%", "pct0", src,
-                        f"stress, {name}, T {T}, field {field}, {case}; delta_eta_rel (blank if invalid)", prod)
+                        f"occupation, {name}, T {T}, field {field}, {case}; delta_eta_rel (blank if invalid)", prod)
+                    add(f"{base}_stress", occ[(occ.kernel == "stress") & (occ.v_source == name) & (occ.T_K == T)
+                                              & (occ.field_kV_cm == field) & (occ.case == case)].delta_eta_rel.iloc[0],
+                        "%", "pct1", src, f"stress (continuity column), {name}, T {T}, field {field}, {case}; "
+                        "delta_eta_rel", prod)
                     if field == 9.0 and case == "landau":
                         for var in ("a11_zero_minus", "a11_zero_plus", "a11_TASP", "a11_EIGER", "iso_slope",
                                     "iso_curv"):
@@ -213,11 +217,11 @@ def xy_low_t():
     add("gauss_over_stress_min", float(g.gauss_over_stress.min()), "1", "f4", src, "same; min gauss_over_stress", prod)
     add("gauss_over_stress_max", float(g.gauss_over_stress.max()), "1", "f4", src, "same; max", prod)
     two = read("field_sector_xy_2K_scenario.csv")
-    r = two[(two.kernel == "stress") & (two.v_source == VS["J"]) & (two.case == "landau")
+    r = two[(two.kernel == "occupation") & (two.v_source == VS["J"]) & (two.case == "landau")
             & (two.field_kV_cm == 3.4)].iloc[0]
     s2 = "data/processed/field_sector_xy_2K_scenario.csv"
     add("xy_2K_scenario_J_3p4_landau", float(r.delta_eta_rel), "%", "pct0", s2,
-        "stress, Jacobsen, landau, 3.4 kV/cm; delta_eta_rel", prod)
+        "occupation, Jacobsen, landau, 3.4 kV/cm; delta_eta_rel", prod)
     add("xy_2K_scenario_eta0", float(r.eta_sector0_Pas), "10^-8 Pa s", "f2", s2, "same row; eta_sector0_Pas", prod,
         scale=1e8)
     add("gamma_2K_meV", 0.2, "meV", "f1", "scripts/field_sector_xy.py", "GAMMA_2K_MEV (fit setting of Jacobsen et al.)",
@@ -301,27 +305,30 @@ def cancellation():
                 f"low T, 15 K, Jacobsen, landau, {field} kV/cm, {kernel}; ell", prod)
             add(f"cancel_width_15K_{fk}_{kernel}", float(r.width_ratio), "1", "f2", src, "same row; width_ratio", prod)
     rp = c[(c.regime == "low_T_sector") & (c.v_source == VS["J"]) & (c.case == "parallel") & (c.T_K == 15)
-           & (c.field_kV_cm == 9.0) & (c.kernel == "stress")].iloc[0]
-    add("cancel_ell_15K_9_parallel", float(rp.ell), "1", "f2", src, "15 K, Jacobsen, parallel, 9, stress; ell", prod)
-    hi = c[(c.regime == "300K_imposed_shift") & (c.field_kV_cm == 9.0) & (c.kernel == "stress")].set_index("case")
+           & (c.field_kV_cm == 9.0) & (c.kernel == "occupation")].iloc[0]
+    add("cancel_ell_15K_9_parallel", float(rp.ell), "1", "f2", src, "15 K, Jacobsen, parallel, 9, occupation; ell",
+        prod)
+    hi = c[(c.regime == "300K_imposed_shift") & (c.field_kV_cm == 9.0) & (c.kernel == "occupation")].set_index("case")
     for case in ("a_soft", "b_all"):
         add(f"cancel_ell300_{case}", float(hi.loc[case, "ell_minus_1_percent"]), "%", "f3", src,
-            f"300 K, {case}, 9 kV/cm, stress; ell_minus_1_percent", prod)
+            f"300 K, {case}, 9 kV/cm, occupation; ell_minus_1_percent", prod)
         add(f"cancel_width300_{case}", 1 - float(hi.loc[case, "width_ratio"]), "%", "pct3", src,
-            f"300 K, {case}, 9 kV/cm, stress; 1 - width_ratio", prod)
+            f"300 K, {case}, 9 kV/cm, occupation; 1 - width_ratio", prod)
 
 
 def bound_and_polar():
     b = read("field_bound_mesh.csv").set_index("field_kV_cm")
     src, prod = "data/processed/field_bound_mesh.csv", "scripts/field_bound_mesh.py"
     for E, fk in ((9.0, "9"), (50.0, "50")):
-        add(f"bound_a_{fk}", b.loc[E, "rel_a_soft_stress"], "%", "f4" if E == 9 else "f3", src,
-            f"field {E}; rel_a_soft_stress", prod, scale=100)
-        add(f"bound_b_{fk}", b.loc[E, "rel_b_all_stress"], "%", "f3" if E == 9 else "f2", src,
-            f"field {E}; rel_b_all_stress", prod, scale=100)
+        for k, kern in (("", "occupation"), ("_stress", "stress")):
+            add(f"bound_a_{fk}{k}", b.loc[E, f"rel_a_soft_{kern}"], "%", "f4" if E == 9 else "f3", src,
+                f"field {E}; rel_a_soft_{kern}", prod, scale=100)
+            add(f"bound_b_{fk}{k}", b.loc[E, f"rel_b_all_{kern}"], "%", "f3" if E == 9 else "f2", src,
+                f"field {E}; rel_b_all_{kern}", prod, scale=100)
         add(f"bound_s_{fk}", b.loc[E, "frac_omega2_shift"], "1", "g3", src, f"field {E}; frac_omega2_shift", prod)
     add("bound_b_9_Pas", b.loc[9.0, "delta_eta_b_all_stress_Pas"], "10^-7 Pa s", "f2", src,
-        "field 9; delta_eta_b_all_stress_Pas", prod, scale=1e7)
+        "field 9; delta_eta_b_all_stress_Pas (absolute change on the zero-field study's stress-kernel production "
+        "anchor)", prod, scale=1e7)
     p = read("polar_xz_estimate.csv")
     src, prod = "data/processed/polar_xz_estimate.csv", "scripts/estimate_polar_xz.py"
     low = p[(p.T_K < 300) & (p.case == "landau")]
