@@ -10,7 +10,7 @@ Usage: python scripts/check_manuscript_numbers.py SOURCE.md [--ledger data/proce
    placeholders, cross-references (Fig., Table, Eq., Sect., Ref. and their plurals), citation brackets, ``[[note: ...]]``
    markers, powers of ten and sub/superscripts in math, Miller indices in square brackets such as [001], heading
    numbers, and image paths.
-Prints a report; exit status 1 if there is any mismatch. ``resolve`` replaces placeholders by printed values.
+Prints a report; exit status 1 if there is any mismatch. ``resolve`` replaces placeholders by printed values; ``{{key|abs}}`` prints the value without its sign.
 """
 
 import argparse
@@ -22,7 +22,7 @@ import pandas as pd
 
 MINUS = "\u2212"
 DEFAULT_SECTIONS = "abstract|introduction|results|conclusions"
-PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z0-9_]+)\s*\}\}")
+PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z0-9_]+)\s*(\|\s*abs\s*)?\}\}")  # {{key}} or {{key|abs}} (magnitude)
 NUMBER = re.compile(r"(?<![\w.])[\u2212\-]?\d+(?:\.\d+)?(?![\w])")
 STRIP = [
     re.compile(r"\[\[note:.*?\]\]", re.S),                         # review notes
@@ -101,7 +101,8 @@ def resolve(text, ledger):
         key = m.group(1)
         if key not in table:
             raise KeyError(f"unknown ledger key {key}")
-        return str(table[key])
+        value = str(table[key])
+        return value.lstrip(MINUS + "-") if m.group(2) else value
 
     return PLACEHOLDER.sub(sub, text)
 
@@ -116,8 +117,8 @@ def main(argv=None):
     text = Path(args.source).read_text(encoding="utf-8")
     ledger = load_ledger(args.ledger)
     problems = check(text, ledger, args.sections)
-    n_ph = len(PLACEHOLDER.findall(text))
-    print(f"{n_ph} placeholders, {len(set(PLACEHOLDER.findall(text)))} distinct keys; {len(problems)} mismatches")
+    found = [m.group(1) for m in PLACEHOLDER.finditer(text)]
+    print(f"{len(found)} placeholders, {len(set(found))} distinct keys; {len(problems)} mismatches")
     for p in problems:
         print("  " + p)
     return 1 if problems else 0

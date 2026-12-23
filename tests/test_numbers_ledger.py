@@ -83,3 +83,13 @@ def test_default_sections_cover_abstract_introduction_conclusions(chk, ledger):
     problems = chk.check(text, ledger)
     assert len(problems) == 2 and any("'12'" in p for p in problems) and any("'13'" in p for p in problems)
     assert chk.check("# Results\nAlong [001] and [1-10].\n", ledger) == []
+
+
+
+
+def test_abs_placeholder_prints_magnitude(chk, ledger):
+    assert chk.resolve("{{drop}}", ledger) == "\u221234"
+    assert chk.resolve("falls by {{ drop | abs }} %", ledger) == "falls by 34 %"
+    assert chk.resolve("{{eta300|abs}}", ledger) == "0.475"
+    assert chk.check("# 5. Results\nfalls by {{drop|abs}} %, i.e. 34 %\n", ledger) == []
+    assert chk.check("# 5. Results\n{{missing|abs}}\n", ledger)
