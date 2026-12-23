@@ -589,8 +589,22 @@ def xz_coupling():
     add("xzc_ratio_sq", float(c["ratio_squared"]), "1", "f2", src, "ratio_squared", prod)
 
 
+def ys_marker():
+    """Graphical-reading sensitivity of the Yamada-Shirane dispersion (scripts/ys_marker_sensitivity.py)."""
+    src, prod = "data/processed/ys_marker_sensitivity.csv", "scripts/ys_marker_sensitivity.py"
+    m = read("ys_marker_sensitivity.csv")
+    add("ysm_D_min", float(m.D_A.min()), "A", "f2", src, "min D_A over sources", prod)
+    add("ysm_D_max", float(m.D_A.max()), "A", "f2", src, "max D_A over sources", prod)
+    r15 = m[m.T_K == 15].R9_central_occupation_pct
+    add("ysm_R15_spread", float(r15.max() - r15.min()), "percentage points", "f2", src,
+        "T_K 15; max - min R9_central_occupation_pct over sources", prod)
+    for t in (20, 25):
+        add(f"ysm_S{t}_max", float(m[m.T_K == t].max_S_change_pct.max()), "%", "f1", src,
+            f"T_K {t}; max max_S_change_pct over sources", prod)
+
+
 def main():
-    for part in (anchors, shares, calibration, revision, inputs, xz_coupling, baselines_300K, barrett_quoted, dispersion, xy_low_t, xz, tetragonal, cancellation, bound_and_polar,
+    for part in (anchors, shares, calibration, revision, inputs, xz_coupling, ys_marker, baselines_300K, barrett_quoted, dispersion, xy_low_t, xz, tetragonal, cancellation, bound_and_polar,
                  symmetry, grid):
         part()
     frame = pd.DataFrame(rows)

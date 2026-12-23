@@ -197,6 +197,11 @@ xzc_k44,1.095184852,1e5 cm^-2,1.10,f2,data/processed/xz_coupling_consistency.csv
 xzc_kel,5.19865127,1e4 cm^-2,5.2,f1,data/processed/xz_coupling_consistency.csv,k_el_electrostrictive / 1e4,scripts/xz_coupling_consistency.py
 xzc_ratio,0.4746825398,1,0.47,f2,data/processed/xz_coupling_consistency.csv,ratio_k_el_over_k44,scripts/xz_coupling_consistency.py
 xzc_ratio_sq,0.2253235136,1,0.23,f2,data/processed/xz_coupling_consistency.csv,ratio_squared,scripts/xz_coupling_consistency.py
+ysm_D_min,2.112815803,A,2.11,f2,data/processed/ys_marker_sensitivity.csv,min D_A over sources,scripts/ys_marker_sensitivity.py
+ysm_D_max,2.129646432,A,2.13,f2,data/processed/ys_marker_sensitivity.csv,max D_A over sources,scripts/ys_marker_sensitivity.py
+ysm_R15_spread,0.01572738,percentage points,0.02,f2,data/processed/ys_marker_sensitivity.csv,T_K 15; max - min R9_central_occupation_pct over sources,scripts/ys_marker_sensitivity.py
+ysm_S20_max,3.93649268,%,3.9,f1,data/processed/ys_marker_sensitivity.csv,T_K 20; max max_S_change_pct over sources,scripts/ys_marker_sensitivity.py
+ysm_S25_max,6.69649535,%,6.7,f1,data/processed/ys_marker_sensitivity.csv,T_K 25; max max_S_change_pct over sources,scripts/ys_marker_sensitivity.py
 eta300_occ,0.0004740809591,10^-4 Pa s,4.74081,f5,data/processed/field_bound_baselines.csv,occupation; eta0_xy_300K_Pas / 1e-4,scripts/field_bound_mesh.py
 soft_share_occ,0.1152425136,%,11.52,pct2,data/processed/field_bound_baselines.csv,occupation; soft_share,scripts/field_bound_mesh.py
 soft_share_stress,0.1163881606,%,11.64,pct2,data/processed/field_bound_baselines.csv,stress; soft_share,scripts/field_bound_mesh.py
