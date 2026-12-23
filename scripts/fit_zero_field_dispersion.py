@@ -1,6 +1,7 @@
 """Fit Eq. (2) of Jacobsen et al. (2024) to zero-field soft-TO dispersion data.
 
-1. Yamada and Shirane (1969), 4 K points of `omega_T.csv` (SrTiO3 rows only), each direction separately, Delta fixed
+1. Yamada and Shirane (1969) points at 4.5 K (their Figs. 2 and 3, p. 398; the copied table `omega_T.csv` lists them
+   as T_K = 4), SrTiO3 rows only, each direction separately, Delta fixed
    to the q = 0 value of the same series, C and D free. These points (|q| <= 0.17 1/Angstrom) do not reach the region
    where the sine bends, so C and D are degenerate (only C*D is constrained). The script therefore also writes the
    linear-limit fit (D fixed at D_LINEAR, C free; C*D is the small-q slope) and a profile of the misfit at fixed D
@@ -36,7 +37,8 @@ HEADER = (
     "# Fits of Eq. (2) of Jacobsen et al., Phys. Rev. B 110, 054302 (2024), to zero-field soft-TO dispersion points.\n"
     "# hbar omega = Delta/2 + sqrt((Delta/2)^2 + C^2 sin^2(D |q|)); |q| in 1/Angstrom, D in Angstrom (unit assumption,\n"
     "# not stated in the paper); energies in meV; C_D_meV_A = C*D = small-q slope hbar v for Delta -> 0.\n"
-    "# Yamada-Shirane rows: Y. Yamada and G. Shirane, J. Phys. Soc. Jpn. 26, 396 (1969), 4 K, different sample from\n"
+    "# Yamada-Shirane rows: Y. Yamada and G. Shirane, J. Phys. Soc. Jpn. 26, 396 (1969), 4.5 K (listed as 4 in the\n"
+    "# copied table), different sample from\n"
     "# Jacobsen et al. (2 K). Unweighted fits; errors from residual scatter with dof degrees of freedom.\n"
     "# Produced by scripts/fit_zero_field_dispersion.py.\n"
 )
@@ -81,7 +83,7 @@ def main():
         series = ys[ys["condition_direction"] == direction].sort_values("q_inv_angstrom")
         delta = float(series.loc[series["q_inv_angstrom"] == 0, "omega_meV"].iloc[0])
         points = series.loc[series["q_inv_angstrom"] > 0, ["q_inv_angstrom", "omega_meV"]].to_numpy(float)
-        source = "Yamada-Shirane 1969, 4 K"
+        source = "Yamada-Shirane 1969, 4.5 K"
         fit = fit_dispersion(points, fix={"delta": delta})
         rows.append(_row(source, direction, "free", "delta", fit, len(points)))
         fit = fit_dispersion(points, fix={"delta": delta, "D": D_LINEAR}, p0={"C": 50.0 / D_LINEAR})
