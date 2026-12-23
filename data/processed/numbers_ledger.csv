@@ -179,6 +179,20 @@ xy_SB_25K_YS,0.0914813,%,9.1,pct1,data/processed/field_sector_xy_validity.csv,"Y
 xy_SB_30K_YS,0.143281,%,14.3,pct1,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, occupation_diagonal, B, T 30; worst_S",scripts/field_sector_xy.py
 xy_SB_40K_YS,0.266408,%,26.6,pct1,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, occupation_diagonal, B, T 40; worst_S",scripts/field_sector_xy.py
 xy_SB_50K_YS,0.399426,%,39.9,pct1,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, occupation_diagonal, B, T 50; worst_S",scripts/field_sector_xy.py
+anchor_T_250,250,K,250,f0,data/paper1/eta_SrTiO3.csv,T_K of the zero-field anchors,paper 1 scripts/compute_eta_SrTiO3.py
+anchor_T_300,300,K,300,f0,data/paper1/eta_SrTiO3.csv,T_K of the zero-field anchors,paper 1 scripts/compute_eta_SrTiO3.py
+anchor_T_350,350,K,350,f0,data/paper1/eta_SrTiO3.csv,T_K of the zero-field anchors,paper 1 scripts/compute_eta_SrTiO3.py
+anchor_T_400,400,K,400,f0,data/paper1/eta_SrTiO3.csv,T_K of the zero-field anchors,paper 1 scripts/compute_eta_SrTiO3.py
+vogt_T_min,10.4242,K,10,f0,data/paper1/softmode_inputs_SrTiO3.csv,min T_K over all quantities,paper 1 data
+vogt_T_max,298.1687,K,298,f0,data/paper1/softmode_inputs_SrTiO3.csv,max T_K over all quantities,paper 1 data
+ys_T_max,293,K,293,f0,data/literature/STO/yamada_shirane_1969/omega_T.csv,SrTiO3 rows; max T_K,data file
+ys_T_min,4.5,K,4.5,f1,data/processed/landau_qpe_checks.csv,Yamada-Shirane 1969 rows; min T_K (4.5 K in the original paper),scripts/calibrate_landau_qpe.py
+coef_bai_a12,1.37,as listed,1.37,f2,data/literature/transverse_coefficient.csv,row 0; a12,data file
+coef_bai_a11,1.7,as listed,1.70,f2,data/literature/transverse_coefficient.csv,row 0; a11,data file
+coef_sheng_a12,4.85,as listed,4.85,f2,data/literature/transverse_coefficient.csv,row 1; a12,data file
+coef_sheng_a11,2.1,as listed,2.10,f2,data/literature/transverse_coefficient.csv,row 1; a11,data file
+extract_quantum_pt,0.001,pt,0.001,exact,scripts/extract_jacobsen_vector.py,coordinate quantum of the published file (three decimals); QUANTA steps allowed,scripts/extract_jacobsen_vector.py
+p1_mesh_outer,11,1,11,f0,data/paper1/table1_convergence_SrTiO3.csv,mesh row whose eta equals the 300 K anchor (4.749411e-04 Pa s),paper 1
 C_jacobsen,20.7106,meV,20.7,f1,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; C_meV,scripts/fit_zero_field_dispersion.py
 D_jacobsen,2.73945,Angstrom,2.74,f2,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; D_A,scripts/fit_zero_field_dispersion.py
 D_jacobsen_err,0.128884,Angstrom,0.13,f2,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; D_err_A,scripts/fit_zero_field_dispersion.py
@@ -667,12 +681,20 @@ tet_tied_scale_1_xy,-0.559902,%,−56.0,pct1,data/processed/field_sector_tetrago
 tet_tied_scale_fstar,0.482954,1,0.483,f3,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, tied_scale, landau, 9 kV/cm; f_star (absolute anisotropies)",scripts/field_sector_tetragonal.py
 cancel_ell_15K_3p4_occupation,1.204105,1,1.20,f2,data/processed/cancellation.csv,"low T, 15 K, Jacobsen, landau, 3.4 kV/cm, occupation; ell",scripts/cancellation.py
 cancel_width_15K_3p4_occupation,0.6897172,1,0.69,f2,data/processed/cancellation.csv,same row; width_ratio,scripts/cancellation.py
+cancel_ellpct_15K_3p4_occupation,0.204105,%,20,pct0,data/processed/cancellation.csv,same row; ell - 1,scripts/cancellation.py
+cancel_widthpct_15K_3p4_occupation,0.6897172,%,69,pct0,data/processed/cancellation.csv,same row; width_ratio as a percentage of the zero-field width,scripts/cancellation.py
 cancel_ell_15K_3p4_stress,1.204553,1,1.20,f2,data/processed/cancellation.csv,"low T, 15 K, Jacobsen, landau, 3.4 kV/cm, stress; ell",scripts/cancellation.py
 cancel_width_15K_3p4_stress,0.6884525,1,0.69,f2,data/processed/cancellation.csv,same row; width_ratio,scripts/cancellation.py
+cancel_ellpct_15K_3p4_stress,0.204553,%,20,pct0,data/processed/cancellation.csv,same row; ell - 1,scripts/cancellation.py
+cancel_widthpct_15K_3p4_stress,0.6884525,%,69,pct0,data/processed/cancellation.csv,same row; width_ratio as a percentage of the zero-field width,scripts/cancellation.py
 cancel_ell_15K_9_occupation,1.45868,1,1.46,f2,data/processed/cancellation.csv,"low T, 15 K, Jacobsen, landau, 9.0 kV/cm, occupation; ell",scripts/cancellation.py
 cancel_width_15K_9_occupation,0.4699805,1,0.47,f2,data/processed/cancellation.csv,same row; width_ratio,scripts/cancellation.py
+cancel_ellpct_15K_9_occupation,0.45868,%,46,pct0,data/processed/cancellation.csv,same row; ell - 1,scripts/cancellation.py
+cancel_widthpct_15K_9_occupation,0.4699805,%,47,pct0,data/processed/cancellation.csv,same row; width_ratio as a percentage of the zero-field width,scripts/cancellation.py
 cancel_ell_15K_9_stress,1.459596,1,1.46,f2,data/processed/cancellation.csv,"low T, 15 K, Jacobsen, landau, 9.0 kV/cm, stress; ell",scripts/cancellation.py
 cancel_width_15K_9_stress,0.4688181,1,0.47,f2,data/processed/cancellation.csv,same row; width_ratio,scripts/cancellation.py
+cancel_ellpct_15K_9_stress,0.459596,%,46,pct0,data/processed/cancellation.csv,same row; ell - 1,scripts/cancellation.py
+cancel_widthpct_15K_9_stress,0.4688181,%,47,pct0,data/processed/cancellation.csv,same row; width_ratio as a percentage of the zero-field width,scripts/cancellation.py
 cancel_ell_15K_9_parallel,4.253392,1,4.25,f2,data/processed/cancellation.csv,"15 K, Jacobsen, parallel, 9, occupation; ell",scripts/cancellation.py
 cancel_ell300_a_soft,0.004208821,%,0.004,f3,data/processed/cancellation.csv,"300 K, a_soft, 9 kV/cm, occupation; ell_minus_1_percent",scripts/cancellation.py
 cancel_width300_a_soft,0.0007304,%,0.073,pct3,data/processed/cancellation.csv,"300 K, a_soft, 9 kV/cm, occupation; 1 - width_ratio",scripts/cancellation.py

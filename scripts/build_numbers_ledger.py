@@ -411,6 +411,9 @@ def cancellation():
             add(f"cancel_ell_15K_{fk}_{kernel}", float(r.ell), "1", "f2", src,
                 f"low T, 15 K, Jacobsen, landau, {field} kV/cm, {kernel}; ell", prod)
             add(f"cancel_width_15K_{fk}_{kernel}", float(r.width_ratio), "1", "f2", src, "same row; width_ratio", prod)
+            add(f"cancel_ellpct_15K_{fk}_{kernel}", float(r.ell) - 1, "%", "pct0", src, "same row; ell - 1", prod)
+            add(f"cancel_widthpct_15K_{fk}_{kernel}", float(r.width_ratio), "%", "pct0", src,
+                "same row; width_ratio as a percentage of the zero-field width", prod)
     rp = c[(c.regime == "low_T_sector") & (c.v_source == VS["J"]) & (c.case == "parallel") & (c.T_K == 15)
            & (c.field_kV_cm == 9.0) & (c.kernel == "occupation")].iloc[0]
     add("cancel_ell_15K_9_parallel", float(rp.ell), "1", "f2", src, "15 K, Jacobsen, parallel, 9, occupation; ell",
@@ -524,8 +527,38 @@ def grid():
         add(f"grid_{name}", v, "1", "exact", "scripts/field_sector_xy.py", "CUTOFF_FACTORS", "scripts/field_sector_xy.py")
 
 
+def inputs():
+    """Ranges and literal coefficients of the input table."""
+    for T in (250, 300, 350, 400):
+        add(f"anchor_T_{T}", float(T), "K", "f0", "data/paper1/eta_SrTiO3.csv", "T_K of the zero-field anchors",
+            "paper 1 scripts/compute_eta_SrTiO3.py")
+    s = read("softmode_inputs_SrTiO3.csv", P1)
+    src = "data/paper1/softmode_inputs_SrTiO3.csv"
+    add("vogt_T_min", float(s.T_K.min()), "K", "f0", src, "min T_K over all quantities", "paper 1 data")
+    add("vogt_T_max", float(s.T_K.max()), "K", "f0", src, "max T_K over all quantities", "paper 1 data")
+    y = read("omega_T.csv", REPO / "data" / "literature" / "STO" / "yamada_shirane_1969")
+    y = y[y.material == "SrTiO3"]
+    add("ys_T_max", float(y.T_K.max()), "K", "f0", "data/literature/STO/yamada_shirane_1969/omega_T.csv",
+        "SrTiO3 rows; max T_K", "data file")
+    chk = read("landau_qpe_checks.csv")
+    add("ys_T_min", float(chk[chk.series == "Yamada-Shirane 1969"].T_K.min()), "K", "f1",
+        "data/processed/landau_qpe_checks.csv", "Yamada-Shirane 1969 rows; min T_K (4.5 K in the original paper)",
+        "scripts/calibrate_landau_qpe.py")
+    t = read("transverse_coefficient.csv", REPO / "data" / "literature")
+    tsrc = "data/literature/transverse_coefficient.csv"
+    for key, row in (("bai", 0), ("sheng", 1)):
+        add(f"coef_{key}_a12", float(t.a12.iloc[row]), "as listed", "f2", tsrc, f"row {row}; a12", "data file")
+        add(f"coef_{key}_a11", float(t.a11.iloc[row]), "as listed", "f2", tsrc, f"row {row}; a11", "data file")
+    add("extract_quantum_pt", 0.001, "pt", "exact", "scripts/extract_jacobsen_vector.py",
+        "coordinate quantum of the published file (three decimals); QUANTA steps allowed", "scripts/extract_jacobsen_vector.py")
+    t1 = pd.read_csv(P1 / "table1_convergence_SrTiO3.csv", comment="#", nrows=4)  # first block: mesh table
+    m = t1[(t1.eta_300K_Pas - 4.749411e-04).abs() < 1e-10].mesh.iloc[0]  # mesh of the 300 K value
+    add("p1_mesh_outer", float(str(m).split("^")[0]), "1", "f0", "data/paper1/table1_convergence_SrTiO3.csv",
+        "mesh row whose eta equals the 300 K anchor (4.749411e-04 Pa s)", "paper 1")
+
+
 def main():
-    for part in (anchors, shares, calibration, revision, dispersion, xy_low_t, xz, tetragonal, cancellation, bound_and_polar,
+    for part in (anchors, shares, calibration, revision, inputs, dispersion, xy_low_t, xz, tetragonal, cancellation, bound_and_polar,
                  symmetry, grid):
         part()
     frame = pd.DataFrame(rows)
