@@ -16,10 +16,18 @@ f = 1/3 (unbiased), 0 and 1 (single-orientation limits). The field-cooled domain
 et al., Phys. Rev. B 110, 054302 (2024), report that the population of orthogonal domains is not affected by the field
 when cooling through the transition and only weakly affected at 9 kV/cm, without giving f.
 
-Quantities per (T, dispersion source, case, field, f): D_xy and D_xz (field-induced changes; xz is the average of xz and
-yz, equal by the x/y orientation average), A = D_xz - D_xy (field-induced anisotropy), each also relative to the
-zero-field xy value of the same domain average; xz0_over_xy0 is the zero-field ratio eta_xz(0)/eta_xy(0); share_xy =
--D_xy/A is the part of A carried by the xy change. A point is reported for a quantity only if that quantity passes the
+Calibration treatments (column treatment, src/efshear/tetragonal.py TREATMENTS): "free_scale" (a11 from the
+free-intercept common-gap fit at each geometry's field-parallel 2 K stiffness; this fixes a11/a1^3, so the two
+geometry values are not independent measurements), "shared_b" (one a11, the cubic-model value, for every geometry)
+and "tied_scale" (each intercept tied to the geometry's model 2 K gap).
+
+Quantities per (treatment, T, dispersion source, case, field, f): D_xy and D_xz (field-induced changes; xz is the
+average of xz and yz, equal by the x/y orientation average), A = D_xz - D_xy (field-induced anisotropy, absolute
+units), each also relative to the zero-field xy value of the same domain average (the common denominator);
+delta_eta_xz_own_rel = D_xz/eta_xz(0) (xz relative to its own baseline); xz0_over_xy0 = eta_xz(0)/eta_xy(0). The
+mixture is linear in absolute units, A(f) = (1 - f) A(0) + f A(1), so the sign change occurs at
+f_star = -A(0)/[A(1) - A(0)] (an illustrative model output; no measured domain fraction is implied), computed per
+cutoff from absolute values and kept where A passes at both endpoints and f_star's own spread passes. A point is reported for a quantity only if that quantity passes the
 5 % cutoff test (domain sensitivity only). Sector model result with stated inputs, not a full-zone viscosity.
 """
 
@@ -46,7 +54,7 @@ OUT_GEOMETRY = REPO / "data" / "processed" / "field_sector_tetragonal_geometry.c
 TEMPERATURES = (15.0, 20.0, 25.0, 30.0, 40.0, 50.0)
 FIELDS = (3.4, 9.0)
 FRACTIONS = {"1/3": 1.0 / 3.0, "0": 0.0, "1": 1.0}
-BASE = ("D_xy", "D_xz", "A", "R_xy", "R_xz", "R_A")
+BASE = ("D_xy", "D_xz", "A", "R_xy", "R_xz", "R_A", "R_xz_own")
 
 
 @lru_cache(maxsize=None)
@@ -90,7 +98,10 @@ def mixture(T, v, gamma, k, dd, case, field, a11_of=None, a12_over_a11=q.A12_OVE
                 vals[X].append(val)
             for X in ("xy", "xz", "A"):
                 vals["R_" + X].append(vals[X if X == "A" else "D_" + X][-1] / a0["xy"])
-    return per_f, zero, gaps, e_ref
+            vals["R_xz_own"].append(dxz / a0["xz"])
+    a_0, a_1 = per_f["0"]["A"], per_f["1"]["A"]
+    f_star = [-x0 / (x1 - x0) if x1 != x0 else np.nan for x0, x1 in zip(a_0, a_1)]
+    return per_f, zero, gaps, e_ref, f_star
 
 
 def table():
@@ -103,41 +114,53 @@ def table():
         for vname, (v, cd, _, c_mev, dd) in xy.dispersions().items():
             for case in xy.CASES:
                 for field in FIELDS:
-                    per_f, zero, gaps, (e0, e1) = mixture(T, v, gamma, k, dd, case, field)
-                    sheng = (mixture(T, v, gamma, k, dd, case, field, a12_over_a11=q.A12_OVER_A11_SHENG)[0]
-                             if case == "landau" else per_f)
-                    for g in tg.GEOMETRIES:
-                        geo_rows.append({"T_K": T, "v_source": vname, "case": case, "field_kV_cm": field,
-                                         "geometry": g, "a11_SI": tg.geometry_a11(g).a11,
-                                         "P_z_C_m2": tg.polarisation_z(g, field, T),
-                                         **{f"gap0_{a}_cm1": zero[g][i] for i, a in enumerate("xyz")},
-                                         **{f"gap_{a}_cm1": gaps[g][i] for i, a in enumerate("xyz")},
-                                         **{f"eta0_{ch}_Pas": e0[g][ch] for ch in e0[g]},
-                                         **{f"delta_eta_{ch}_Pas": e1[g][ch] - e0[g][ch] for ch in e0[g]}})
-                    for lab, vals in per_f.items():
-                        row = {"T_K": T, "v_source": vname, "C_D_meV_A": cd, "D_A": dd * 1e10, "case": case,
-                               "field_kV_cm": field, "f_c_par_E": lab, "Gamma_hwhm_cm1": gamma, "k_cm2": k,
-                               "statistics": "gaussian_pair", "eta_xy0_Pas": vals["B_xy"][0],
-                               "eta_xz0_Pas": vals["B_xz"][0], "xz0_over_xy0": vals["B_xz"][0] / vals["B_xy"][0],
-                               "delta_eta_xy_Pas": vals["D_xy"][0], "delta_eta_xz_Pas": vals["D_xz"][0],
-                               "anisotropy_Pas": vals["A"][0], "delta_eta_xy_rel": vals["R_xy"][0],
-                               "delta_eta_xz_rel": vals["R_xz"][0], "anisotropy_rel": vals["R_A"][0],
-                               "share_xy": -vals["D_xy"][0] / vals["A"][0] if vals["A"][0] else np.nan}
-                        row.update({f"S_{X}": xy.spread(vals[X]) for X in BASE + ("B_xy",)})
-                        alt = sheng[lab]
-                        for X, col in (("R_xy", "delta_eta_xy_rel"), ("R_A", "anisotropy_rel")):
-                            s_alt = xy.spread(alt[X])
-                            row[f"{col}_a12_sheng"] = alt[X][0] if xy.passes(s_alt) else np.nan
-                            row[f"S_{X}_a12_sheng"] = s_alt
-                        rows.append(row)
+                    for treatment in tg.TREATMENTS:
+                        a11_of = {g: tg.treatment_a11(treatment, g) for g in tg.GEOMETRIES}
+                        per_f, zero, gaps, (e0, e1), f_star = mixture(T, v, gamma, k, dd, case, field, a11_of)
+                        sheng = (mixture(T, v, gamma, k, dd, case, field, a11_of,
+                                         a12_over_a11=q.A12_OVER_A11_SHENG)[0] if case == "landau" else per_f)
+                        if treatment == "free_scale":
+                            for g in tg.GEOMETRIES:
+                                geo_rows.append({"T_K": T, "v_source": vname, "case": case, "field_kV_cm": field,
+                                                 "geometry": g, "a11_SI": a11_of[g],
+                                                 "P_z_C_m2": tg.polarisation_z(g, field, T, a11_of[g]),
+                                                 **{f"gap0_{a}_cm1": zero[g][i] for i, a in enumerate("xyz")},
+                                                 **{f"gap_{a}_cm1": gaps[g][i] for i, a in enumerate("xyz")},
+                                                 **{f"eta0_{ch}_Pas": e0[g][ch] for ch in e0[g]},
+                                                 **{f"delta_eta_{ch}_Pas": e1[g][ch] - e0[g][ch] for ch in e0[g]}})
+                        s_fstar = float(np.ptp(f_star) / abs(f_star[0])) if np.isfinite(f_star).all() else np.nan
+                        for lab, vals in per_f.items():
+                            row = {"treatment": treatment, "T_K": T, "v_source": vname, "C_D_meV_A": cd,
+                                   "D_A": dd * 1e10, "case": case, "field_kV_cm": field, "f_c_par_E": lab,
+                                   "Gamma_hwhm_cm1": gamma, "k_cm2": k, "statistics": "gaussian_pair",
+                                   "a11_c_par_E_SI": a11_of["c_par_E"], "a11_c_perp_E_SI": a11_of["c_perp_E_x"],
+                                   "eta_xy0_Pas": vals["B_xy"][0], "eta_xz0_Pas": vals["B_xz"][0],
+                                   "xz0_over_xy0": vals["B_xz"][0] / vals["B_xy"][0],
+                                   "delta_eta_xy_Pas": vals["D_xy"][0], "delta_eta_xz_Pas": vals["D_xz"][0],
+                                   "anisotropy_Pas": vals["A"][0], "delta_eta_xy_rel": vals["R_xy"][0],
+                                   "delta_eta_xz_rel": vals["R_xz"][0], "anisotropy_rel": vals["R_A"][0],
+                                   "delta_eta_xz_own_rel": vals["R_xz_own"][0], "f_star": f_star[0],
+                                   "S_f_star": s_fstar}
+                            row.update({f"S_{X}": xy.spread(vals[X]) for X in BASE + ("B_xy",)})
+                            alt = sheng[lab]
+                            for X, col in (("R_xy", "delta_eta_xy_rel"), ("R_A", "anisotropy_rel")):
+                                s_alt = xy.spread(alt[X])
+                                row[f"{col}_a12_sheng"] = alt[X][0] if xy.passes(s_alt) else np.nan
+                                row[f"S_{X}_a12_sheng"] = s_alt
+                            rows.append(row)
     frame = pd.DataFrame(rows)
-    summary = xy.validity(frame, ["T_K", "v_source", "f_c_par_E"], BASE, ("case", "field_kV_cm"))
-    blank = {"D_xy": ["delta_eta_xy_Pas"], "D_xz": ["delta_eta_xz_Pas"], "A": ["anisotropy_Pas", "share_xy"],
+    summary = xy.validity(frame, ["treatment", "T_K", "v_source", "f_c_par_E"], BASE, ("case", "field_kV_cm"))
+    blank = {"D_xy": ["delta_eta_xy_Pas"], "D_xz": ["delta_eta_xz_Pas"], "A": ["anisotropy_Pas"],
              "R_xy": ["delta_eta_xy_rel", "delta_eta_xy_rel_a12_sheng"], "R_xz": ["delta_eta_xz_rel"],
-             "R_A": ["anisotropy_rel", "anisotropy_rel_a12_sheng"]}
+             "R_A": ["anisotropy_rel", "anisotropy_rel_a12_sheng"], "R_xz_own": ["delta_eta_xz_own_rel"]}
     for X, cols in blank.items():
         frame.loc[~frame[f"valid_{X}"], cols] = np.nan
-    return frame, summary, pd.DataFrame(geo_rows)
+    # f*: from absolute anisotropies at f = 0 and 1; kept where both endpoints pass for A and its own spread passes
+    key = ["treatment", "T_K", "v_source"]
+    ends = frame[frame.f_c_par_E.isin(["0", "1"])].groupby(key).valid_A.all().rename("_ends")
+    frame = frame.join(ends, on=key)
+    frame.loc[~frame._ends | ~xy.passes(frame.S_f_star), "f_star"] = np.nan
+    return frame.drop(columns="_ends"), summary, pd.DataFrame(geo_rows)
 
 
 def header(extra, name):
@@ -163,13 +186,13 @@ def main():
           "field_sector_tetragonal_validity")
     write(OUT_GEOMETRY, geo, "Single-geometry values at the reference cutoff (no validity screening; diagnostic).",
           "field_sector_tetragonal_geometry")
-    cols = ["T_K", "case", "field_kV_cm", "f_c_par_E", "xz0_over_xy0", "delta_eta_xy_rel", "delta_eta_xz_rel",
-            "anisotropy_rel", "share_xy"]
-    sel = frame[(frame.v_source == "Jacobsen_D_central") & (frame.T_K <= 20)]
+    cols = ["treatment", "T_K", "case", "field_kV_cm", "f_c_par_E", "xz0_over_xy0", "delta_eta_xy_rel",
+            "delta_eta_xz_rel", "delta_eta_xz_own_rel", "anisotropy_rel", "f_star"]
+    sel = frame[(frame.v_source == "Jacobsen_D_central") & (frame.T_K == 15) & (frame.case == "landau")]
     with pd.option_context("display.width", 200):
         print(sel[cols].round(4).to_string(index=False))
         print(summary[summary.v_source == "Jacobsen_D_central"].pivot_table(
-            index=["T_K", "f_c_par_E"], columns="quantity", values="valid", aggfunc="first").to_string())
+            index=["treatment", "T_K", "f_c_par_E"], columns="quantity", values="valid", aggfunc="first").to_string())
     print("q.A11 (cubic central) =", q.A11)
 
 

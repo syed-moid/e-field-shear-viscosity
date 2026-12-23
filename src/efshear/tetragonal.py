@@ -46,6 +46,9 @@ __all__ = [
     "a2u_barrett",
     "a1_par_2K",
     "geometry_a11",
+    "geometry_a11_tied",
+    "TREATMENTS",
+    "treatment_a11",
     "polarisation_z",
     "field_gaps",
     "channel_pairs",
@@ -104,6 +107,30 @@ def a1_par_2K(geometry):
 def geometry_a11(geometry):
     """a11 re-fitted with the common-gap fit at the 2 K stiffness of the geometry's field-parallel mode."""
     return q.fit_a11_common(a1_value=a1_par_2K(geometry))
+
+
+@lru_cache(maxsize=None)
+def geometry_a11_tied(geometry):
+    """a11 with the field-fit intercept tied to the model 2 K gap of the geometry's field-parallel mode."""
+    return q.fit_a11_tied(a1_value=a1_par_2K(geometry))
+
+
+#: Calibration treatments of the per-geometry quartic coefficient: "free_scale" (the common-gap fit with a free
+#: intercept at the geometry's field-parallel 2 K stiffness; it fixes a11/a1^3, so the two geometry values are not
+#: independent measurements), "shared_b" (one a11, the central cubic-model value, for every geometry) and
+#: "tied_scale" (intercept tied to the geometry's model 2 K gap).
+TREATMENTS = ("free_scale", "shared_b", "tied_scale")
+
+
+def treatment_a11(treatment, geometry):
+    """a11 (SI) of ``geometry`` under a calibration treatment."""
+    if treatment == "free_scale":
+        return geometry_a11(geometry).a11
+    if treatment == "shared_b":
+        return q.A11
+    if treatment == "tied_scale":
+        return geometry_a11_tied(geometry).a11
+    raise ValueError(f"treatment must be one of {TREATMENTS}")
 
 
 def _axes(geometry):

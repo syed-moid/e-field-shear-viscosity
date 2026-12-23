@@ -236,7 +236,7 @@ def xz():
             add(f"xz_{X}_Tmax_{k}", float(ok.max()) if len(ok) else np.nan, "K", "f0", vsrc,
                 f"{name}, quantity {X} (Gaussian pair); max T_K with valid", prod)
         for T in LOW_T:
-            for X in ("D_xz", "R_A"):
+            for X in ("D_xz", "A", "R_A"):
                 r = val[(val.v_source == name) & (val.quantity == X) & (val.T_K == T)].iloc[0]
                 add(f"xz_S{X}_{T}K_{k}", r.worst_S, "%", "pct1", vsrc, f"{name}, {X}, T {T}; worst_S", prod)
     cl = z[(z.field_kV_cm > 0) & z.S_D_xz_cl.notna()]
@@ -258,22 +258,36 @@ def tetragonal():
     src, prod = "data/processed/field_sector_tetragonal.csv", "scripts/field_sector_tetragonal.py"
     t["f_c_par_E"] = t.f_c_par_E.astype(str)
     val["f_c_par_E"] = val.f_c_par_E.astype(str)
+    sel = (t.T_K == 15) & (t.v_source == VS["J"]) & (t.field_kV_cm == 9.0)
     for fk, f in (("third", "1/3"), ("0", "0"), ("1", "1")):
         for case in ("landau", "zero", "parallel"):
-            r = t[(t.T_K == 15) & (t.v_source == VS["J"]) & (t.case == case) & (t.field_kV_cm == 9.0)
-                  & (t.f_c_par_E == f)].iloc[0]
+            r = t[sel & (t.treatment == "free_scale") & (t.case == case) & (t.f_c_par_E == f)].iloc[0]
             base = f"tet_{fk}_{case}"
             if case == "landau":
                 add(f"tet_{fk}_ratio0", float(r.xz0_over_xy0), "1", "f3", src,
-                    f"15 K, Jacobsen, f = {f}; xz0_over_xy0", prod)
+                    f"15 K, Jacobsen, free_scale, f = {f}; xz0_over_xy0", prod)
             for key, col, rule in (("xy", "delta_eta_xy_rel", "pct1"), ("xz", "delta_eta_xz_rel", "pct1"),
-                                   ("A", "anisotropy_rel", "pct1"), ("share", "share_xy", "f2")):
-                add(f"{base}_{key}", float(r[col]), "%" if rule.startswith("pct") else "1", rule, src,
-                    f"15 K, Jacobsen, {case}, 9 kV/cm, f = {f}; {col}", prod)
-        v = val[(val.v_source == VS["J"]) & (val.f_c_par_E == f) & (val.quantity == "R_A")]
-        ok = v[v.valid].T_K
-        add(f"tet_{fk}_RA_Tmax", float(ok.max()) if len(ok) else np.nan, "K", "f0",
-            "data/processed/field_sector_tetragonal_validity.csv", f"Jacobsen, f = {f}, R_A; max valid T", prod)
+                                   ("A", "anisotropy_rel", "pct1"), ("xzown", "delta_eta_xz_own_rel", "pct2")):
+                add(f"{base}_{key}", float(r[col]), "%", rule, src,
+                    f"15 K, Jacobsen, free_scale, {case}, 9 kV/cm, f = {f}; {col}", prod)
+        for tr in ("free_scale", "shared_b", "tied_scale"):
+            v = val[(val.treatment == tr) & (val.v_source == VS["J"]) & (val.f_c_par_E == f) & (val.quantity == "R_A")]
+            ok = v[v.valid].T_K
+            add(f"tet_{tr}_{fk}_RA_Tmax", float(ok.max()) if len(ok) else np.nan, "K", "f0",
+                "data/processed/field_sector_tetragonal_validity.csv", f"Jacobsen, {tr}, f = {f}, R_A; max valid T",
+                prod)
+    for tr in ("free_scale", "shared_b", "tied_scale"):
+        part = t[sel & (t.treatment == tr) & (t.case == "landau")]
+        for fk, f in (("third", "1/3"), ("0", "0"), ("1", "1")):
+            r = part[part.f_c_par_E == f].iloc[0]
+            add(f"tet_{tr}_{fk}_A", float(r.anisotropy_rel), "%", "pct2", src,
+                f"15 K, Jacobsen, {tr}, landau, 9 kV/cm, f = {f}; anisotropy_rel", prod)
+            add(f"tet_{tr}_{fk}_Aabs", float(r.anisotropy_Pas), "10^-6 Pa s", "f2", src,
+                f"same; anisotropy_Pas", prod, scale=1e6)
+            add(f"tet_{tr}_{fk}_xy", float(r.delta_eta_xy_rel), "%", "pct1", src,
+                f"same; delta_eta_xy_rel", prod)
+        add(f"tet_{tr}_fstar", float(part.f_star.iloc[0]), "1", "f3", src,
+            f"15 K, Jacobsen, {tr}, landau, 9 kV/cm; f_star (absolute anisotropies)", prod)
 
 
 def cancellation():

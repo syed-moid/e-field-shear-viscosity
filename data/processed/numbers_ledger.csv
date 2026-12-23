@@ -311,32 +311,44 @@ xz_A_Tmax_J,20,K,20,f0,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_c
 xz_R_A_Tmax_J,30,K,30,f0,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, quantity R_A (Gaussian pair); max T_K with valid",scripts/field_sector_xz.py
 xz_R_xz_Tmax_J,30,K,30,f0,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, quantity R_xz (Gaussian pair); max T_K with valid",scripts/field_sector_xz.py
 xz_SD_xz_15K_J,0.0054233,%,0.5,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, D_xz, T 15; worst_S",scripts/field_sector_xz.py
+xz_SA_15K_J,0.00839157,%,0.8,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, A, T 15; worst_S",scripts/field_sector_xz.py
 xz_SR_A_15K_J,0.00293911,%,0.3,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, R_A, T 15; worst_S",scripts/field_sector_xz.py
 xz_SD_xz_20K_J,0.0196121,%,2.0,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, D_xz, T 20; worst_S",scripts/field_sector_xz.py
+xz_SA_20K_J,0.0283188,%,2.8,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, A, T 20; worst_S",scripts/field_sector_xz.py
 xz_SR_A_20K_J,0.00846673,%,0.8,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, R_A, T 20; worst_S",scripts/field_sector_xz.py
 xz_SD_xz_25K_J,0.0438754,%,4.4,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, D_xz, T 25; worst_S",scripts/field_sector_xz.py
+xz_SA_25K_J,0.0583503,%,5.8,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, A, T 25; worst_S",scripts/field_sector_xz.py
 xz_SR_A_25K_J,0.0136151,%,1.4,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, R_A, T 25; worst_S",scripts/field_sector_xz.py
 xz_SD_xz_30K_J,0.0775841,%,7.8,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, D_xz, T 30; worst_S",scripts/field_sector_xz.py
+xz_SA_30K_J,0.0952077,%,9.5,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, A, T 30; worst_S",scripts/field_sector_xz.py
 xz_SR_A_30K_J,0.0259787,%,2.6,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, R_A, T 30; worst_S",scripts/field_sector_xz.py
 xz_SD_xz_40K_J,0.163127,%,16.3,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, D_xz, T 40; worst_S",scripts/field_sector_xz.py
+xz_SA_40K_J,0.178029,%,17.8,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, A, T 40; worst_S",scripts/field_sector_xz.py
 xz_SR_A_40K_J,0.0693092,%,6.9,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, R_A, T 40; worst_S",scripts/field_sector_xz.py
 xz_SD_xz_50K_J,0.237281,%,23.7,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, D_xz, T 50; worst_S",scripts/field_sector_xz.py
+xz_SA_50K_J,0.240148,%,24.0,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, A, T 50; worst_S",scripts/field_sector_xz.py
 xz_SR_A_50K_J,0.117477,%,11.7,pct1,data/processed/field_sector_xz_validity.csv,"Jacobsen_D_central, R_A, T 50; worst_S",scripts/field_sector_xz.py
 xz_D_xz_Tmax_YS,20,K,20,f0,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, quantity D_xz (Gaussian pair); max T_K with valid",scripts/field_sector_xz.py
 xz_A_Tmax_YS,15,K,15,f0,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, quantity A (Gaussian pair); max T_K with valid",scripts/field_sector_xz.py
 xz_R_A_Tmax_YS,30,K,30,f0,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, quantity R_A (Gaussian pair); max T_K with valid",scripts/field_sector_xz.py
 xz_R_xz_Tmax_YS,25,K,25,f0,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, quantity R_xz (Gaussian pair); max T_K with valid",scripts/field_sector_xz.py
 xz_SD_xz_15K_YS,0.0189905,%,1.9,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, D_xz, T 15; worst_S",scripts/field_sector_xz.py
+xz_SA_15K_YS,0.0289811,%,2.9,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, A, T 15; worst_S",scripts/field_sector_xz.py
 xz_SR_A_15K_YS,0.00976474,%,1.0,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, R_A, T 15; worst_S",scripts/field_sector_xz.py
 xz_SD_xz_20K_YS,0.0492767,%,4.9,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, D_xz, T 20; worst_S",scripts/field_sector_xz.py
+xz_SA_20K_YS,0.0707165,%,7.1,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, A, T 20; worst_S",scripts/field_sector_xz.py
 xz_SR_A_20K_YS,0.0202751,%,2.0,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, R_A, T 20; worst_S",scripts/field_sector_xz.py
 xz_SD_xz_25K_YS,0.0907405,%,9.1,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, D_xz, T 25; worst_S",scripts/field_sector_xz.py
+xz_SA_25K_YS,0.120532,%,12.1,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, A, T 25; worst_S",scripts/field_sector_xz.py
 xz_SR_A_25K_YS,0.0268638,%,2.7,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, R_A, T 25; worst_S",scripts/field_sector_xz.py
 xz_SD_xz_30K_YS,0.141682,%,14.2,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, D_xz, T 30; worst_S",scripts/field_sector_xz.py
+xz_SA_30K_YS,0.174085,%,17.4,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, A, T 30; worst_S",scripts/field_sector_xz.py
 xz_SR_A_30K_YS,0.0431921,%,4.3,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, R_A, T 30; worst_S",scripts/field_sector_xz.py
 xz_SD_xz_40K_YS,0.25858,%,25.9,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, D_xz, T 40; worst_S",scripts/field_sector_xz.py
+xz_SA_40K_YS,0.282892,%,28.3,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, A, T 40; worst_S",scripts/field_sector_xz.py
 xz_SR_A_40K_YS,0.0978141,%,9.8,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, R_A, T 40; worst_S",scripts/field_sector_xz.py
 xz_SD_xz_50K_YS,0.351515,%,35.2,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, D_xz, T 50; worst_S",scripts/field_sector_xz.py
+xz_SA_50K_YS,0.356729,%,35.7,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, A, T 50; worst_S",scripts/field_sector_xz.py
 xz_SR_A_50K_YS,0.149507,%,15.0,pct1,data/processed/field_sector_xz_validity.csv,"Yamada_Shirane_D, R_A, T 50; worst_S",scripts/field_sector_xz.py
 xz_cl_n_rows,216,1,216,f0,data/processed/field_sector_xz.csv,nonzero-field rows with S_D_xz_cl defined; count,scripts/field_sector_xz.py
 xz_cl_n_pass,1,1,1,f0,data/processed/field_sector_xz.csv,same rows; S_D_xz_cl <= 0.05,scripts/field_sector_xz.py
@@ -345,48 +357,84 @@ xz_cl_n_groups,12,1,12,f0,data/processed/field_sector_xz_validity.csv,quantity D
 xz_cubic_15K_J_9_xz,-0.99891,%,−99.9,pct1,data/processed/field_sector_xz.csv,"15 K, Jacobsen, landau, 9 kV/cm; delta_eta_xz_rel (Gaussian pair)",scripts/field_sector_xz.py
 xz_cubic_15K_J_9_xy,-0.530589,%,−53.1,pct1,data/processed/field_sector_xz.csv,"15 K, Jacobsen, landau, 9 kV/cm; delta_eta_xy_rel (Gaussian pair)",scripts/field_sector_xz.py
 xz_cubic_15K_J_9_A,-0.46832,%,−46.8,pct1,data/processed/field_sector_xz.csv,"15 K, Jacobsen, landau, 9 kV/cm; anisotropy_rel (Gaussian pair)",scripts/field_sector_xz.py
-tet_third_ratio0,1,1,1.000,f3,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, f = 1/3; xz0_over_xy0",scripts/field_sector_tetragonal.py
-tet_third_landau_xy,-0.789263,%,−78.9,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 1/3; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
-tet_third_landau_xz,-0.997641,%,−99.8,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 1/3; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
-tet_third_landau_A,-0.208377,%,−20.8,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 1/3; anisotropy_rel",scripts/field_sector_tetragonal.py
-tet_third_landau_share,-3.78766,1,−3.79,f2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 1/3; share_xy",scripts/field_sector_tetragonal.py
-tet_third_zero_xy,0,%,0.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 1/3; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
-tet_third_zero_xz,-0.9979,%,−99.8,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 1/3; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
-tet_third_zero_A,-0.9979,%,−99.8,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 1/3; anisotropy_rel",scripts/field_sector_tetragonal.py
-tet_third_zero_share,0,1,0.00,f2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 1/3; share_xy",scripts/field_sector_tetragonal.py
-tet_third_parallel_xy,-0.983425,%,−98.3,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 1/3; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
-tet_third_parallel_xz,-0.943407,%,−94.3,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 1/3; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
-tet_third_parallel_A,0.0400175,%,4.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 1/3; anisotropy_rel",scripts/field_sector_tetragonal.py
-tet_third_parallel_share,24.5748,1,24.57,f2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 1/3; share_xy",scripts/field_sector_tetragonal.py
-tet_third_RA_Tmax,30,K,30,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, f = 1/3, R_A; max valid T",scripts/field_sector_tetragonal.py
-tet_0_ratio0,26.0196,1,26.020,f3,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, f = 0; xz0_over_xy0",scripts/field_sector_tetragonal.py
-tet_0_landau_xy,-0.163608,%,−16.4,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 0; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
-tet_0_landau_xz,-25.9587,%,−2595.9,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 0; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
-tet_0_landau_A,-25.7951,%,−2579.5,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 0; anisotropy_rel",scripts/field_sector_tetragonal.py
-tet_0_landau_share,-0.00634259,1,−0.01,f2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 0; share_xy",scripts/field_sector_tetragonal.py
-tet_0_zero_xy,0,%,0.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 0; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
-tet_0_zero_xz,-25.9666,%,−2596.7,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 0; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
-tet_0_zero_A,-25.9666,%,−2596.7,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 0; anisotropy_rel",scripts/field_sector_tetragonal.py
-tet_0_zero_share,0,1,0.00,f2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 0; share_xy",scripts/field_sector_tetragonal.py
-tet_0_parallel_xy,-0.686263,%,−68.6,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 0; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
-tet_0_parallel_xz,-24.5496,%,−2455.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 0; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
-tet_0_parallel_A,-23.8634,%,−2386.3,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 0; anisotropy_rel",scripts/field_sector_tetragonal.py
-tet_0_parallel_share,-0.028758,1,−0.03,f2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 0; share_xy",scripts/field_sector_tetragonal.py
-tet_0_RA_Tmax,20,K,20,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, f = 0, R_A; max valid T",scripts/field_sector_tetragonal.py
-tet_1_ratio0,0.0195928,1,0.020,f3,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, f = 1; xz0_over_xy0",scripts/field_sector_tetragonal.py
-tet_1_landau_xy,-0.81378,%,−81.4,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 1; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
-tet_1_landau_xz,-0.0195279,%,−2.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 1; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
-tet_1_landau_A,0.794252,%,79.4,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 1; anisotropy_rel",scripts/field_sector_tetragonal.py
-tet_1_landau_share,1.02459,1,1.02,f2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, landau, 9 kV/cm, f = 1; share_xy",scripts/field_sector_tetragonal.py
-tet_1_zero_xy,0,%,0.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 1; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
-tet_1_zero_xz,-0.0194866,%,−1.9,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 1; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
-tet_1_zero_A,-0.0194866,%,−1.9,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 1; anisotropy_rel",scripts/field_sector_tetragonal.py
-tet_1_zero_share,0,1,0.00,f2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, zero, 9 kV/cm, f = 1; share_xy",scripts/field_sector_tetragonal.py
-tet_1_parallel_xy,-0.995069,%,−99.5,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 1; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
-tet_1_parallel_xz,-0.0183852,%,−1.8,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 1; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
-tet_1_parallel_A,0.976684,%,97.7,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 1; anisotropy_rel",scripts/field_sector_tetragonal.py
-tet_1_parallel_share,1.01882,1,1.02,f2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, parallel, 9 kV/cm, f = 1; share_xy",scripts/field_sector_tetragonal.py
-tet_1_RA_Tmax,25,K,25,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, f = 1, R_A; max valid T",scripts/field_sector_tetragonal.py
+tet_third_ratio0,1,1,1.000,f3,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, f = 1/3; xz0_over_xy0",scripts/field_sector_tetragonal.py
+tet_third_landau_xy,-0.789263,%,−78.9,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 1/3; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
+tet_third_landau_xz,-0.997641,%,−99.8,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 1/3; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
+tet_third_landau_A,-0.208377,%,−20.8,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 1/3; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_third_landau_xzown,-0.997641,%,−99.76,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 1/3; delta_eta_xz_own_rel",scripts/field_sector_tetragonal.py
+tet_third_zero_xy,0,%,0.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 1/3; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
+tet_third_zero_xz,-0.9979,%,−99.8,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 1/3; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
+tet_third_zero_A,-0.9979,%,−99.8,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 1/3; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_third_zero_xzown,-0.9979,%,−99.79,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 1/3; delta_eta_xz_own_rel",scripts/field_sector_tetragonal.py
+tet_third_parallel_xy,-0.983425,%,−98.3,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 1/3; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
+tet_third_parallel_xz,-0.943407,%,−94.3,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 1/3; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
+tet_third_parallel_A,0.0400175,%,4.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 1/3; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_third_parallel_xzown,-0.943407,%,−94.34,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 1/3; delta_eta_xz_own_rel",scripts/field_sector_tetragonal.py
+tet_free_scale_third_RA_Tmax,30,K,30,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, free_scale, f = 1/3, R_A; max valid T",scripts/field_sector_tetragonal.py
+tet_shared_b_third_RA_Tmax,30,K,30,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, shared_b, f = 1/3, R_A; max valid T",scripts/field_sector_tetragonal.py
+tet_tied_scale_third_RA_Tmax,30,K,30,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, tied_scale, f = 1/3, R_A; max valid T",scripts/field_sector_tetragonal.py
+tet_0_ratio0,26.0196,1,26.020,f3,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, f = 0; xz0_over_xy0",scripts/field_sector_tetragonal.py
+tet_0_landau_xy,-0.163608,%,−16.4,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 0; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
+tet_0_landau_xz,-25.9587,%,−2595.9,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 0; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
+tet_0_landau_A,-25.7951,%,−2579.5,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 0; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_0_landau_xzown,-0.997659,%,−99.77,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 0; delta_eta_xz_own_rel",scripts/field_sector_tetragonal.py
+tet_0_zero_xy,0,%,0.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 0; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
+tet_0_zero_xz,-25.9666,%,−2596.7,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 0; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
+tet_0_zero_A,-25.9666,%,−2596.7,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 0; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_0_zero_xzown,-0.997964,%,−99.80,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 0; delta_eta_xz_own_rel",scripts/field_sector_tetragonal.py
+tet_0_parallel_xy,-0.686263,%,−68.6,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 0; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
+tet_0_parallel_xz,-24.5496,%,−2455.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 0; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
+tet_0_parallel_A,-23.8634,%,−2386.3,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 0; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_0_parallel_xzown,-0.943504,%,−94.35,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 0; delta_eta_xz_own_rel",scripts/field_sector_tetragonal.py
+tet_free_scale_0_RA_Tmax,20,K,20,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, free_scale, f = 0, R_A; max valid T",scripts/field_sector_tetragonal.py
+tet_shared_b_0_RA_Tmax,20,K,20,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, shared_b, f = 0, R_A; max valid T",scripts/field_sector_tetragonal.py
+tet_tied_scale_0_RA_Tmax,20,K,20,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, tied_scale, f = 0, R_A; max valid T",scripts/field_sector_tetragonal.py
+tet_1_ratio0,0.0195928,1,0.020,f3,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, f = 1; xz0_over_xy0",scripts/field_sector_tetragonal.py
+tet_1_landau_xy,-0.81378,%,−81.4,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 1; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
+tet_1_landau_xz,-0.0195279,%,−2.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 1; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
+tet_1_landau_A,0.794252,%,79.4,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 1; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_1_landau_xzown,-0.996687,%,−99.67,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 1; delta_eta_xz_own_rel",scripts/field_sector_tetragonal.py
+tet_1_zero_xy,0,%,0.0,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 1; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
+tet_1_zero_xz,-0.0194866,%,−1.9,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 1; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
+tet_1_zero_A,-0.0194866,%,−1.9,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 1; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_1_zero_xzown,-0.99458,%,−99.46,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, zero, 9 kV/cm, f = 1; delta_eta_xz_own_rel",scripts/field_sector_tetragonal.py
+tet_1_parallel_xy,-0.995069,%,−99.5,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 1; delta_eta_xy_rel",scripts/field_sector_tetragonal.py
+tet_1_parallel_xz,-0.0183852,%,−1.8,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 1; delta_eta_xz_rel",scripts/field_sector_tetragonal.py
+tet_1_parallel_A,0.976684,%,97.7,pct1,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 1; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_1_parallel_xzown,-0.938367,%,−93.84,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, parallel, 9 kV/cm, f = 1; delta_eta_xz_own_rel",scripts/field_sector_tetragonal.py
+tet_free_scale_1_RA_Tmax,25,K,25,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, free_scale, f = 1, R_A; max valid T",scripts/field_sector_tetragonal.py
+tet_shared_b_1_RA_Tmax,20,K,20,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, shared_b, f = 1, R_A; max valid T",scripts/field_sector_tetragonal.py
+tet_tied_scale_1_RA_Tmax,20,K,20,f0,data/processed/field_sector_tetragonal_validity.csv,"Jacobsen, tied_scale, f = 1, R_A; max valid T",scripts/field_sector_tetragonal.py
+tet_free_scale_third_A,-0.208377,%,−20.84,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 1/3; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_free_scale_third_Aabs,-5.50958e-06,10^-6 Pa s,−5.51,f2,data/processed/field_sector_tetragonal.csv,same; anisotropy_Pas,scripts/field_sector_tetragonal.py
+tet_free_scale_third_xy,-0.789263,%,−78.9,pct1,data/processed/field_sector_tetragonal.csv,same; delta_eta_xy_rel,scripts/field_sector_tetragonal.py
+tet_free_scale_0_A,-25.7951,%,−2579.51,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 0; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_free_scale_0_Aabs,-3.85771e-05,10^-6 Pa s,−38.58,f2,data/processed/field_sector_tetragonal.csv,same; anisotropy_Pas,scripts/field_sector_tetragonal.py
+tet_free_scale_0_xy,-0.163608,%,−16.4,pct1,data/processed/field_sector_tetragonal.csv,same; delta_eta_xy_rel,scripts/field_sector_tetragonal.py
+tet_free_scale_1_A,0.794252,%,79.43,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm, f = 1; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_free_scale_1_Aabs,6.06254e-05,10^-6 Pa s,60.63,f2,data/processed/field_sector_tetragonal.csv,same; anisotropy_Pas,scripts/field_sector_tetragonal.py
+tet_free_scale_1_xy,-0.81378,%,−81.4,pct1,data/processed/field_sector_tetragonal.csv,same; delta_eta_xy_rel,scripts/field_sector_tetragonal.py
+tet_free_scale_fstar,0.388872,1,0.389,f3,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, free_scale, landau, 9 kV/cm; f_star (absolute anisotropies)",scripts/field_sector_tetragonal.py
+tet_shared_b_third_A,-0.574496,%,−57.45,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, shared_b, landau, 9 kV/cm, f = 1/3; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_shared_b_third_Aabs,-1.51899e-05,10^-6 Pa s,−15.19,f2,data/processed/field_sector_tetragonal.csv,same; anisotropy_Pas,scripts/field_sector_tetragonal.py
+tet_shared_b_third_xy,-0.421938,%,−42.2,pct1,data/processed/field_sector_tetragonal.csv,same; delta_eta_xy_rel,scripts/field_sector_tetragonal.py
+tet_shared_b_0_A,-25.7951,%,−2579.51,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, shared_b, landau, 9 kV/cm, f = 0; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_shared_b_0_Aabs,-3.85771e-05,10^-6 Pa s,−38.58,f2,data/processed/field_sector_tetragonal.csv,same; anisotropy_Pas,scripts/field_sector_tetragonal.py
+tet_shared_b_0_xy,-0.163608,%,−16.4,pct1,data/processed/field_sector_tetragonal.csv,same; delta_eta_xy_rel,scripts/field_sector_tetragonal.py
+tet_shared_b_1_A,0.413786,%,41.38,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, shared_b, landau, 9 kV/cm, f = 1; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_shared_b_1_Aabs,3.15844e-05,10^-6 Pa s,31.58,f2,data/processed/field_sector_tetragonal.csv,same; anisotropy_Pas,scripts/field_sector_tetragonal.py
+tet_shared_b_1_xy,-0.432061,%,−43.2,pct1,data/processed/field_sector_tetragonal.csv,same; delta_eta_xy_rel,scripts/field_sector_tetragonal.py
+tet_shared_b_fstar,0.549833,1,0.550,f3,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, shared_b, landau, 9 kV/cm; f_star (absolute anisotropies)",scripts/field_sector_tetragonal.py
+tet_tied_scale_third_A,-0.451854,%,−45.19,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, tied_scale, landau, 9 kV/cm, f = 1/3; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_tied_scale_third_Aabs,-1.19472e-05,10^-6 Pa s,−11.95,f2,data/processed/field_sector_tetragonal.csv,same; anisotropy_Pas,scripts/field_sector_tetragonal.py
+tet_tied_scale_third_xy,-0.546338,%,−54.6,pct1,data/processed/field_sector_tetragonal.csv,same; delta_eta_xy_rel,scripts/field_sector_tetragonal.py
+tet_tied_scale_0_A,-25.7863,%,−2578.63,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, tied_scale, landau, 9 kV/cm, f = 0; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_tied_scale_0_Aabs,-3.85639e-05,10^-6 Pa s,−38.56,f2,data/processed/field_sector_tetragonal.csv,same; anisotropy_Pas,scripts/field_sector_tetragonal.py
+tet_tied_scale_0_xy,-0.200168,%,−20.0,pct1,data/processed/field_sector_tetragonal.csv,same; delta_eta_xy_rel,scripts/field_sector_tetragonal.py
+tet_tied_scale_1_A,0.540888,%,54.09,pct2,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, tied_scale, landau, 9 kV/cm, f = 1; anisotropy_rel",scripts/field_sector_tetragonal.py
+tet_tied_scale_1_Aabs,4.12861e-05,10^-6 Pa s,41.29,f2,data/processed/field_sector_tetragonal.csv,same; anisotropy_Pas,scripts/field_sector_tetragonal.py
+tet_tied_scale_1_xy,-0.559902,%,−56.0,pct1,data/processed/field_sector_tetragonal.csv,same; delta_eta_xy_rel,scripts/field_sector_tetragonal.py
+tet_tied_scale_fstar,0.482954,1,0.483,f3,data/processed/field_sector_tetragonal.csv,"15 K, Jacobsen, tied_scale, landau, 9 kV/cm; f_star (absolute anisotropies)",scripts/field_sector_tetragonal.py
 cancel_ell_15K_3p4_occupation,1.204105,1,1.20,f2,data/processed/cancellation.csv,"low T, 15 K, Jacobsen, landau, 3.4 kV/cm, occupation; ell",scripts/cancellation.py
 cancel_width_15K_3p4_occupation,0.6897172,1,0.69,f2,data/processed/cancellation.csv,same row; width_ratio,scripts/cancellation.py
 cancel_ell_15K_3p4_stress,1.204553,1,1.20,f2,data/processed/cancellation.csv,"low T, 15 K, Jacobsen, landau, 3.4 kV/cm, stress; ell",scripts/cancellation.py

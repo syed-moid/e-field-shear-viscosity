@@ -90,14 +90,21 @@ from `scripts/field_sector_tetragonal.py` and `src/efshear/tetragonal.py`. Below
 zero-field polar branches are Vogt's E_u (perpendicular to the tetragonal axis c) and A_2u (along c), interpolated and
 never extrapolated (E_u 11.5–80.5 K, A_2u 11.1–79.9 K). With c along the field (4mm) the field-parallel mode is A_2u;
 with c perpendicular to the field (mm2) it is E_u-like, and the shear channels xz and yz are no longer equivalent within
-one domain. a11 is re-fitted per geometry with the common-gap fit at the 2 K stiffness of the field-parallel mode; the
-A_2u value at 2 K is a Barrett-model value. All channels use the quantum Gaussian pair statistics.
+one domain. Three calibration treatments (column treatment): "free_scale", the common-gap fit with a free intercept
+at the 2 K stiffness of each geometry's field-parallel mode (the A_2u value at 2 K is a Barrett-model value); this fit
+fixes only a11/a1³, so the two geometry values (factor 24.8, the cube of the stiffness ratio) are not independent
+measurements; "shared_b", one a11 for every geometry; "tied_scale", each intercept tied to the geometry's model 2 K gap.
+`landau_qpe_calibration.csv` lists the fits (b/a³, model gaps, tied-scale χ²). All channels use the quantum Gaussian
+pair statistics.
 
 The domain-averaged coefficients use a fraction f of c-along-field domains: f = 1/3 (unbiased), 0 and 1. The
 field-cooled population is not measured; Jacobsen et al. (2024) state that it is not affected by the field when cooling
 through the transition and only weakly affected at 9 kV/cm, without a value. At f = 1/3 the zero-field xy and xz
-coefficients are equal (the average restores the cubic pairing). The column share_xy = −Δη_xy/𝒜 gives the part of the
-field-induced anisotropy carried by the xy change. The geometry file is a diagnostic without validity screening.
+coefficients are equal (the average restores the cubic pairing). The mixture is formed in absolute units before any
+normalisation, 𝒜(f) = (1 − f)𝒜(0) + f𝒜(1), so the sign changes at f* = −𝒜(0)/[𝒜(1) − 𝒜(0)] (column f_star; an
+illustrative model output, no measured domain fraction implied). Percentages use the common denominator η_xy(0);
+delta_eta_xz_own_rel gives the xz change relative to its own baseline. The geometry file is a diagnostic without
+validity screening.
 
 ## Cancellation thresholds
 

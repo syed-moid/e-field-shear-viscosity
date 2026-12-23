@@ -80,3 +80,41 @@ def test_unknown_geometry_and_case_rejected():
         tg.a1_par_2K("c_diag")
     with pytest.raises(ValueError):
         tg.field_gaps("c_par_E", 1.0, 15.0, "strong")
+
+
+def _tet():
+    return pd.read_csv(REPO / "data" / "processed" / "field_sector_tetragonal.csv", comment="#",
+                       dtype={"f_c_par_E": str})
+
+
+def test_mixture_is_linear_in_absolute_units():
+    """A(1/3) = (2/3) A(0) + (1/3) A(1) in Pa s, and the f_star column follows from the endpoints."""
+    t = _tet()
+    t = t[(t.case == "landau") & (t.v_source == "Jacobsen_D_central") & (t.T_K == 15)]
+    for (tr, field), g in t.groupby(["treatment", "field_kV_cm"]):
+        a = g.set_index("f_c_par_E").anisotropy_Pas
+        assert a["1/3"] == pytest.approx((2 * a["0"] + a["1"]) / 3, rel=1e-5, abs=0.0)
+        fs = g.f_star.iloc[0]
+        assert fs == pytest.approx(-a["0"] / (a["1"] - a["0"]), rel=1e-4, abs=0.0)
+
+
+@pytest.mark.parametrize("treatment,f_star,a_third,a_one", [("free_scale", 0.3889, -0.2084, 0.7943),
+                                                             ("shared_b", 0.5498, -0.5745, 0.4138),
+                                                             ("tied_scale", 0.4830, -0.4519, 0.5409)])
+def test_treatment_values_15K_9kV(treatment, f_star, a_third, a_one):
+    t = _tet()
+    g = t[(t.treatment == treatment) & (t.case == "landau") & (t.v_source == "Jacobsen_D_central") & (t.T_K == 15)
+          & (t.field_kV_cm == 9.0)].set_index("f_c_par_E")
+    assert g.f_star.iloc[0] == pytest.approx(f_star, abs=2e-4)
+    assert g.anisotropy_rel["1/3"] == pytest.approx(a_third, abs=2e-4)
+    assert g.anisotropy_rel["1"] == pytest.approx(a_one, abs=2e-4)
+    assert g.delta_eta_xz_own_rel["0"] < -0.99
+
+
+def test_shared_b_uses_one_coefficient():
+    for g in tg.GEOMETRIES:
+        assert tg.treatment_a11("shared_b", g) == q.A11
+    assert tg.treatment_a11("free_scale", "c_par_E") / tg.a1_par_2K("c_par_E") ** 3 == pytest.approx(
+        q.A11 / q.a1(2.0) ** 3, rel=1e-6, abs=0.0)  # free scale fixes a11/a1^3 only
+    with pytest.raises(ValueError):
+        tg.treatment_a11("other", "c_par_E")

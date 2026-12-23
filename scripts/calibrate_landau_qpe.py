@@ -17,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import least_squares
 
 from efshear import landau, landau_qpe as q
 
@@ -101,6 +102,27 @@ def main():
     a11, a11_err = common.a11, common.a11_err
     rev_t = q.fit_a11(tasp.field_kV_cm, tasp.delta_meV, tasp.delta_err_meV, d0_eiger, a1_2)[0]
     rev_e = q.fit_a11(eig.field_kV_cm, eig.delta_meV, eig.delta_err_meV, d0, a1_2)[0]
+    tied = q.fit_a11_tied(a1_value=a1_2, kappa=kappa, path=JAC)
+    from efshear import tetragonal as tg
+    a1_a2u = tg.a1_par_2K("c_par_E")
+    free_a2u = q.fit_a11_common(a1_value=a1_a2u, path=JAC)
+    tied_a2u = q.fit_a11_tied(a1_value=a1_a2u, kappa=kappa, path=JAC)
+    f_all, d_all, s_all = (jac[c].to_numpy(float) for c in ("field_kV_cm", "delta_meV", "delta_err_meV"))
+    inst = jac.instrument.to_numpy()
+    opts = dict(xtol=1e-15, ftol=1e-15, gtol=1e-15)
+    free_each = {}
+    for name in q.INSTRUMENTS:  # each instrument: its own intercept and its own a11, both free
+        m = inst == name
+        r = least_squares(lambda x: (q._gap_model(f_all[m], x[0], x[1] * 1e9, a1_2) - d_all[m]) / s_all[m],
+                          [1.5, 2.0], bounds=([1e-6, 1e-6], [np.inf, np.inf]), **opts)
+        free_each[name] = (float(r.x[0]), float(r.x[1]) * 1e9, float(r.fun @ r.fun))
+
+    def two_zero(x):  # one shared a11, an intercept per instrument
+        d0x = np.where(inst == "TASP", x[0], x[1])
+        return (np.array([d0x[i] * q._gap_model([f_all[i]], 1.0, x[2] * 1e9, a1_2)[0] for i in range(len(f_all))])
+                - d_all) / s_all
+
+    shared = least_squares(two_zero, [1.4, 1.7, 2.0], bounds=([1e-6] * 3, [np.inf] * 3), **opts)
     sens = {}
     for name, aa in (("a1_2K_minus", a1_2 - a1_2_err), ("a1_2K_plus", a1_2 + a1_2_err)):
         sens[name] = q.fit_a11_common(a1_value=aa, path=JAC).a11
@@ -123,6 +145,9 @@ def main():
         ("chi2_common", common.chi2, np.nan, "1", f"{common.dof} degrees of freedom; plotted errors as independent"),
         ("chi2_per_instrument", common.chi2_per_instrument, np.nan, "1",
          f"{common.dof_per_instrument} degrees of freedom; each instrument with its own Delta0 and a11"),
+        ("a11_profile_criterion_delta_chi2", 1.0, np.nan, "1",
+         "profile interval: Delta chi^2 = 1 for the one profiled parameter (Delta0 refitted at each a11); distinct "
+         "from fixing Delta0 at its marginal -1/+1 sigma ends (the a11_if_common_delta0 rows)"),
         ("a11_profile_lo", common.a11_profile_lo, np.nan, "J m^5 C^-4", "chi^2 profile (Delta0 refitted), Delta chi^2 = 1"),
         ("a11_profile_hi", common.a11_profile_hi, np.nan, "J m^5 C^-4", "chi^2 profile (Delta0 refitted), Delta chi^2 = 1"),
         ("a11_if_common_delta0_minus_1sigma", common.a11_zero_minus, np.nan, "J m^5 C^-4",
@@ -150,6 +175,32 @@ def main():
         ("a11_TASP_over_EIGER", a11_t / eiger.a11,
          a11_t / eiger.a11 * np.hypot(a11_t_err / a11_t, eiger.a11_err / eiger.a11),
          "1", "sensitivity to fixing the two inferred baselines; error from the two gap-error-bar errors"),
+        ("b_over_a3_SI", a11 / a1_2**3, np.nan, "SI",
+         "a11/a1(2 K)^3: the field-response shape fixed by the free-intercept fit (a shape calibration; the value of "
+         "a11 follows from the assumed stiffness a1(2 K))"),
+        ("model_gap_2K_meV", float(np.sqrt(kappa * a1_2)) * q.MEV_PER_CM1, np.nan, "meV",
+         "Barrett model zero-field gap at 2 K; the free-intercept field fit uses its own nuisance scale "
+         "delta0_common_meV"),
+        ("a11_tied_scale_SI", tied.a11, tied.a11_err, "J m^5 C^-4",
+         "control: field-fit intercept tied to the model 2 K gap, a11 alone fitted to all six gaps"),
+        ("chi2_tied_scale", tied.chi2, np.nan, "1", f"{tied.dof} nominal degrees of freedom (conditional diagnostic)"),
+        ("a1_2K_A2u_SI", a1_a2u, np.nan, "J m C^-2", "A2u Barrett fit (tetragonal.a2u_barrett) at 2 K / kappa"),
+        ("model_gap_2K_A2u_meV", float(np.sqrt(kappa * a1_a2u)) * q.MEV_PER_CM1, np.nan, "meV", "A2u model gap at 2 K"),
+        ("a11_A2u_free_scale_SI", free_a2u.a11, free_a2u.a11_err, "J m^5 C^-4",
+         f"free-intercept fit at the A2u stiffness; same b/a^3 = {free_a2u.a11 / a1_a2u**3:.6g} and chi^2 "
+         f"{free_a2u.chi2:.4f}: not an independent measurement"),
+        ("a11_A2u_tied_scale_SI", tied_a2u.a11, tied_a2u.a11_err, "J m^5 C^-4",
+         "control: intercept tied to the A2u model 2 K gap"),
+        ("chi2_A2u_tied_scale", tied_a2u.chi2, np.nan, "1", f"{tied_a2u.dof} nominal degrees of freedom"),
+        ("a11_TASP_both_free_SI", free_each["TASP"][1], np.nan, "J m^5 C^-4",
+         f"TASP alone, intercept and a11 both free: intercept {free_each['TASP'][0]:.4f} meV, chi^2 "
+         f"{free_each['TASP'][2]:.4f}"),
+        ("a11_EIGER_both_free_SI", free_each["EIGER"][1], np.nan, "J m^5 C^-4",
+         f"EIGER alone, intercept and a11 both free: intercept {free_each['EIGER'][0]:.4f} meV, chi^2 "
+         f"{free_each['EIGER'][2]:.4f}"),
+        ("a11_shared_two_intercepts_SI", float(shared.x[2]) * 1e9, np.nan, "J m^5 C^-4",
+         f"one a11, an intercept per instrument (TASP {shared.x[0]:.4f}, EIGER {shared.x[1]:.4f} meV); chi^2 "
+         f"{float(shared.fun @ shared.fun):.4f} for {len(f_all) - 3} degrees of freedom"),
         ("a11_Bai", landau.A11, np.nan, "J m^5 C^-4", "Bai et al. (2015), comparison"),
         ("a12_SI", a11 * q.A12_OVER_A11, a11_err * q.A12_OVER_A11, "J m^5 C^-4", "a11 x 1.37/1.70 (Bai ratio)"),
         ("T1_K_quoted", BARRETT_QUOTED["T1_K"], np.nan, "K", BARRETT_QUOTED_NOTE),

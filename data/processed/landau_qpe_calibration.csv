@@ -25,6 +25,7 @@ a11_SI,1.8096e+09,1.65427e+09,J m^5 C^-4,central: common-gap fit to all six gaps
 delta0_common_meV,1.48155,0.247554,meV,common zero-field gap of that fit
 chi2_common,3.76039,,1,4 degrees of freedom; plotted errors as independent
 chi2_per_instrument,3.05292,,1,2 degrees of freedom; each instrument with its own Delta0 and a11
+a11_profile_criterion_delta_chi2,1,,1,profile interval: Delta chi^2 = 1 for the one profiled parameter (Delta0 refitted at each a11); distinct from fixing Delta0 at its marginal -1/+1 sigma ends (the a11_if_common_delta0 rows)
 a11_profile_lo,7.92528e+08,,J m^5 C^-4,"chi^2 profile (Delta0 refitted), Delta chi^2 = 1"
 a11_profile_hi,4.84904e+09,,J m^5 C^-4,"chi^2 profile (Delta0 refitted), Delta chi^2 = 1"
 a11_if_common_delta0_minus_1sigma,4.95577e+09,,J m^5 C^-4,"common Delta0 fixed at 1.2340 meV, a11 refitted"
@@ -40,6 +41,18 @@ a11_EIGER_SI,6.61471e+08,7.65877e+07,J m^5 C^-4,sensitivity: EIGER 4.5 and 9 kV/
 a11_EIGER_if_delta0_minus_1sigma,3.67622e+09,,J m^5 C^-4,Delta(0) = 1.2861 meV
 a11_EIGER_if_delta0_plus_1sigma,1.8235e+08,,J m^5 C^-4,Delta(0) = 2.2340 meV
 a11_TASP_over_EIGER,4.18144,0.581347,1,sensitivity to fixing the two inferred baselines; error from the two gap-error-bar errors
+b_over_a3_SI,1.00162e-10,,SI,a11/a1(2 K)^3: the field-response shape fixed by the free-intercept fit (a shape calibration; the value of a11 follows from the assumed stiffness a1(2 K))
+model_gap_2K_meV,1.332,,meV,Barrett model zero-field gap at 2 K; the free-intercept field fit uses its own nuisance scale delta0_common_meV
+a11_tied_scale_SI,3.2446e+09,2.10161e+08,J m^5 C^-4,"control: field-fit intercept tied to the model 2 K gap, a11 alone fitted to all six gaps"
+chi2_tied_scale,4.14117,,1,5 nominal degrees of freedom (conditional diagnostic)
+a1_2K_A2u_SI,7.64802e+06,,J m C^-2,A2u Barrett fit (tetragonal.a2u_barrett) at 2 K / kappa
+model_gap_2K_A2u_meV,2.27405,,meV,A2u model gap at 2 K
+a11_A2u_free_scale_SI,4.48074e+10,4.09614e+10,J m^5 C^-4,free-intercept fit at the A2u stiffness; same b/a^3 = 1.00162e-10 and chi^2 3.7604: not an independent measurement
+a11_A2u_tied_scale_SI,4.44158e+09,2.8429e+08,J m^5 C^-4,control: intercept tied to the A2u model 2 K gap
+chi2_A2u_tied_scale,14.4469,,1,5 nominal degrees of freedom
+a11_TASP_both_free_SI,2.24723e+09,,J m^5 C^-4,"TASP alone, intercept and a11 both free: intercept 1.4320 meV, chi^2 1.5370"
+a11_EIGER_both_free_SI,8.5319e+08,,J m^5 C^-4,"EIGER alone, intercept and a11 both free: intercept 1.6791 meV, chi^2 1.5159"
+a11_shared_two_intercepts_SI,1.78496e+09,,J m^5 C^-4,"one a11, an intercept per instrument (TASP 1.4933, EIGER 1.4669 meV); chi^2 3.2697 for 3 degrees of freedom"
 a11_Bai,1.7e+09,,J m^5 C^-4,"Bai et al. (2015), comparison"
 a12_SI,1.45832e+09,1.33315e+09,J m^5 C^-4,a11 x 1.37/1.70 (Bai ratio)
 T1_K_quoted,84,,K,"commonly quoted Barrett value (Sawaguchi et al. 1963, as quoted in the literature; not checked against the original here)"
