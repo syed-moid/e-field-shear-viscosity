@@ -6,11 +6,12 @@
 # unchanged. At equal reference gaps the model gives [Delta_perp^2(E) - Delta_perp^2(0)]/[Delta_par^2(E) -
 # Delta_par^2(0)] = a12/(6 a11): 0.1343 (central) and 0.3849 (sensitivity).
 # Central: G. Bai et al., J. Adv. Dielectr. 5, 1550031 (2015), Table 1 (src/efshear/landau.py), a stress-free
-# (unstarred) bulk set. Sensitivity: G. Sheng et al., Appl. Phys. Lett. 96, 232902 (2010), Eq. (1) and Table I: a
-# stress-free bulk potential that also contains the antiferrodistortive order parameter, with the coefficient choice
-# informed by strained-film data. Transferring the ratio is an assumption: it neither evaluates their full potential
-# nor gives a clamped coefficient for the neutron experiment. The Sheng numbers 4.85 and 2.10 are as quoted in the
-# project notes; only their ratio is used, and both values are to be checked against the article (status column).
+# (unstarred) bulk set. Sensitivity: alpha11 = 2.1e-12 and alpha12 = 4.85e-12 (cgs) as listed in ref. 30 of G. Sheng et
+# al., J. Appl. Phys. 108, 084113 (2010), doi:10.1063/1.3488636 (checked source; same quartic monomials), which collects
+# them from the literature including G. Sheng et al., Appl. Phys. Lett. 96, 232902 (2010) (original). A stress-free bulk
+# potential that also contains the antiferrodistortive order parameter, with the coefficient choice informed by
+# strained-film data. Transferring the ratio is an assumption: it neither evaluates their full potential nor gives a
+# clamped coefficient for the neutron experiment. Only the ratio is used.
 quantity,a12,a11,unit,ratio_a12_over_a11,free_or_clamped,reference,role,status
 quartic_ratio,1.37,1.70,10^9 J m^5 C^-4,0.805882,stress-free (unstarred) bulk,"G. Bai et al., J. Adv. Dielectr. 5, 1550031 (2015), Table 1",central,as used in src/efshear/landau.py
-quartic_ratio,4.85,2.10,ratio only,2.309524,stress-free bulk (film-informed coefficient choice),"G. Sheng et al., Appl. Phys. Lett. 96, 232902 (2010), Table I",transferred ratio sensitivity,to check against the article
+quartic_ratio,4.85,2.10,ratio only,2.309524,stress-free bulk (film-informed coefficient choice),"G. Sheng et al., J. Appl. Phys. 108, 084113 (2010), ref. 30; original: Appl. Phys. Lett. 96, 232902 (2010)",transferred ratio sensitivity,checked against J. Appl. Phys. ref. 30

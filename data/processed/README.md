@@ -36,7 +36,7 @@ The measured ratios appear only as ratio-derived scenario points (`field_sector_
 into a curve.
 
 **Transverse coefficient.** The central perpendicular shift uses a12/a11 = 1.37/1.70 (Bai et al. 2015). The columns
-`*_a12_sheng` (xy, xz and tetragonal files) transfer the ratio 4.85/2.10 of Sheng et al. (2010) at the same fitted a11
+`*_a12_sheng` (xy, xz and tetragonal files) transfer the ratio 4.85/2.10 listed in Sheng et al., J. Appl. Phys. 108, 084113 (2010), ref. 30, at the same fitted a11
 (`data/literature/transverse_coefficient.csv`): a transferred-ratio sensitivity, not a calibration. P_z and the
 parallel gap are unchanged; at equal reference gaps the ratio of squared-gap increments is a12/(6 a11) (0.134 central,
 0.385 sensitivity), a direct experimental test of the transverse extrapolation.

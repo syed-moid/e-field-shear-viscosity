@@ -124,8 +124,9 @@ A11_EIGER = 661471270.8233618
 A11_EIGER_ERR = 76587700.28499036
 #: a12 = a11 * A12_OVER_A11, SI units.
 A12 = A11 * A12_OVER_A11
-#: Transferred-ratio sensitivity: a12/a11 = 4.85/2.10 of G. Sheng et al., Appl. Phys. Lett. 96, 232902 (2010)
-#: (data/literature/transverse_coefficient.csv), applied at the fitted a11. A sensitivity, not a calibration.
+#: Transferred-ratio sensitivity: a12/a11 = 4.85/2.10 as listed in G. Sheng et al., J. Appl. Phys. 108, 084113 (2010),
+#: ref. 30 (original: Appl. Phys. Lett. 96, 232902 (2010); data/literature/transverse_coefficient.csv), applied at the
+#: fitted a11. A sensitivity, not a calibration.
 A12_OVER_A11_SHENG = 4.85 / 2.10
 
 
