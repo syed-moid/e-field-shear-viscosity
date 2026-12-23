@@ -1,25 +1,20 @@
-"""High-temperature bound on the field-induced change of eta_xyxy from the finite-mesh model of the zero-field study.
+"""Imposed-shift sensitivities of the finite-mesh shear coefficient at 300 K.
 
-Upper bound on the field-induced change at fixed strain derivative and linewidth, from paper 1's finite-mesh model at
-300 K; a field-induced change of L is not bounded by this calculation. Paper 1: S. Moid, Eur. Phys. J. B 99, 187
-(2026); mode table data/paper1/mode_table_SrTiO3_300K_v6.csv (finite-mesh model result, eta_xyxy(300 K) =
-4.749411e-4 Pa s, reproduced here before use).
+Use the same kernel in the zero-field and shifted sums. Occupation relaxation is primary.
+The stress interpolation reproduces the Paper 1 reference (4.749411e-4 Pa s).
 
 Shift: the calibrated quantum-paraelectric model (src/efshear/landau_qpe.py, central a11) gives the parallel-like
 fractional squared-frequency shift s(E) = 6 a11 P^2/a1 at q = 0 and 300 K, the largest of the three cases. The same s
 is applied as omega^2 -> (1 + s) omega^2 to
   (a) the soft manifold: rows with sector "imaginary" or "gamma_sector";
-  (b) every mode (most generous case),
-holding Lambda (so gamma = -Lambda/(2 omega^2) scales as 1/(1 + s)) and the linewidth Gamma fixed per mode, and eta is
-recomputed with the production stress-correlator time (and, for reference, the occupation time). Both overstate the
-change: the field shift is largest at q = 0 and nearly absent at the zone boundary (Jacobsen et al., Phys. Rev. B 110,
-054302 (2024)), and antiferrodistortive modes have no first-order polar shift. Fields 25 and 50 kV/cm are beyond the
-measured range (extrapolated_field = true).
+  (b) every mode.
+Strain derivatives and linewidths stay fixed. Both cases are illustrative, without a bound on material response.
+Fields of 25 and 50 kV/cm exceed the measured range.
 
 Analytic check: with classical weights (n(n+1) -> (k_B T / hbar omega)^2) and the occupation time, case (b) is exactly
 (1 + s)^-2 - 1 = -2 s + O(s^2).
 
-250 K: paper 1 committed per-mode data only at 300 K, so the bound is not available at 250 K without new runs.
+250 K: paper 1 committed per-mode data only at 300 K, so this calculation is unavailable at 250 K without new runs.
 
 Output: data/processed/field_bound_mesh.csv
 """
@@ -95,10 +90,10 @@ def main():
     frame = rows(table.frame)
     doc = __doc__.split("\n\n")
     head = ["field_bound_mesh - produced by scripts/field_bound_mesh.py", *doc[:5],
-            f"Reproduced eta_xyxy(300 K) = {total:.6e} Pa s. Soft-manifold share of eta: "
+            f"Paper 1 stress eta_xyxy(300 K) = {total:.6e} Pa s. Soft-manifold share of eta: "
             f"{table.frame[table.frame.sector.isin(SOFT)].eta_contrib_Pas.sum() / table.eta_total_Pas:.4f}.",
             "Columns: rel_<case>_<kernel> = Delta eta / eta at zero field; delta_eta_*_Pas use the stress kernel "
-            "(production) and eta_xyxy(300 K)."]
+            "and the stress baseline at 300 K."]
     with OUT.open("w", encoding="utf-8") as handle:
         handle.write("".join("# " + line + "\n" for block in head for line in block.split("\n")))
         frame.to_csv(handle, index=False, float_format="%.6g")

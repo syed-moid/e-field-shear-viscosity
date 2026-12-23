@@ -1,5 +1,5 @@
 # Calibrated quantum-paraelectric Landau model (scripts/calibrate_landau_qpe.py).
-# Scope: quantum-paraelectric Barrett form calibrated to measured soft-mode frequencies; single tetragonal domain with axis along the field assumed below about 105 K; antiferrodistortive coupling not included.
+# Scope: quantum-paraelectric Barrett form calibrated to measured soft-mode frequencies; degenerate zero-field reference. Tetragonal domain scenarios are evaluated separately in tetragonal.py.
 # Fit: Omega^2 = kappa A [(T1/2) coth(T1/2T) - T0] to Vogt (1995) Fig. 6 as read in Moid, Eur. Phys. J. B 99, 187
 # (2026) (F1u at T >= 110 K, Eu below 105 K) and the 2 K zero-field TASP gap of Jacobsen et al.,
 # Phys. Rev. B 110, 054302 (2024), Fig. 5(a); unit-weight least squares in ln(Omega^2), covariance scaled by the
@@ -8,8 +8,8 @@
 # plotted errors as independent standard deviations, a1(2 K) fixed; chi^2 profile interval. Per-instrument fits
 # (each with its own zero; also with the zero-field points swapped) are sensitivities to fixing the two inferred
 # baselines, not a measured instrument systematic.
-# Commonly quoted Barrett T1 = 84 K, T0 = 38 K: Sawaguchi et al. 1963, as quoted in the literature; not checked against
-# the original here; from the dielectric constant, so the phonon-fitted values need not match.
+# Dielectric comparison only. Yamada and Shirane (1969), Eq. (5 prime), p. 398, below 100 K.
+# T1 = 84 K, T0 = 38 K and M = 9.0e4 K. The phonon calibration is independent of these values.
 # Model with stated inputs, not a measurement.
 series,role,T_K,field_kV_cm,measured,measured_err,model,unit,reference_zero,model_over_measured,deviation_in_sigma
 Vogt F1u (fit),fit,121.254,0,50.2377,,50.294,cm^-1,,1.00112,

@@ -28,11 +28,9 @@ YS = REPO / "data" / "literature" / "STO" / "yamada_shirane_1969" / "omega_T.csv
 OUT_PAR = REPO / "data" / "processed" / "landau_qpe_calibration.csv"
 OUT_CHK = REPO / "data" / "processed" / "landau_qpe_checks.csv"
 F1U_MIN_K, EU_MAX_K, T_GAP_K = 110.0, 105.0, 2.0
-#: Commonly quoted Barrett parameters T1 = 84 K, T0 = 38 K (M = 9e4 K) from the dielectric constant (Sawaguchi et al.
-#: 1963, as quoted in the literature; not checked against the original here). Comparison only, not fitted to. The
-#: fitted T1, T0 come from phonon frequencies, not from the dielectric constant, so they need not match.
+#: Dielectric comparison only. Eq. (5 prime), T < 100 K, uses 42 coth(42/T) - 38, with T1/2 = 42 K.
 BARRETT_QUOTED = {"T1_K": 84.0, "T0_K": 38.0}
-BARRETT_QUOTED_NOTE = "commonly quoted Barrett value (Sawaguchi et al. 1963, as quoted in the literature; not checked against the original here)"
+BARRETT_QUOTED_NOTE = "dielectric comparison only, Yamada and Shirane (1969), p. 398, Eq. (5 prime), doi:10.1143/JPSJ.26.396"
 
 HEADER = f"""# Calibrated quantum-paraelectric Landau model (scripts/calibrate_landau_qpe.py).
 # Scope: {q.SCOPE}.
@@ -44,8 +42,8 @@ HEADER = f"""# Calibrated quantum-paraelectric Landau model (scripts/calibrate_l
 # plotted errors as independent standard deviations, a1(2 K) fixed; chi^2 profile interval. Per-instrument fits
 # (each with its own zero; also with the zero-field points swapped) are sensitivities to fixing the two inferred
 # baselines, not a measured instrument systematic.
-# Commonly quoted Barrett T1 = 84 K, T0 = 38 K: Sawaguchi et al. 1963, as quoted in the literature; not checked against
-# the original here; from the dielectric constant, so the phonon-fitted values need not match.
+# Dielectric comparison only. Yamada and Shirane (1969), Eq. (5 prime), p. 398, below 100 K.
+# T1 = 84 K, T0 = 38 K and M = 9.0e4 K. The phonon calibration is independent of these values.
 # Model with stated inputs, not a measurement.
 """
 

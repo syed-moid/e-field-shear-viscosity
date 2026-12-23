@@ -1,7 +1,7 @@
 """Scale estimate of the direct polar xz term under a [001] field.
 
 Order-of-magnitude estimate; mode mass and effective charge from the stated model; electrical boundary condition for
-the ac strain not derived; excluded from all eta values in this repository.
+the ac strain not derived; excluded from occupation coefficients and added separately in anisotropy_polar.py.
 
 Physics (theory draft, "A second distinction at finite bias"): at fixed strain the free energy per volume contains
 (1/2) c44 (h_xz - Q44 P_x P_z)^2, so with a mean P_z the shear force per volume is linear in the fluctuation dP_x:
@@ -22,7 +22,7 @@ given per Q^2 (eta_polar_per_Q44sq, Pa s per (m^4 C^-2)^2) with the break-even Q
 reference change, and as a literature scenario with Q_eng = 0.01914 m^4 C^-2 (Li et al., Phys. Rev. B 73, 184112
 (2006), Eq. (7) and Table II; data/literature/electrostriction.csv): eta_polar_Li_Pas and its ratio to the reference,
 polar_over_reference_Li (a ratio of magnitudes, never a fraction of the xz loss). The reference is the low-T xy sector change |Delta eta_xy| (field_sector_xy.csv, landau case, occupation kernel, central
-velocity, valid points; the xz pair-term change is not determined) and, at 300 K, the finite-mesh bounds (a) and (b)
+dispersion, valid points) and, at 300 K, the stress-interpolation imposed shifts (a) and (b)
 (field_bound_mesh.csv). The comparison is of magnitudes only.
 
 Output: data/processed/polar_xz_estimate.csv
@@ -104,8 +104,8 @@ def main():
     for field in HIGH_FIELDS:
         for case in xy.CASES:
             c, pz, ap = eta_per_q44sq(field, 300.0, case, GAMMA_300_CM1, c44)
-            for label, col in (("300 K bound (a) soft manifold", "delta_eta_a_soft_stress_Pas"),
-                               ("300 K bound (b) all modes", "delta_eta_b_all_stress_Pas")):
+            for label, col in (("300 K stress scenario (a) soft manifold", "delta_eta_a_soft_stress_Pas"),
+                               ("300 K stress scenario (b) all modes", "delta_eta_b_all_stress_Pas")):
                 ref = abs(float(bound.loc[field, col]))
                 rows.append({"T_K": 300.0, "field_kV_cm": field, "extrapolated_field": field > 9.1, "case": case,
                              "P_z_C_m2": pz, "a_perp_SI": ap, "Gamma_hwhm_cm1": GAMMA_300_CM1, "c44_Pa": c44,

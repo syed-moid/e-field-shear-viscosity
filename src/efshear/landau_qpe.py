@@ -1,7 +1,7 @@
 """Quantum-paraelectric Landau model for SrTiO3 under a [001] field, calibrated to measured soft-mode frequencies.
 
-Scope: quantum-paraelectric Barrett form calibrated to measured soft-mode frequencies; single tetragonal domain with
-axis along the field assumed below about 105 K; antiferrodistortive coupling not included.
+Scope: quantum-paraelectric Barrett form calibrated to measured soft-mode frequencies; degenerate zero-field reference.
+Tetragonal domain scenarios are evaluated separately in tetragonal.py.
 
 Polynomial (SI units, T in kelvin), as in ``efshear.landau`` but with a1 replaced:
 
@@ -88,8 +88,8 @@ __all__ = [
     "perpendicular_shift_qpe",
 ]
 
-SCOPE = ("quantum-paraelectric Barrett form calibrated to measured soft-mode frequencies; single tetragonal domain "
-         "with axis along the field assumed below about 105 K; antiferrodistortive coupling not included")
+SCOPE = ("quantum-paraelectric Barrett form calibrated to measured soft-mode frequencies; degenerate zero-field reference. "
+         "Tetragonal domain scenarios are evaluated separately in tetragonal.py")
 
 #: meV per cm^-1.
 MEV_PER_CM1 = 0.12398419843320026

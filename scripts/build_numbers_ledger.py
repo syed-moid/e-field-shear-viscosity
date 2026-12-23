@@ -456,7 +456,7 @@ def bound_and_polar():
     add("polar_frac_15K_9", float(r.polar_over_reference_Li), "%", "pct0", src,
         "15 K, 9, landau; polar_over_reference_Li", prod)
     hi = p[(p.T_K == 300) & (p.case == "landau") & (p.field_kV_cm == 9.0)].set_index("reference")
-    ra, rb = hi.loc["300 K bound (a) soft manifold"], hi.loc["300 K bound (b) all modes"]
+    ra, rb = hi.loc["300 K stress scenario (a) soft manifold"], hi.loc["300 K stress scenario (b) all modes"]
     add("polar_eta_300K_9", float(ra.eta_polar_Li_Pas), "10^-9 Pa s", "f2", src, "300 K, 9, landau; eta_polar_Li_Pas",
         prod, scale=1e9)
     add("polar_frac_300K_a", float(ra.polar_over_reference_Li), "%", "pct1", src, "300 K, 9, reference (a)", prod)
