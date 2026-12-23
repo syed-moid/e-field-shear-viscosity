@@ -150,3 +150,10 @@ Yamada-Shirane [100] dispersion length with the gap and C fixed for three inputs
 (`data/literature/STO/ys1969_marker_readings.csv`) at the nominal and at the read wave vectors. D = 2.1243 / 2.1296 /
 2.1128 A; the central xy fraction at 15 K, 9 kV/cm changes by less than 0.02 percentage points. The inherited
 coordinates stay central; the readings are graphical estimates without independent errors.
+
+**xz coupling consistency (`xz_coupling_consistency.csv`).** `scripts/xz_coupling_consistency.py` expresses the
+electrostrictive coupling c44 Q_eng of the direct polar term as a mode-coordinate coupling k_el = c44 Q_eng kappa/2,
+using the calibrated model's Omega^2 = kappa a1 (Zbar^2/V_c = kappa/2), and compares it with the lattice |k44| of the
+zero-field study that enters the pair term. The ratio is model internal; the polar-to-pair ratio scales as its square.
+The zero-field study's committed data contain no soft-mode effective charge, mass or Born charges, so the
+first-principles route is not evaluated.

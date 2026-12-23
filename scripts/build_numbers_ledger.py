@@ -557,8 +557,18 @@ def inputs():
         "mesh row whose eta equals the 300 K anchor (4.749411e-04 Pa s)", "paper 1")
 
 
+def xz_coupling():
+    """Electrostrictive versus lattice xz coupling (scripts/xz_coupling_consistency.py)."""
+    src, prod = "data/processed/xz_coupling_consistency.csv", "scripts/xz_coupling_consistency.py"
+    c = read("xz_coupling_consistency.csv").set_index("quantity").value
+    add("xzc_k44", float(c["k44_lattice"]) / 1e5, "1e5 cm^-2", "f2", src, "k44_lattice / 1e5", prod)
+    add("xzc_kel", float(c["k_el_electrostrictive"]) / 1e4, "1e4 cm^-2", "f1", src, "k_el_electrostrictive / 1e4", prod)
+    add("xzc_ratio", float(c["ratio_k_el_over_k44"]), "1", "f2", src, "ratio_k_el_over_k44", prod)
+    add("xzc_ratio_sq", float(c["ratio_squared"]), "1", "f2", src, "ratio_squared", prod)
+
+
 def main():
-    for part in (anchors, shares, calibration, revision, inputs, dispersion, xy_low_t, xz, tetragonal, cancellation, bound_and_polar,
+    for part in (anchors, shares, calibration, revision, inputs, xz_coupling, dispersion, xy_low_t, xz, tetragonal, cancellation, bound_and_polar,
                  symmetry, grid):
         part()
     frame = pd.DataFrame(rows)

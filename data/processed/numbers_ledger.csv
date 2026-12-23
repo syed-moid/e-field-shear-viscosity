@@ -193,6 +193,10 @@ coef_sheng_a12,4.85,as listed,4.85,f2,data/literature/transverse_coefficient.csv
 coef_sheng_a11,2.1,as listed,2.10,f2,data/literature/transverse_coefficient.csv,row 1; a11,data file
 extract_quantum_pt,0.001,pt,0.001,exact,scripts/extract_jacobsen_vector.py,coordinate quantum of the published file (three decimals); QUANTA steps allowed,scripts/extract_jacobsen_vector.py
 p1_mesh_outer,11,1,11,f0,data/paper1/table1_convergence_SrTiO3.csv,mesh row whose eta equals the 300 K anchor (4.749411e-04 Pa s),paper 1
+xzc_k44,1.095184852,1e5 cm^-2,1.10,f2,data/processed/xz_coupling_consistency.csv,k44_lattice / 1e5,scripts/xz_coupling_consistency.py
+xzc_kel,5.19865127,1e4 cm^-2,5.2,f1,data/processed/xz_coupling_consistency.csv,k_el_electrostrictive / 1e4,scripts/xz_coupling_consistency.py
+xzc_ratio,0.4746825398,1,0.47,f2,data/processed/xz_coupling_consistency.csv,ratio_k_el_over_k44,scripts/xz_coupling_consistency.py
+xzc_ratio_sq,0.2253235136,1,0.23,f2,data/processed/xz_coupling_consistency.csv,ratio_squared,scripts/xz_coupling_consistency.py
 C_jacobsen,20.7106,meV,20.7,f1,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; C_meV,scripts/fit_zero_field_dispersion.py
 D_jacobsen,2.73945,Angstrom,2.74,f2,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; D_A,scripts/fit_zero_field_dispersion.py
 D_jacobsen_err,0.128884,Angstrom,0.13,f2,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; D_err_A,scripts/fit_zero_field_dispersion.py

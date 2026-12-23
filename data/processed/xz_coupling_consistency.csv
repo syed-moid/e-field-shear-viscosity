@@ -1,0 +1,13 @@
+# xz_coupling_consistency.csv - produced by scripts/xz_coupling_consistency.py
+# Electrostrictive (c44 Q_eng) and lattice (|k44|) couplings of xz shear to the polar pair, compared in the
+# mode coordinate through the calibrated model's kappa (Zbar^2/V_c = kappa/2). Model-internal conversion; the
+# Born-charge route is not available from the zero-field study's committed data.
+quantity,value,unit,source,note
+k44_lattice,109518.4852,cm^-2,data/paper1/mode_table_SrTiO3_300K_v6.csv,rms of the two large projected eigenvalues of the 300 K Gamma triplet (scripts/field_sector_xy.py)
+c44,1.234986804e+11,Pa,data/paper1/sound_velocities.csv,rho v_TA[100]^2 (scripts/estimate_polar_xz.py)
+Q_eng,0.01914,m^4 C^-2,data/literature/electrostriction.csv,engineering-shear literature scenario
+kappa,4.398619861e-05,cm^-2 per SI unit of a1,data/processed/landau_qpe_calibration.csv,Omega^2 = kappa a1 of the calibrated model
+Zbar2_over_Vc,2.19930993e-05,cm^-2 per SI unit of a1,derived,kappa / 2 (single-mode mapping)
+k_el_electrostrictive,51986.5127,cm^-2,derived,c44 Q_eng kappa / 2
+ratio_k_el_over_k44,0.4746825398,1,derived,model-internal conversion
+ratio_squared,0.2253235136,1,derived,factor by which the polar-to-pair ratio scales
