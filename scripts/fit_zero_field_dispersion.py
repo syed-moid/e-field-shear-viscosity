@@ -1,7 +1,7 @@
 """Fit Eq. (2) of Jacobsen et al. (2024) to zero-field soft-TO dispersion data.
 
-1. Yamada and Shirane (1969) points at 4.5 K (their Figs. 2 and 3, p. 398; the copied table `omega_T.csv` lists them
-   as T_K = 4), SrTiO3 rows only, each direction separately, Delta fixed
+1. Inherited graphical dispersion estimates for SrTiO3, compared with Yamada and Shirane (1969), Figs. 2–3.
+   Retain the copied source temperatures and record the corrected 4.5 K label separately. Delta fixed
    to the q = 0 value of the same series, C and D free. These points (|q| <= 0.17 1/Angstrom) do not reach the region
    where the sine bends, so C and D are degenerate (only C*D is constrained). The script therefore also writes the
    linear-limit fit (D fixed at D_LINEAR, C free; C*D is the small-q slope) and a profile of the misfit at fixed D
@@ -12,7 +12,7 @@
 
 The Yamada-Shirane points carry no recorded uncertainty, so errors come from the residual scatter (unweighted fit).
 D is in angstrom under the unit assumption of efshear.dispersion. The Yamada-Shirane D is measured on a different
-sample at 4 K, not at the 2 K of Jacobsen et al.; state this wherever it is used.
+sample at 4.5 K, compared with 2 K for Jacobsen et al.
 
 Output: data/processed/zero_field_dispersion_fits.csv
 """
@@ -38,7 +38,7 @@ HEADER = (
     "# hbar omega = Delta/2 + sqrt((Delta/2)^2 + C^2 sin^2(D |q|)); |q| in 1/Angstrom, D in Angstrom (unit assumption,\n"
     "# not stated in the paper); energies in meV; C_D_meV_A = C*D = small-q slope hbar v for Delta -> 0.\n"
     "# Yamada-Shirane rows: Y. Yamada and G. Shirane, J. Phys. Soc. Jpn. 26, 396 (1969), 4.5 K (listed as 4 in the\n"
-    "# copied table), different sample from\n"
+    "# copied table). Inherited curve readings, not exact coordinates of published symbols. Different sample from\n"
     "# Jacobsen et al. (2 K). Unweighted fits; errors from residual scatter with dof degrees of freedom.\n"
     "# Produced by scripts/fit_zero_field_dispersion.py.\n"
 )
@@ -73,9 +73,29 @@ def _zero(frame):
     return np.isclose(frame[column].astype(float), 0.0)
 
 
+def dispersion_inputs():
+    """Preserve the checksummed import and normalise only the eight SrTiO3 dispersion rows."""
+    source = pd.read_csv(YS)
+    directions = ["q_100_e_010", "q_110_e_1-10"]
+    ys = source.loc[(source.material == "SrTiO3") & source.condition_direction.isin(directions)].copy()
+    counts = ys.groupby("condition_direction").size().to_dict()
+    if counts != dict.fromkeys(directions, 4) or not ys.T_K.isin([4.0, 4.5]).all():
+        raise ValueError("Check the dispersion series and temperatures against Yamada & Shirane, p. 398")
+    if ys.duplicated(["condition_direction", "q_inv_angstrom"]).any():
+        raise ValueError("Duplicate dispersion coordinates")
+    ys.insert(3, "T_K_source", ys.T_K)
+    ys["T_K"] = 4.5
+    ys["temperature_source"] = "Yamada and Shirane (1969), p. 398, Figs. 2 and 3"
+    ys["energy_source"] = "Inherited graphical estimate, not a verified symbol coordinate"
+    # A zero placeholder in the imported table indicates no recorded dispersion uncertainty.
+    ys["omega_uncertainty_meV"] = ys.omega_uncertainty_meV.replace(0.0, np.nan)
+    return ys
+
+
 def main():
-    ys = pd.read_csv(YS)
-    ys = ys[(ys["material"] == "SrTiO3") & (ys["T_K"] == 4)]
+    ys = dispersion_inputs()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    ys.to_csv(OUT.with_name("ys_dispersion_4p5K.csv"), index=False)
     rows = []
     jac_c = _data_rows(JAC / "fig5b_C_vs_field.csv")
     jac_c0 = jac_c[_zero(jac_c)] if len(jac_c) else jac_c

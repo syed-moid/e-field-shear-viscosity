@@ -2,7 +2,7 @@
 # hbar omega = Delta/2 + sqrt((Delta/2)^2 + C^2 sin^2(D |q|)); |q| in 1/Angstrom, D in Angstrom (unit assumption,
 # not stated in the paper); energies in meV; C_D_meV_A = C*D = small-q slope hbar v for Delta -> 0.
 # Yamada-Shirane rows: Y. Yamada and G. Shirane, J. Phys. Soc. Jpn. 26, 396 (1969), 4.5 K (listed as 4 in the
-# copied table), different sample from
+# copied table). Inherited curve readings, not exact coordinates of published symbols. Different sample from
 # Jacobsen et al. (2 K). Unweighted fits; errors from residual scatter with dof degrees of freedom.
 # Produced by scripts/fit_zero_field_dispersion.py.
 source,direction,fit,fixed,n_points,dof,delta_meV,delta_err_meV,C_meV,C_err_meV,D_A,D_err_A,C_D_meV_A,C_D_err_meV_A,corr_C_D,rms_residual_meV

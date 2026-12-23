@@ -1,0 +1,9 @@
+material,condition_direction,q_inv_angstrom,T_K_source,T_K,omega_meV,omega_uncertainty_meV,temperature_source,energy_source
+SrTiO3,q_110_e_1-10,0.0,4.0,4.5,1.9,,"Yamada and Shirane (1969), p. 398, Figs. 2 and 3","Inherited graphical estimate, not a verified symbol coordinate"
+SrTiO3,q_110_e_1-10,0.05,4.0,4.5,3.8,,"Yamada and Shirane (1969), p. 398, Figs. 2 and 3","Inherited graphical estimate, not a verified symbol coordinate"
+SrTiO3,q_110_e_1-10,0.1,4.0,4.5,7.0,,"Yamada and Shirane (1969), p. 398, Figs. 2 and 3","Inherited graphical estimate, not a verified symbol coordinate"
+SrTiO3,q_110_e_1-10,0.15,4.0,4.5,10.8,,"Yamada and Shirane (1969), p. 398, Figs. 2 and 3","Inherited graphical estimate, not a verified symbol coordinate"
+SrTiO3,q_100_e_010,0.0,4.0,4.5,1.9,,"Yamada and Shirane (1969), p. 398, Figs. 2 and 3","Inherited graphical estimate, not a verified symbol coordinate"
+SrTiO3,q_100_e_010,0.05,4.0,4.5,3.0,,"Yamada and Shirane (1969), p. 398, Figs. 2 and 3","Inherited graphical estimate, not a verified symbol coordinate"
+SrTiO3,q_100_e_010,0.1,4.0,4.5,5.3,,"Yamada and Shirane (1969), p. 398, Figs. 2 and 3","Inherited graphical estimate, not a verified symbol coordinate"
+SrTiO3,q_100_e_010,0.17,4.0,4.5,8.5,,"Yamada and Shirane (1969), p. 398, Figs. 2 and 3","Inherited graphical estimate, not a verified symbol coordinate"
