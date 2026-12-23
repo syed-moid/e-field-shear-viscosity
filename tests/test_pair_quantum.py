@@ -21,7 +21,7 @@ CASES = [(10.0, 10.0, 1.0, 1.0), (12.0, 18.0, 0.6, 0.5), (30.0, 31.0, 3.0, 2.4),
 def test_classical_limit_equals_pair_integral(w1, w2, g1, g2):
     a, b, g, h = w1 * C, w2 * C, g1 * C, g2 * C
     J = pair_quantum(a, b, g, h, 15.0, classical=True)[0]
-    assert J == pytest.approx(pair_integral(a, b, g / 2, h / 2) / (a * a * b * b), rel=1e-12)
+    assert J == pytest.approx(pair_integral(a, b, g / 2, h / 2) / (a * a * b * b), rel=1e-12, abs=0.0)
 
 
 @pytest.mark.parametrize("T", [2.0, 15.0, 300.0])
@@ -29,14 +29,14 @@ def test_classical_limit_equals_pair_integral(w1, w2, g1, g2):
 def test_folded_form_equals_two_sided_product_and_is_even(w1, w2, g1, g2, T):
     a, b, g, h = w1 * C, w2 * C, g1 * C, g2 * C
     two, asym = pair_two_sided(a, b, g, h, T)
-    assert pair_quantum(a, b, g, h, T)[0] == pytest.approx(two, rel=1e-9)
+    assert pair_quantum(a, b, g, h, T)[0] == pytest.approx(two, rel=1e-9, abs=0.0)
     assert asym < 1e-12  # S1(nu) S2(-nu) is even in nu before folding
 
 
 @pytest.mark.parametrize("T", [2.0, 15.0, 300.0])
 def test_degenerate_pair_equals_two_diagonalised_modes(T):
     w, g = 10.5 * C, 0.98 * C
-    assert pair_quantum(w, w, g, g, T)[0] == pytest.approx(2 * diag_quantum(w, g, T), rel=1e-9)
+    assert pair_quantum(w, w, g, g, T)[0] == pytest.approx(2 * diag_quantum(w, g, T), rel=1e-9, abs=0.0)
 
 
 def test_quantum_weight_lowers_the_integral_and_tends_to_classical():
@@ -44,7 +44,7 @@ def test_quantum_weight_lowers_the_integral_and_tends_to_classical():
     cl = pair_quantum(a, b, g, g, 1.0, classical=True)[0]
     vals = [pair_quantum(a, b, g, g, T)[0] for T in (2.0, 15.0, 300.0, 3000.0)]
     assert all(v < cl for v in vals) and vals == sorted(vals)
-    assert vals[-1] == pytest.approx(cl, rel=1e-4)
+    assert vals[-1] == pytest.approx(cl, rel=1e-4, abs=0.0)
 
 
 def test_vectorised_matches_scalar():
@@ -52,7 +52,7 @@ def test_vectorised_matches_scalar():
     w2 = np.array([11.0, 25.0, 35.0]) * C
     J = pair_quantum(w1, w2, 0.7 * C, 0.9 * C, 20.0)
     for i in range(3):
-        assert J[i] == pytest.approx(pair_quantum(w1[i], w2[i], 0.7 * C, 0.9 * C, 20.0)[0], rel=1e-14)
+        assert J[i] == pytest.approx(pair_quantum(w1[i], w2[i], 0.7 * C, 0.9 * C, 20.0)[0], rel=1e-14, abs=0.0)
 
 
 def test_sector_classical_limit_and_degenerate_continuity():
@@ -61,7 +61,7 @@ def test_sector_classical_limit_and_degenerate_continuity():
     k, qc = 3.9e24, 1.47e9
     cl = sector_eta_pair(a, b, k, 15.0, q_cut=qc).eta
     gcl = sector_eta_pair(a, b, k, 15.0, q_cut=qc, model="gauss_classical").eta
-    assert gcl == pytest.approx(cl, rel=1e-10)
+    assert gcl == pytest.approx(cl, rel=1e-10, abs=0.0)
     assert sector_eta_gauss(a, b, k, 15.0, q_cut=qc).eta < cl
 
 
@@ -75,4 +75,4 @@ def test_script_xz_equals_xy_at_zero_field_in_gauss_model():
     for T in (15.0, 30.0):
         g, d0 = xz.xy.gamma_cm1(T), xz.q.omega_cm1(T)
         assert xz.eta_xz(d0, d0, v, g, k, T, 1.0, "gauss") == pytest.approx(
-            xz.eta_xy(d0, v, g, k, T, 1.0, True, "gauss"), rel=1e-12)
+            xz.eta_xy(d0, v, g, k, T, 1.0, True, "gauss"), rel=1e-12, abs=0.0)

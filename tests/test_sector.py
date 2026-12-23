@@ -28,7 +28,7 @@ def _narrow(delta=NARROW["delta"], v=NARROW["v"], gamma=NARROW["gamma"], T=NARRO
 def test_narrow_line_absolute():
     p = NARROW
     expected = K_B * p["T"] * p["L"] ** 2 / (64 * pi * p["gamma"] * p["v"] ** 3 * p["delta"])
-    assert _narrow() == pytest.approx(expected, rel=0.01)
+    assert _narrow() == pytest.approx(expected, rel=0.01, abs=0.0)
 
 
 @pytest.mark.parametrize("name, expected", [("delta", -1), ("v", -3), ("gamma", -1), ("L", 2), ("T", 1)])
@@ -49,7 +49,7 @@ def _friction(delta=FRICTION["delta"], v=FRICTION["v"], gamma=FRICTION["gamma"],
 def test_friction_dominated_absolute():
     p = FRICTION
     expected = K_B * p["T"] * p["L"] ** 2 * p["gamma"] / (64 * pi * p["v"] ** 3 * p["delta"] ** 3)
-    assert _friction() == pytest.approx(expected, rel=0.01)
+    assert _friction() == pytest.approx(expected, rel=0.01, abs=0.0)
 
 
 @pytest.mark.parametrize("name, expected", [("delta", -3), ("v", -3), ("gamma", 1), ("L", 2), ("T", 1)])
@@ -67,7 +67,7 @@ def test_quantum_weight_flat_branch():
     classical = sector_eta(branch, L0, T, "stress", q_cut=q_cut, classical=True).eta
     x = HBAR * delta / (K_B * T)
     assert x > 10
-    assert quantum / classical == pytest.approx(thermal(x), rel=1e-5)
+    assert quantum / classical == pytest.approx(thermal(x), rel=1e-5, abs=0.0)
 
 
 def test_quantum_weight_dispersive_branch_is_below_gap_factor():
@@ -84,16 +84,16 @@ def test_degeneracy_counts_once():
     single = sector_eta([Branch(1.7e13, 5e3, 2e12, 1)], L0, 300, "stress", q_cut=1.6e9)
     double = sector_eta([Branch(1.7e13, 5e3, 2e12, 2)], L0, 300, "stress", q_cut=1.6e9)
     split = sector_eta([Branch(1.7e13, 5e3, 2e12, 1), Branch(1.7e13, 5e3, 2e12, 1)], L0, 300, "stress", q_cut=1.6e9)
-    assert double.eta == pytest.approx(2 * single.eta, rel=1e-14)
-    assert split.eta == pytest.approx(double.eta, rel=1e-14)
+    assert double.eta == pytest.approx(2 * single.eta, rel=1e-14, abs=0.0)
+    assert split.eta == pytest.approx(double.eta, rel=1e-14, abs=0.0)
 
 
 def test_per_branch_couplings_and_convergence():
     branches = [Branch(1.7e13, 5e3, 2e12, 2, "a"), Branch(2.0e13, 4e3, 1e12, 1, "b")]
     result = sector_eta(branches, [L0, 2 * L0], 300, "occupation", q_cut=1.6e9)
-    assert result.eta == pytest.approx(sum(result.by_branch), rel=1e-14)
+    assert result.eta == pytest.approx(sum(result.by_branch), rel=1e-14, abs=0.0)
     alone = sector_eta(branches[1:], 2 * L0, 300, "occupation", q_cut=1.6e9).eta
-    assert result.by_branch[1] == pytest.approx(alone, rel=1e-10)
+    assert result.by_branch[1] == pytest.approx(alone, rel=1e-10, abs=0.0)
     assert result.rel_change < 1e-10
 
 
