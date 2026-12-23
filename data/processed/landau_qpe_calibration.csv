@@ -52,6 +52,12 @@ a11_A2u_tied_scale_SI,4.44158e+09,2.8429e+08,J m^5 C^-4,control: intercept tied 
 chi2_A2u_tied_scale,14.4469,,1,5 nominal degrees of freedom
 a11_TASP_both_free_SI,2.24723e+09,,J m^5 C^-4,"TASP alone, intercept and a11 both free: intercept 1.4320 meV, chi^2 1.5370"
 a11_EIGER_both_free_SI,8.5319e+08,,J m^5 C^-4,"EIGER alone, intercept and a11 both free: intercept 1.6791 meV, chi^2 1.5159"
+TASP_both_free_delta0_meV,1.43197,,meV,"TASP alone, both free: intercept"
+EIGER_both_free_delta0_meV,1.67906,,meV,"EIGER alone, both free: intercept"
+chi2_both_free_total,3.05292,,1,"sum over the two instruments, each with intercept and a11 free; 2 degrees of freedom"
+chi2_shared_two_intercepts,3.26973,,1,one a11 and an intercept per instrument; 3 degrees of freedom
+shared_two_intercepts_delta0_TASP_meV,1.49334,,meV,same fit; TASP intercept
+shared_two_intercepts_delta0_EIGER_meV,1.46691,,meV,same fit; EIGER intercept
 a11_shared_two_intercepts_SI,1.78496e+09,,J m^5 C^-4,"one a11, an intercept per instrument (TASP 1.4933, EIGER 1.4669 meV); chi^2 3.2697 for 3 degrees of freedom"
 a11_Bai,1.7e+09,,J m^5 C^-4,"Bai et al. (2015), comparison"
 a12_SI,1.45832e+09,1.33315e+09,J m^5 C^-4,a11 x 1.37/1.70 (Bai ratio)

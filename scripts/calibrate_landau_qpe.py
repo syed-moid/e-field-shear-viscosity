@@ -198,6 +198,14 @@ def main():
         ("a11_EIGER_both_free_SI", free_each["EIGER"][1], np.nan, "J m^5 C^-4",
          f"EIGER alone, intercept and a11 both free: intercept {free_each['EIGER'][0]:.4f} meV, chi^2 "
          f"{free_each['EIGER'][2]:.4f}"),
+        ("TASP_both_free_delta0_meV", free_each["TASP"][0], np.nan, "meV", "TASP alone, both free: intercept"),
+        ("EIGER_both_free_delta0_meV", free_each["EIGER"][0], np.nan, "meV", "EIGER alone, both free: intercept"),
+        ("chi2_both_free_total", free_each["TASP"][2] + free_each["EIGER"][2], np.nan, "1",
+         "sum over the two instruments, each with intercept and a11 free; 2 degrees of freedom"),
+        ("chi2_shared_two_intercepts", float(shared.fun @ shared.fun), np.nan, "1",
+         f"one a11 and an intercept per instrument; {len(f_all) - 3} degrees of freedom"),
+        ("shared_two_intercepts_delta0_TASP_meV", float(shared.x[0]), np.nan, "meV", "same fit; TASP intercept"),
+        ("shared_two_intercepts_delta0_EIGER_meV", float(shared.x[1]), np.nan, "meV", "same fit; EIGER intercept"),
         ("a11_shared_two_intercepts_SI", float(shared.x[2]) * 1e9, np.nan, "J m^5 C^-4",
          f"one a11, an intercept per instrument (TASP {shared.x[0]:.4f}, EIGER {shared.x[1]:.4f} meV); chi^2 "
          f"{float(shared.fun @ shared.fun):.4f} for {len(f_all) - 3} degrees of freedom"),

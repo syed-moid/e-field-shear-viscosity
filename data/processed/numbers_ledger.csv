@@ -45,6 +45,140 @@ ys_ratio_min_ge60K,0.925259,1,0.93,f2,data/processed/landau_qpe_checks.csv,Yamad
 ys_ratio_max_ge60K,1.04549,1,1.05,f2,data/processed/landau_qpe_checks.csv,Yamada-Shirane rows (T_K >= 60); max model_over_measured,scripts/calibrate_landau_qpe.py
 ys_ratio_min_le24K,0.701053,1,0.70,f2,data/processed/landau_qpe_checks.csv,Yamada-Shirane rows (T_K <= 24); min model_over_measured,scripts/calibrate_landau_qpe.py
 ys_ratio_max_le24K,0.797632,1,0.80,f2,data/processed/landau_qpe_checks.csv,Yamada-Shirane rows (T_K <= 24); max model_over_measured,scripts/calibrate_landau_qpe.py
+b_over_a3,1.00162e-10,10^-10 SI,1.002,f3,data/processed/landau_qpe_calibration.csv,b_over_a3_SI; value,scripts/calibrate_landau_qpe.py
+model_gap_2K,1.332,meV,1.332,f3,data/processed/landau_qpe_calibration.csv,model_gap_2K_meV; value,scripts/calibrate_landau_qpe.py
+model_gap_2K_A2u,2.27405,meV,2.274,f3,data/processed/landau_qpe_calibration.csv,model_gap_2K_A2u_meV; value,scripts/calibrate_landau_qpe.py
+a11_tied,3244600000,10^9 J m^5 C^-4,3.245,f3,data/processed/landau_qpe_calibration.csv,a11_tied_scale_SI; value,scripts/calibrate_landau_qpe.py
+chi2_tied,4.14117,1,4.14,f2,data/processed/landau_qpe_calibration.csv,chi2_tied_scale; value,scripts/calibrate_landau_qpe.py
+a11_A2u_free,4.48074e+10,10^9 J m^5 C^-4,44.8,f1,data/processed/landau_qpe_calibration.csv,a11_A2u_free_scale_SI; value,scripts/calibrate_landau_qpe.py
+a11_A2u_tied,4441580000,10^9 J m^5 C^-4,4.442,f3,data/processed/landau_qpe_calibration.csv,a11_A2u_tied_scale_SI; value,scripts/calibrate_landau_qpe.py
+chi2_A2u_tied,14.4469,1,14.45,f2,data/processed/landau_qpe_calibration.csv,chi2_A2u_tied_scale; value,scripts/calibrate_landau_qpe.py
+a11_A2u_over_Eu_free,24.76094164,1,24.8,f1,data/processed/landau_qpe_calibration.csv,a11_A2u_free_scale_SI / a11_SI,scripts/calibrate_landau_qpe.py
+dof_tied,5,1,5,f0,data/processed/landau_qpe_calibration.csv,chi2_tied_scale note (5 nominal degrees of freedom),scripts/calibrate_landau_qpe.py
+a11_TASP_both_free,2247230000,10^9 J m^5 C^-4,2.25,f2,data/processed/landau_qpe_calibration.csv,a11_TASP_both_free_SI; value,scripts/calibrate_landau_qpe.py
+a11_EIGER_both_free,853190000,10^9 J m^5 C^-4,0.85,f2,data/processed/landau_qpe_calibration.csv,a11_EIGER_both_free_SI; value,scripts/calibrate_landau_qpe.py
+delta0_TASP_both_free,1.43197,meV,1.432,f3,data/processed/landau_qpe_calibration.csv,TASP_both_free_delta0_meV; value,scripts/calibrate_landau_qpe.py
+delta0_EIGER_both_free,1.67906,meV,1.679,f3,data/processed/landau_qpe_calibration.csv,EIGER_both_free_delta0_meV; value,scripts/calibrate_landau_qpe.py
+a11_shared_two,1784960000,10^9 J m^5 C^-4,1.78,f2,data/processed/landau_qpe_calibration.csv,a11_shared_two_intercepts_SI; value,scripts/calibrate_landau_qpe.py
+chi2_shared_two,3.26973,1,3.27,f2,data/processed/landau_qpe_calibration.csv,chi2_shared_two_intercepts; value,scripts/calibrate_landau_qpe.py
+dof_shared_two,3,1,3,f0,data/processed/landau_qpe_calibration.csv,chi2_shared_two_intercepts note (3 degrees of freedom),scripts/calibrate_landau_qpe.py
+delta0_TASP_shared_two,1.49334,meV,1.493,f3,data/processed/landau_qpe_calibration.csv,shared_two_intercepts_delta0_TASP_meV; value,scripts/calibrate_landau_qpe.py
+delta0_EIGER_shared_two,1.46691,meV,1.467,f3,data/processed/landau_qpe_calibration.csv,shared_two_intercepts_delta0_EIGER_meV; value,scripts/calibrate_landau_qpe.py
+gv_central_15K_3p4,-0.31028282,%,−31,pct0,data/processed/gap_sensitivity.csv,"central, 15 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_central_15K_9,-0.53001952,%,−53,pct0,data/processed/gap_sensitivity.csv,"central, 15 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_central_20K_3p4,-0.24985466,%,−25,pct0,data/processed/gap_sensitivity.csv,"central, 20 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_central_20K_9,-0.45403604,%,−45,pct0,data/processed/gap_sensitivity.csv,"central, 20 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_central_24K_3p4,-0.19583753,%,−20,pct0,data/processed/gap_sensitivity.csv,"central, 24 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_central_24K_9,-0.3873583,%,−39,pct0,data/processed/gap_sensitivity.csv,"central, 24 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_central_gap15,1.3510565,meV,1.35,f2,data/processed/gap_sensitivity.csv,"central, 15 K; gap0_meV",scripts/gap_sensitivity.py
+gv_central_a11,1809598500,10^9 J m^5 C^-4,1.81,f2,data/processed/gap_sensitivity.csv,"central, 15 K; a11_SI",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_quartic_15K_3p4,-0.14487571,%,−14,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_quartic, 15 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_quartic_15K_9,-0.34887083,%,−35,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_quartic, 15 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_quartic_20K_3p4,-0.1477636,%,−15,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_quartic, 20 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_quartic_20K_9,-0.33701126,%,−34,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_quartic, 20 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_quartic_24K_3p4,-0.084902852,%,−8,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_quartic, 24 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_quartic_24K_9,-0.23912193,%,−24,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_quartic, 24 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_quartic_gap15,1.9,meV,1.90,f2,data/processed/gap_sensitivity.csv,"ys_gap_fixed_quartic, 15 K; gap0_meV",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_quartic_a11,1809598500,10^9 J m^5 C^-4,1.81,f2,data/processed/gap_sensitivity.csv,"ys_gap_fixed_quartic, 15 K; a11_SI",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_shape_15K_3p4,-0.36086837,%,−36,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_shape, 15 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_shape_15K_9,-0.60108016,%,−60,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_shape, 15 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_shape_20K_3p4,-0.27344212,%,−27,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_shape, 20 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_shape_20K_9,-0.49153489,%,−49,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_shape, 20 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_shape_24K_3p4,-0.22022906,%,−22,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_shape, 24 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_shape_24K_9,-0.4304401,%,−43,pct0,data/processed/gap_sensitivity.csv,"ys_gap_fixed_shape, 24 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_shape_gap15,1.9,meV,1.90,f2,data/processed/gap_sensitivity.csv,"ys_gap_fixed_shape, 15 K; gap0_meV",scripts/gap_sensitivity.py
+gv_ys_gap_fixed_shape_a11,1.3997899e+10,10^9 J m^5 C^-4,14.00,f2,data/processed/gap_sensitivity.csv,"ys_gap_fixed_shape, 15 K; a11_SI",scripts/gap_sensitivity.py
+gv_ys_recalibrated_15K_3p4,-0.36406015,%,−36,pct0,data/processed/gap_sensitivity.csv,"ys_recalibrated, 15 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_recalibrated_15K_9,-0.60325647,%,−60,pct0,data/processed/gap_sensitivity.csv,"ys_recalibrated, 15 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_recalibrated_20K_3p4,-0.30699908,%,−31,pct0,data/processed/gap_sensitivity.csv,"ys_recalibrated, 20 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_recalibrated_20K_9,-0.53135718,%,−53,pct0,data/processed/gap_sensitivity.csv,"ys_recalibrated, 20 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_recalibrated_24K_3p4,-0.26375416,%,−26,pct0,data/processed/gap_sensitivity.csv,"ys_recalibrated, 24 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_recalibrated_24K_9,-0.47873378,%,−48,pct0,data/processed/gap_sensitivity.csv,"ys_recalibrated, 24 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_ys_recalibrated_gap15,1.8726487,meV,1.87,f2,data/processed/gap_sensitivity.csv,"ys_recalibrated, 15 K; gap0_meV",scripts/gap_sensitivity.py
+gv_ys_recalibrated_a11,1.3778536e+10,10^9 J m^5 C^-4,13.78,f2,data/processed/gap_sensitivity.csv,"ys_recalibrated, 15 K; a11_SI",scripts/gap_sensitivity.py
+gv_tied_scale_15K_3p4,-0.37483822,%,−37,pct0,data/processed/gap_sensitivity.csv,"tied_scale, 15 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_tied_scale_15K_9,-0.59454446,%,−59,pct0,data/processed/gap_sensitivity.csv,"tied_scale, 15 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_tied_scale_20K_3p4,-0.30815195,%,−31,pct0,data/processed/gap_sensitivity.csv,"tied_scale, 20 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_tied_scale_20K_9,-0.51721688,%,−52,pct0,data/processed/gap_sensitivity.csv,"tied_scale, 20 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_tied_scale_24K_3p4,-0.24878817,%,−25,pct0,data/processed/gap_sensitivity.csv,"tied_scale, 24 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_tied_scale_24K_9,-0.44976231,%,−45,pct0,data/processed/gap_sensitivity.csv,"tied_scale, 24 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_tied_scale_gap15,1.3510565,meV,1.35,f2,data/processed/gap_sensitivity.csv,"tied_scale, 15 K; gap0_meV",scripts/gap_sensitivity.py
+gv_tied_scale_a11,3244601900,10^9 J m^5 C^-4,3.24,f2,data/processed/gap_sensitivity.csv,"tied_scale, 15 K; a11_SI",scripts/gap_sensitivity.py
+gv_no_neutron_anchor_15K_3p4,-0.3067814,%,−31,pct0,data/processed/gap_sensitivity.csv,"no_neutron_anchor, 15 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_no_neutron_anchor_15K_9,-0.52544148,%,−53,pct0,data/processed/gap_sensitivity.csv,"no_neutron_anchor, 15 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_no_neutron_anchor_20K_3p4,-0.24430001,%,−24,pct0,data/processed/gap_sensitivity.csv,"no_neutron_anchor, 20 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_no_neutron_anchor_20K_9,-0.44720952,%,−45,pct0,data/processed/gap_sensitivity.csv,"no_neutron_anchor, 20 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_no_neutron_anchor_24K_3p4,-0.18860258,%,−19,pct0,data/processed/gap_sensitivity.csv,"no_neutron_anchor, 24 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_no_neutron_anchor_24K_9,-0.37812568,%,−38,pct0,data/processed/gap_sensitivity.csv,"no_neutron_anchor, 24 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_no_neutron_anchor_gap15,1.327884,meV,1.33,f2,data/processed/gap_sensitivity.csv,"no_neutron_anchor, 15 K; gap0_meV",scripts/gap_sensitivity.py
+gv_no_neutron_anchor_a11,1621578600,10^9 J m^5 C^-4,1.62,f2,data/processed/gap_sensitivity.csv,"no_neutron_anchor, 15 K; a11_SI",scripts/gap_sensitivity.py
+gv_higher_zero_15K_3p4,-0.32413,%,−32,pct0,data/processed/gap_sensitivity.csv,"higher_zero, 15 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_higher_zero_15K_9,-0.54836673,%,−55,pct0,data/processed/gap_sensitivity.csv,"higher_zero, 15 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_higher_zero_20K_3p4,-0.27057916,%,−27,pct0,data/processed/gap_sensitivity.csv,"higher_zero, 20 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_higher_zero_20K_9,-0.47965131,%,−48,pct0,data/processed/gap_sensitivity.csv,"higher_zero, 20 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_higher_zero_24K_3p4,-0.22363293,%,−22,pct0,data/processed/gap_sensitivity.csv,"higher_zero, 24 K, 3.4 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_higher_zero_24K_9,-0.42221937,%,−42,pct0,data/processed/gap_sensitivity.csv,"higher_zero, 24 K, 9.0 kV/cm, landau, occupation, Jacobsen; delta_eta_rel",scripts/gap_sensitivity.py
+gv_higher_zero_gap15,1.4546765,meV,1.45,f2,data/processed/gap_sensitivity.csv,"higher_zero, 15 K; gap0_meV",scripts/gap_sensitivity.py
+gv_higher_zero_a11,2856496400,10^9 J m^5 C^-4,2.86,f2,data/processed/gap_sensitivity.csv,"higher_zero, 15 K; a11_SI",scripts/gap_sensitivity.py
+gv_range_lo,-0.34887083,%,−35,pct0,data/processed/gap_sensitivity.csv,"the three gap variants, 15 K, 9 kV/cm; max",scripts/gap_sensitivity.py
+gv_range_hi,-0.60325647,%,−60,pct0,data/processed/gap_sensitivity.csv,"the three gap variants, 15 K, 9 kV/cm; min",scripts/gap_sensitivity.py
+gv_quartic_ell,1.2392714,1,1.24,f2,data/processed/gap_sensitivity.csv,"ys_gap_fixed_quartic, 15 K, 9; ell_cancel",scripts/gap_sensitivity.py
+a12s_15K_9,-0.799837,%,−80,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen, landau, 15 K, 9 kV/cm; delta_eta_rel_a12_sheng",scripts/field_sector_xy.py
+a12s_15K_9_stress,-0.800217,%,−80.02,pct2,data/processed/field_sector_xy.csv,"stress, Jacobsen, landau, 15 K, 9 kV/cm; delta_eta_rel_a12_sheng",scripts/field_sector_xy.py
+a12s_20K_9,-0.727257,%,−73,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen, landau, 20 K, 9 kV/cm; delta_eta_rel_a12_sheng",scripts/field_sector_xy.py
+a12s_20K_9_stress,-0.727815,%,−72.78,pct2,data/processed/field_sector_xy.csv,"stress, Jacobsen, landau, 20 K, 9 kV/cm; delta_eta_rel_a12_sheng",scripts/field_sector_xy.py
+a12s_25K_9,-0.641782,%,−64,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen, landau, 25 K, 9 kV/cm; delta_eta_rel_a12_sheng",scripts/field_sector_xy.py
+a12s_25K_9_stress,-0.642453,%,−64.25,pct2,data/processed/field_sector_xy.csv,"stress, Jacobsen, landau, 25 K, 9 kV/cm; delta_eta_rel_a12_sheng",scripts/field_sector_xy.py
+a12s_30K_9,-0.541849,%,−54,pct0,data/processed/field_sector_xy.csv,"occupation, Jacobsen, landau, 30 K, 9 kV/cm; delta_eta_rel_a12_sheng",scripts/field_sector_xy.py
+a12s_30K_9_stress,-0.542533,%,−54.25,pct2,data/processed/field_sector_xy.csv,"stress, Jacobsen, landau, 30 K, 9 kV/cm; delta_eta_rel_a12_sheng",scripts/field_sector_xy.py
+incr_ratio_bai,0.1343136667,1,0.1343,f4,data/literature/transverse_coefficient.csv,a12 = 1.37; ratio_a12_over_a11 / 6,data file
+incr_ratio_sheng,0.3849206667,1,0.3849,f4,data/literature/transverse_coefficient.csv,a12 = 4.85; ratio_a12_over_a11 / 6,data file
+cvd_D_minus,2.610566,A,2.611,f3,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D - 1 sigma; D_A",scripts/cutoff_vs_D.py
+cvd_SD_minus,0.056787644,%,5.68,pct2,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D - 1 sigma; worst_S_D",scripts/cutoff_vs_D.py
+cvd_SR_minus,0.051809139,%,5.18,pct2,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D - 1 sigma; worst_S_R",scripts/cutoff_vs_D.py
+cvd_SB_minus,0.088589413,%,8.86,pct2,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D - 1 sigma; worst_S_B",scripts/cutoff_vs_D.py
+cvd_R9_minus,-0.286083,%,−28.61,pct2,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D - 1 sigma; R_central_9kV_occupation",scripts/cutoff_vs_D.py
+cvd_D_nom,2.73945,A,2.739,f3,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D (nominal); D_A",scripts/cutoff_vs_D.py
+cvd_SD_nom,0.049872232,%,4.987,pct3,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D (nominal); worst_S_D",scripts/cutoff_vs_D.py
+cvd_SR_nom,0.046666337,%,4.667,pct3,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D (nominal); worst_S_R",scripts/cutoff_vs_D.py
+cvd_SB_nom,0.078527212,%,7.853,pct3,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D (nominal); worst_S_B",scripts/cutoff_vs_D.py
+cvd_R9_nom,-0.28437609,%,−28.44,pct2,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D (nominal); R_central_9kV_occupation",scripts/cutoff_vs_D.py
+cvd_D_plus,2.868334,A,2.868,f3,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D + 1 sigma; D_A",scripts/cutoff_vs_D.py
+cvd_SD_plus,0.043942984,%,4.39,pct2,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D + 1 sigma; worst_S_D",scripts/cutoff_vs_D.py
+cvd_SR_plus,0.042077375,%,4.21,pct2,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D + 1 sigma; worst_S_R",scripts/cutoff_vs_D.py
+cvd_SB_plus,0.069797762,%,6.98,pct2,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D + 1 sigma; worst_S_B",scripts/cutoff_vs_D.py
+cvd_R9_plus,-0.2828831,%,−28.29,pct2,data/processed/cutoff_vs_D.csv,"30 K, Jacobsen D + 1 sigma; R_central_9kV_occupation",scripts/cutoff_vs_D.py
+cvd_SD_central,0.032849157,%,3.285,pct3,data/processed/cutoff_vs_D.csv,"30 K, nominal; worst_S_D_central_case",scripts/cutoff_vs_D.py
+cvd_D_cross,2.7368783,A,2.737,f3,data/processed/cutoff_vs_D.csv,30 K; D_cross_A,scripts/cutoff_vs_D.py
+cvd_D_cross_gap,0.0025717,A,0.003,f3,data/processed/cutoff_vs_D.csv,30 K; nominal D_A - D_cross_A,scripts/cutoff_vs_D.py
+yscmp_24p0_model,1.56792897,meV,1.568,f3,data/processed/landau_qpe_checks.csv,"Yamada-Shirane 1969, T 24.0; model (cm^-1) x meV per cm^-1",scripts/calibrate_landau_qpe.py
+yscmp_24p0_meas,2.099994759,meV,2.1,f1,data/processed/landau_qpe_checks.csv,same; measured,scripts/calibrate_landau_qpe.py
+yscmp_24p0_err,0.2000001503,meV,0.2,f1,data/processed/landau_qpe_checks.csv,same; measured_err,scripts/calibrate_landau_qpe.py
+yscmp_24p0_z,-2.66037,1,−2.66,f2,data/processed/landau_qpe_checks.csv,same; deviation_in_sigma,scripts/calibrate_landau_qpe.py
+yscmp_20p0_model,1.435737018,meV,1.436,f3,data/processed/landau_qpe_checks.csv,"Yamada-Shirane 1969, T 20.0; model (cm^-1) x meV per cm^-1",scripts/calibrate_landau_qpe.py
+yscmp_20p0_meas,1.800002593,meV,1.8,f1,data/processed/landau_qpe_checks.csv,same; measured,scripts/calibrate_landau_qpe.py
+yscmp_20p0_err,0.2999996056,meV,0.3,f1,data/processed/landau_qpe_checks.csv,same; measured_err,scripts/calibrate_landau_qpe.py
+yscmp_20p0_z,-1.21421,1,−1.21,f2,data/processed/landau_qpe_checks.csv,same; deviation_in_sigma,scripts/calibrate_landau_qpe.py
+yscmp_15p0_model,1.35105581,meV,1.351,f3,data/processed/landau_qpe_checks.csv,"Yamada-Shirane 1969, T 15.0; model (cm^-1) x meV per cm^-1",scripts/calibrate_landau_qpe.py
+yscmp_15p0_meas,1.899995849,meV,1.9,f1,data/processed/landau_qpe_checks.csv,same; measured,scripts/calibrate_landau_qpe.py
+yscmp_15p0_err,0.2999996056,meV,0.3,f1,data/processed/landau_qpe_checks.csv,same; measured_err,scripts/calibrate_landau_qpe.py
+yscmp_15p0_z,-1.82981,1,−1.83,f2,data/processed/landau_qpe_checks.csv,same; deviation_in_sigma,scripts/calibrate_landau_qpe.py
+yscmp_4p5_model,1.331999439,meV,1.332,f3,data/processed/landau_qpe_checks.csv,"Yamada-Shirane 1969, T 4.5; model (cm^-1) x meV per cm^-1",scripts/calibrate_landau_qpe.py
+yscmp_4p5_meas,1.899995849,meV,1.9,f1,data/processed/landau_qpe_checks.csv,same; measured,scripts/calibrate_landau_qpe.py
+yscmp_4p5_err,0.2999996056,meV,0.3,f1,data/processed/landau_qpe_checks.csv,same; measured_err,scripts/calibrate_landau_qpe.py
+yscmp_4p5_z,-1.89333,1,−1.89,f2,data/processed/landau_qpe_checks.csv,same; deviation_in_sigma,scripts/calibrate_landau_qpe.py
+xy_SB_15K_J,0.00544925,%,0.5,pct1,data/processed/field_sector_xy_validity.csv,"Jacobsen_D_central, occupation_diagonal, B, T 15; worst_S",scripts/field_sector_xy.py
+xy_SB_20K_J,0.0197399,%,2.0,pct1,data/processed/field_sector_xy_validity.csv,"Jacobsen_D_central, occupation_diagonal, B, T 20; worst_S",scripts/field_sector_xy.py
+xy_SB_25K_J,0.0442592,%,4.4,pct1,data/processed/field_sector_xy_validity.csv,"Jacobsen_D_central, occupation_diagonal, B, T 25; worst_S",scripts/field_sector_xy.py
+xy_SB_30K_J,0.0785272,%,7.9,pct1,data/processed/field_sector_xy_validity.csv,"Jacobsen_D_central, occupation_diagonal, B, T 30; worst_S",scripts/field_sector_xy.py
+xy_SB_40K_J,0.16847,%,16.8,pct1,data/processed/field_sector_xy_validity.csv,"Jacobsen_D_central, occupation_diagonal, B, T 40; worst_S",scripts/field_sector_xy.py
+xy_SB_50K_J,0.272066,%,27.2,pct1,data/processed/field_sector_xy_validity.csv,"Jacobsen_D_central, occupation_diagonal, B, T 50; worst_S",scripts/field_sector_xy.py
+xy_SB_15K_YS,0.0190755,%,1.9,pct1,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, occupation_diagonal, B, T 15; worst_S",scripts/field_sector_xy.py
+xy_SB_20K_YS,0.0495774,%,5.0,pct1,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, occupation_diagonal, B, T 20; worst_S",scripts/field_sector_xy.py
+xy_SB_25K_YS,0.0914813,%,9.1,pct1,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, occupation_diagonal, B, T 25; worst_S",scripts/field_sector_xy.py
+xy_SB_30K_YS,0.143281,%,14.3,pct1,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, occupation_diagonal, B, T 30; worst_S",scripts/field_sector_xy.py
+xy_SB_40K_YS,0.266408,%,26.6,pct1,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, occupation_diagonal, B, T 40; worst_S",scripts/field_sector_xy.py
+xy_SB_50K_YS,0.399426,%,39.9,pct1,data/processed/field_sector_xy_validity.csv,"Yamada_Shirane_D, occupation_diagonal, B, T 50; worst_S",scripts/field_sector_xy.py
 C_jacobsen,20.7106,meV,20.7,f1,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; C_meV,scripts/fit_zero_field_dispersion.py
 D_jacobsen,2.73945,Angstrom,2.74,f2,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; D_A,scripts/fit_zero_field_dispersion.py
 D_jacobsen_err,0.128884,Angstrom,0.13,f2,data/processed/zero_field_dispersion_fits.csv,Jacobsen C_fixed; D_err_A,scripts/fit_zero_field_dispersion.py

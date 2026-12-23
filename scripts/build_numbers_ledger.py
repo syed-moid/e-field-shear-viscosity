@@ -294,6 +294,113 @@ def tetragonal():
             f"15 K, Jacobsen, {tr}, landau, 9 kV/cm; f_star (absolute anisotropies)", prod)
 
 
+def revision():
+    """Calibration controls, zero-field gap variants, transferred transverse ratio, cutoff against D and the
+    Yamada-Shirane comparison."""
+    c = read("landau_qpe_calibration.csv").set_index("parameter")
+    src, prod = "data/processed/landau_qpe_calibration.csv", "scripts/calibrate_landau_qpe.py"
+    g9 = "10^9 J m^5 C^-4"
+
+    def par(key, name, rule, unit, scale=1.0, column="value"):
+        add(key, float(c.loc[name, column]), unit, rule, src, f"{name}; {column}", prod, scale=scale)
+
+    par("b_over_a3", "b_over_a3_SI", "f3", "10^-10 SI", 1e10)
+    par("model_gap_2K", "model_gap_2K_meV", "f3", "meV")
+    par("model_gap_2K_A2u", "model_gap_2K_A2u_meV", "f3", "meV")
+    par("a11_tied", "a11_tied_scale_SI", "f3", g9, 1e-9)
+    par("chi2_tied", "chi2_tied_scale", "f2", "1")
+    par("a11_A2u_free", "a11_A2u_free_scale_SI", "f1", g9, 1e-9)
+    par("a11_A2u_tied", "a11_A2u_tied_scale_SI", "f3", g9, 1e-9)
+    par("chi2_A2u_tied", "chi2_A2u_tied_scale", "f2", "1")
+    add("a11_A2u_over_Eu_free", float(c.loc["a11_A2u_free_scale_SI", "value"] / c.loc["a11_SI", "value"]), "1", "f1",
+        src, "a11_A2u_free_scale_SI / a11_SI", prod)
+    add("dof_tied", 5.0, "1", "f0", src, "chi2_tied_scale note (5 nominal degrees of freedom)", prod)
+    par("a11_TASP_both_free", "a11_TASP_both_free_SI", "f2", g9, 1e-9)
+    par("a11_EIGER_both_free", "a11_EIGER_both_free_SI", "f2", g9, 1e-9)
+    par("delta0_TASP_both_free", "TASP_both_free_delta0_meV", "f3", "meV")
+    par("delta0_EIGER_both_free", "EIGER_both_free_delta0_meV", "f3", "meV")
+    par("a11_shared_two", "a11_shared_two_intercepts_SI", "f2", g9, 1e-9)
+    par("chi2_shared_two", "chi2_shared_two_intercepts", "f2", "1")
+    add("dof_shared_two", 3.0, "1", "f0", src, "chi2_shared_two_intercepts note (3 degrees of freedom)", prod)
+    par("delta0_TASP_shared_two", "shared_two_intercepts_delta0_TASP_meV", "f3", "meV")
+    par("delta0_EIGER_shared_two", "shared_two_intercepts_delta0_EIGER_meV", "f3", "meV")
+    # zero-field gap variants, occupation kernel, central dispersion and case
+    g = read("gap_sensitivity.csv")
+    gsrc, gprod = "data/processed/gap_sensitivity.csv", "scripts/gap_sensitivity.py"
+    g = g[(g.v_source == VS["J"]) & (g.case == "landau")]
+    occ = g[g.kernel == "occupation"]
+    for var in occ.variant.unique():
+        for T in (15, 20, 24):
+            for fk, field in (("3p4", 3.4), ("9", 9.0)):
+                r = occ[(occ.variant == var) & (occ.T_K == T) & np.isclose(occ.field_kV_cm, field)]
+                if len(r):
+                    add(f"gv_{var}_{T}K_{fk}", float(r.delta_eta_rel.iloc[0]), "%", "pct0", gsrc,
+                        f"{var}, {T} K, {field} kV/cm, landau, occupation, Jacobsen; delta_eta_rel", gprod)
+        r = occ[(occ.variant == var) & (occ.T_K == 15)].iloc[0]
+        add(f"gv_{var}_gap15", float(r.gap0_meV), "meV", "f2", gsrc, f"{var}, 15 K; gap0_meV", gprod)
+        add(f"gv_{var}_a11", float(r.a11_SI), g9, "f2", gsrc, f"{var}, 15 K; a11_SI", gprod, scale=1e-9)
+    three = occ[occ.variant.isin(["ys_gap_fixed_quartic", "ys_gap_fixed_shape", "ys_recalibrated"])
+                & (occ.T_K == 15) & np.isclose(occ.field_kV_cm, 9.0)].delta_eta_rel
+    add("gv_range_lo", float(three.max()), "%", "pct0", gsrc, "the three gap variants, 15 K, 9 kV/cm; max", gprod)
+    add("gv_range_hi", float(three.min()), "%", "pct0", gsrc, "the three gap variants, 15 K, 9 kV/cm; min", gprod)
+    r = occ[(occ.variant == "ys_gap_fixed_quartic") & (occ.T_K == 15) & np.isclose(occ.field_kV_cm, 9.0)].iloc[0]
+    add("gv_quartic_ell", float(r.ell_cancel), "1", "f2", gsrc, "ys_gap_fixed_quartic, 15 K, 9; ell_cancel", gprod)
+    # transferred transverse ratio
+    x = read("field_sector_xy.csv")
+    xs, xp = "data/processed/field_sector_xy.csv", "scripts/field_sector_xy.py"
+    for T in (15, 20, 25, 30):
+        for kernel in ("occupation", "stress"):
+            r = x[(x.T_K == T) & (x.v_source == VS["J"]) & (x.kernel == kernel) & (x.case == "landau")
+                  & (x.field_kV_cm == 9.0)].iloc[0]
+            k = "" if kernel == "occupation" else "_stress"
+            add(f"a12s_{T}K_9{k}", float(r.delta_eta_rel_a12_sheng), "%", "pct0" if not k else "pct2", xs,
+                f"{kernel}, Jacobsen, landau, {T} K, 9 kV/cm; delta_eta_rel_a12_sheng", xp)
+    t = read("transverse_coefficient.csv", REPO / "data" / "literature").set_index("a12")
+    tsrc = "data/literature/transverse_coefficient.csv"
+    for key, a12 in (("bai", 1.37), ("sheng", 4.85)):
+        ratio = float(t.loc[a12, "ratio_a12_over_a11"])
+        add(f"incr_ratio_{key}", ratio / 6, "1", "f4", tsrc, f"a12 = {a12}; ratio_a12_over_a11 / 6", "data file")
+    # cutoff against the dispersion length
+    cv = read("cutoff_vs_D.csv")
+    csrc, cprod = "data/processed/cutoff_vs_D.csv", "scripts/cutoff_vs_D.py"
+    c30 = cv[cv.T_K == 30].set_index("D_label")
+    for lab, k in (("Jacobsen D - 1 sigma", "minus"), ("Jacobsen D (nominal)", "nom"),
+                   ("Jacobsen D + 1 sigma", "plus")):
+        r = c30.loc[lab]
+        add(f"cvd_D_{k}", float(r.D_A), "A", "f3", csrc, f"30 K, {lab}; D_A", cprod)
+        for X in ("D", "R", "B"):
+            add(f"cvd_S{X}_{k}", float(r[f"worst_S_{X}"]), "%", "pct3" if k == "nom" else "pct2", csrc,
+                f"30 K, {lab}; worst_S_{X}", cprod)
+        add(f"cvd_R9_{k}", float(r.R_central_9kV_occupation), "%", "pct2", csrc,
+            f"30 K, {lab}; R_central_9kV_occupation", cprod)
+    add("cvd_SD_central", float(c30.loc["Jacobsen D (nominal)", "worst_S_D_central_case"]), "%", "pct3", csrc,
+        "30 K, nominal; worst_S_D_central_case", cprod)
+    add("cvd_D_cross", float(c30.D_cross_A.iloc[0]), "A", "f3", csrc, "30 K; D_cross_A", cprod)
+    add("cvd_D_cross_gap", float(c30.loc["Jacobsen D (nominal)", "D_A"] - c30.D_cross_A.iloc[0]), "A", "f3", csrc,
+        "30 K; nominal D_A - D_cross_A", cprod)
+    # Yamada-Shirane comparison at low temperature (held out)
+    chk = read("landau_qpe_checks.csv")
+    ys = chk[(chk.series == "Yamada-Shirane 1969") & (chk.T_K <= 24)]
+    mev = 0.12398419843320026
+    for T, r in ys.set_index("T_K").iterrows():
+        k = str(T).replace(".", "p")
+        add(f"yscmp_{k}_model", r.model * mev, "meV", "f3", "data/processed/landau_qpe_checks.csv",
+            f"Yamada-Shirane 1969, T {T}; model (cm^-1) x meV per cm^-1", prod)
+        add(f"yscmp_{k}_meas", r.measured * mev, "meV", "f1", "data/processed/landau_qpe_checks.csv",
+            f"same; measured", prod)
+        add(f"yscmp_{k}_err", r.measured_err * mev, "meV", "f1", "data/processed/landau_qpe_checks.csv",
+            f"same; measured_err", prod)
+        add(f"yscmp_{k}_z", r.deviation_in_sigma, "1", "f2", "data/processed/landau_qpe_checks.csv",
+            f"same; deviation_in_sigma", prod)
+    # baseline spread of the xy sector (diagnostic)
+    v = read("field_sector_xy_validity.csv")
+    for k, name in VS.items():
+        for T in LOW_T:
+            r = v[(v.v_source == name) & (v.model == "occupation_diagonal") & (v.quantity == "B") & (v.T_K == T)]
+            add(f"xy_SB_{T}K_{k}", float(r.worst_S.iloc[0]), "%", "pct1", "data/processed/field_sector_xy_validity.csv",
+                f"{name}, occupation_diagonal, B, T {T}; worst_S", "scripts/field_sector_xy.py")
+
+
 def cancellation():
     c = read("cancellation.csv")
     src, prod = "data/processed/cancellation.csv", "scripts/cancellation.py"
@@ -418,7 +525,7 @@ def grid():
 
 
 def main():
-    for part in (anchors, shares, calibration, dispersion, xy_low_t, xz, tetragonal, cancellation, bound_and_polar,
+    for part in (anchors, shares, calibration, revision, dispersion, xy_low_t, xz, tetragonal, cancellation, bound_and_polar,
                  symmetry, grid):
         part()
     frame = pd.DataFrame(rows)

@@ -176,6 +176,11 @@ def fig3(out):
         ax3.semilogy(frame.T_K, 100 * frame.worst_S, style, color=c, ms=4, mfc=mfc, lw=1.2, label=lab)
     ax3.axhline(5, color=GREY, lw=0.9, ls=":")
     ax3.text(15, 5.6, "5%", fontsize=7, color=GREY)
+    d30 = occ[(occ.quantity == "D") & (occ.T_K == 30)].worst_S
+    if len(d30) and 0.045 < float(d30.iloc[0]) <= 0.05:  # marginal pass: annotate the endpoint
+        y = 100 * float(d30.iloc[0])
+        ax3.plot([30], [y], "o", ms=8, mfc="none", color=GREY, lw=0.8)
+        ax3.annotate("marginal", (30, y), xytext=(31.5, y * 0.55), fontsize=6, color=GREY)
     ax3.set_xticks([15, 20, 25, 30, 40, 50])
     ax3.set_xlabel("Temperature $T$ (K)")
     ax3.set_ylabel("Maximum relative spread (%)")
