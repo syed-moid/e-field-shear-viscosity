@@ -143,3 +143,10 @@ For the occupation kernel the width ratio is 1 + R_fixed; for the stress-correla
 second, broadening root in the overdamped range is listed separately. These are thresholds, not predictions: no field
 dependence of L or Γ is computed. Low-temperature rows are reported only where R_fixed and the threshold itself pass
 the cutoff test; 300 K rows are imposed-shift sensitivity calculations on paper 1's finite-mesh mode table.
+
+**Graphical-reading sensitivity (`ys_marker_sensitivity.csv`).** `scripts/ys_marker_sensitivity.py` refits the
+Yamada-Shirane [100] dispersion length with the gap and C fixed for three inputs: the inherited coordinates
+(`ys_dispersion_4p5K.csv`, central) and an independent manual reading of the plotted symbols
+(`data/literature/STO/ys1969_marker_readings.csv`) at the nominal and at the read wave vectors. D = 2.1243 / 2.1296 /
+2.1128 A; the central xy fraction at 15 K, 9 kV/cm changes by less than 0.02 percentage points. The inherited
+coordinates stay central; the readings are graphical estimates without independent errors.

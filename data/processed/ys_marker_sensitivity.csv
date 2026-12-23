@@ -1,0 +1,18 @@
+# ys_marker_sensitivity.csv - produced by scripts/ys_marker_sensitivity.py
+# Yamada-Shirane [100] dispersion length refitted with the gap and C fixed, for the inherited coordinates
+# and two independent graphical readings of the plotted symbols (nominal and read wave vectors); xy sector
+# fraction at 9 kV/cm (central case, occupation) and worst cutoff spreads (nonzero fields, central and
+# parallel-like, both kernels). Fit errors are conditional and exclude graphical errors. Sensitivity only.
+source,gap_meV,C_meV,D_A,conditional_fit_se_A,T_K,R9_central_occupation_pct,max_S_change_pct,max_S_fraction_pct
+inherited,1.9,20.7106,2.124285352,0.07200877808,15,-53.32987385,1.608747845,1.087956482
+inherited,1.9,20.7106,2.124285352,0.07200877808,20,-46.09399779,3.864400401,2.893303149
+inherited,1.9,20.7106,2.124285352,0.07200877808,25,-37.96828994,6.596233473,5.212776738
+inherited,1.9,20.7106,2.124285352,0.07200877808,30,-29.51550612,9.571658201,7.728932268
+symbols_nominal_q,1.9,20.7106,2.129646432,0.09057130421,15,-53.32492199,1.590473631,1.076529268
+symbols_nominal_q,1.9,20.7106,2.129646432,0.09057130421,20,-46.0847635,3.831191382,2.871635305
+symbols_nominal_q,1.9,20.7106,2.129646432,0.09057130421,25,-37.95620611,6.549952953,5.183332307
+symbols_nominal_q,1.9,20.7106,2.129646432,0.09057130421,30,-29.50258772,9.513825514,7.69478228
+symbols_read_q,1.9,20.7106,2.112815803,0.09428540323,15,-53.34064937,1.64857896,1.112813831
+symbols_read_q,1.9,20.7106,2.112815803,0.09428540323,20,-46.11401232,3.93649268,2.940208461
+symbols_read_q,1.9,20.7106,2.112815803,0.09428540323,25,-37.99442531,6.69649535,5.276329065
+symbols_read_q,1.9,20.7106,2.112815803,0.09428540323,30,-29.54341196,9.696813606,7.802498457

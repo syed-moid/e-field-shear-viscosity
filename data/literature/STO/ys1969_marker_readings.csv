@@ -1,0 +1,17 @@
+# ys1969_marker_readings.csv - independent manual graphical reading of the 4.5 K transverse soft-mode symbols of
+# SrTiO3 in Y. Yamada and G. Shirane, J. Phys. Soc. Jpn. 26, 396 (1969), doi:10.1143/JPSJ.26.396, Figs. 2 ([100],
+# q || [100], e || [010]) and 3 ([110], e || [1-10]), p. 398. Symbol centres were sampled by hand on the page rendered
+# at 5x PDF scale (scan_x, scan_y in pixels, origin top left, y down). Pixel-to-axis conversion uses the 0 and
+# 0.2 A^-1 ticks and the 0 and 10 meV ticks of each panel, with a small tilt correction of the zero-energy axis
+# (0.004 for Fig. 2, 0.001 for Fig. 3). q_read is the converted wave vector, q_nominal the nearest 0.05 A^-1 grid
+# value. No independent errors are available. Used only as a sensitivity (scripts/ys_marker_sensitivity.py); the
+# inherited coordinates in data/literature/STO/yamada_shirane_1969/omega_T.csv stay central.
+direction,figure,T_K,scan_x,scan_y,q_read,q_nominal,energy_read_meV
+100,2,4.5,449,2529,0.0,0.0,1.889908256880734
+100,2,4.5,505,2468,0.05090909090909091,0.05,3.0132844036697244
+100,2,4.5,560,2348,0.10090909090909092,0.1,5.219155963302752
+100,2,4.5,615,2209,0.1509090909090909,0.15,7.773651376146788
+110,3,4.5,1446,1151,0.0,0.0,1.9022457067371201
+110,3,4.5,1521,971,0.049342105263157895,0.05,4.2810435931307795
+110,3,4.5,1597,689,0.0993421052631579,0.1,8.007278731836195
+110,3,4.5,1673,463,0.14934210526315791,0.15,10.993751651254954
