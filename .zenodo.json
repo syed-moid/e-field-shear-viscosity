@@ -1,0 +1,16 @@
+{
+  "title": "Electric-field tuning of Akhiezer shear viscosity in SrTiO3: code and data",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Moid, Syed", "affiliation": "Ronin Institute for Independent Scholarship 2.0"}
+  ],
+  "description": "Code and data for the electric-field dependence of the Akhiezer shear viscosity of SrTiO3: shear selection rules under a [001] field, a calibrated quantum-paraelectric soft-mode model, near-zone-centre sector calculations and imposed-shift scenarios on the finite-mesh model of the zero-field study. Inputs, checksums and licences are listed in data/README.md and provenance/inputs.csv.",
+  "keywords": ["SrTiO3", "shear viscosity", "Akhiezer damping", "soft mode", "electric field", "quantum paraelectric"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.1140/epjb/s10051-026-01298-w", "relation": "references", "scheme": "doi", "resource_type": "publication-article"},
+    {"identifier": "10.5281/zenodo.23025569", "relation": "isDerivedFrom", "scheme": "doi", "resource_type": "software"},
+    {"identifier": "10.5281/zenodo.22983132", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.21940876", "relation": "references", "scheme": "doi", "resource_type": "software"}
+  ]
+}

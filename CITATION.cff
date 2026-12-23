@@ -1,14 +1,22 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
-title: "e-field-shear-viscosity"
-abstract: "Electric-field dependence of the Akhiezer shear viscosity of SrTiO3."
+title: "Electric-field tuning of Akhiezer shear viscosity in SrTiO3: code and data"
+abstract: "Code and data for the electric-field dependence of the Akhiezer shear viscosity of SrTiO3: shear selection rules under a [001] field, a calibrated quantum-paraelectric soft-mode model, near-zone-centre sector calculations and imposed-shift scenarios on the finite-mesh model of the zero-field study."
 type: software
+version: "0.1.0"
 authors:
   - family-names: Moid
     given-names: Syed
     affiliation: "Ronin Institute for Independent Scholarship 2.0"
 license: MIT
 repository-code: "https://github.com/syed-moid/e-field-shear-viscosity"
+keywords:
+  - SrTiO3
+  - shear viscosity
+  - Akhiezer damping
+  - soft mode
+  - electric field
+  - quantum paraelectric
 references:
   - type: article
     authors:
@@ -20,3 +28,11 @@ references:
     start: 187
     year: 2026
     doi: "10.1140/epjb/s10051-026-01298-w"
+  - type: software
+    authors:
+      - family-names: Moid
+        given-names: Syed
+    title: "lattice-shear-viscosity"
+    version: "v3.1"
+    doi: "10.5281/zenodo.23025569"
+    repository-code: "https://github.com/syed-moid/lattice-shear-viscosity"
