@@ -44,6 +44,15 @@ YS = REPO / "data" / "literature" / "STO" / "yamada_shirane_1969" / "omega_T.csv
 BLUE, RED, GREEN, PURPLE, GREY = "#1b4f7a", "#b0472a", "#1b7a5a", "#5b4a8b", "#5f6b76"
 COL = {"TASP": BLUE, "EIGER": RED}
 CENTRAL = "Jacobsen_D_central"
+#: Relaxation kernel(s) drawn in each figure; captions must name exactly these (checked when the documents are built).
+FIGURE_KERNELS = {
+    "fig1_gap_model": (),
+    "fig2_selection_rules": (),
+    "fig3_lowT_sector": ("occupation",),
+    "fig4_imposed_shift_300K": ("occupation",),
+    "figS1_imposed_shift_50kV": ("occupation",),
+    "fig5_cancellation": ("occupation", "stress"),
+}
 plt.rcParams.update({"font.size": 9, "axes.linewidth": 0.8, "mathtext.fontset": "dejavuserif"})
 
 
@@ -125,11 +134,12 @@ def sector_curve(T, case, fields, a11=None):
     v, _, _, _, dd = xy.dispersions()[CENTRAL]
     gamma, d0 = xy.gamma_cm1(T), q.omega_cm1(T)
     a11 = q.A11 if a11 is None else a11
-    base = xy.eta(d0, v, gamma, L, T, "occupation", 1.0, "sine", dd)
+    kernel = FIGURE_KERNELS["fig3_lowT_sector"][0]
+    base = xy.eta(d0, v, gamma, L, T, kernel, 1.0, "sine", dd)
     out = []
     for f in fields:
         r2, _ = xy.ratio_sq(f, T, case, a11, None, "pure_model")
-        out.append(xy.eta(d0 * np.sqrt(r2), v, gamma, L, T, "occupation", 1.0, "sine", dd) / base - 1 if f else 0.0)
+        out.append(xy.eta(d0 * np.sqrt(r2), v, gamma, L, T, kernel, 1.0, "sine", dd) / base - 1 if f else 0.0)
     return np.array(out)
 
 
@@ -206,7 +216,8 @@ def imposed_shift(fields, kernel="occupation"):
 
 
 def shift_panel(fields, out, name, shade=False):
-    a, b = imposed_shift(fields, kernel="occupation")
+    (kernel,) = FIGURE_KERNELS[name]
+    a, b = imposed_shift(fields, kernel=kernel)
     fig, ax = plt.subplots(figsize=(3.4, 2.6))
     ax.plot(fields, 100 * a, "-", color=BLUE, lw=1.4, label="Soft manifold")
     ax.plot(fields, 100 * b, "--", color=RED, lw=1.4, label="Every mode")
@@ -233,7 +244,7 @@ def fig5(out):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 2.6))
     low = cur[cur.regime == "low_T_sector"]
     for field, c in ((3.4, BLUE), (9.0, RED)):
-        for kernel, ls in (("occupation", "-"), ("stress", ":")):
+        for kernel, ls in zip(FIGURE_KERNELS["fig5_cancellation"], ("-", ":")):
             s = low[(low.field_kV_cm == field) & (low.kernel == kernel)].sort_values("width_ratio")
             ax1.plot(s.width_ratio, s.ell, ls, color=c, lw=1.3, label=f"{field:g} kV/cm, {kernel}")
     ax1.axhline(1, color=GREY, lw=0.8, ls=":")
@@ -243,7 +254,7 @@ def fig5(out):
     ax1.legend(fontsize=6, frameon=False, loc="upper left")
     ax1.set_title(r"(a)  $xy$ sector, 15 K, central", loc="left", fontsize=9)
     hi = cur[cur.regime == "300K_imposed_shift"]
-    for kernel, ls in (("occupation", "-"), ("stress", ":")):
+    for kernel, ls in zip(FIGURE_KERNELS["fig5_cancellation"], ("-", ":")):
         s = hi[hi.kernel == kernel].sort_values("width_ratio")
         ax2.plot(s.width_ratio, 100 * (s.ell - 1), ls, color=PURPLE, lw=1.3, label=kernel)
     ax2.axhline(0, color=GREY, lw=0.8, ls=":")
