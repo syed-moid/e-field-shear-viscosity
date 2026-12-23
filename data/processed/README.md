@@ -54,6 +54,18 @@ fail are left empty ("not determined by the sector model").
 The table therefore has a gap between the low-temperature sector and the 300 K bound. No value there is
 interpolated.
 
+## Zero-field gap sensitivity
+
+`gap_sensitivity.csv` (`scripts/gap_sensitivity.py`) tests the zero-field gap, which the model places below the
+Yamada–Shirane neutron peak energies in the same temperature window (1.35 vs 1.9 ± 0.3 meV at 15 K). Each variant
+states what it holds fixed: (i) the neutron peak substituted at fixed quartic coefficients (a diagnostic: it combines
+that gap with a coefficient fitted to a different sample's field data and so changes the fitted field-response shape
+b/a³); (ii) the same gap with b/a³ held at its fitted value; (iii) a full recalibration on the Yamada–Shirane temperature
+series, and the field-fit intercept tied to the model 2 K gap. Two auxiliary refits (no 2 K neutron anchor; the
+higher zero-field point as anchor) are included. The full group cutoff test is applied per variant before any value is
+used. Quote the range across variants, never one variant alone; a neutron peak, a hyper-Raman oscillator frequency
+and a single-domain branch need not coincide.
+
 ## xz channel (pair term) and shear anisotropy
 
 `field_sector_xz.csv` evaluates the xz sector as a pair term: the field-parallel singlet coupled to one member of the

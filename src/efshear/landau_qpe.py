@@ -76,6 +76,8 @@ __all__ = [
     "fit_a11",
     "CommonA11",
     "fit_a11_common",
+    "TiedA11",
+    "fit_a11_tied",
     "INSTRUMENTS",
     "CENTRAL_CALIBRATION",
     "JACOBSEN_FIG5A",
@@ -361,6 +363,31 @@ def fit_a11_common(a1_value=None, path=JACOBSEN_FIG5A, scale=1e9):
         per_dof += int(m.sum()) - 2
     return CommonA11(d0, d0_err, a11, a11_err, cov * np.array([[1, scale], [scale, scale**2]]), chi2,
                      len(f) - 2, lo, hi, a11_at(d0 - d0_err), a11_at(d0 + d0_err), per_chi2, per_dof)
+
+
+class TiedA11(NamedTuple):
+    """Tied-scale fit: the zero-field energy scale fixed to the model gap sqrt(kappa a1) at 2 K, a11 alone fitted to
+    all six parallel gaps; chi^2 with len - 1 degrees of freedom (nominal, a conditional diagnostic)."""
+
+    delta0_meV: float
+    a11: float
+    a11_err: float
+    chi2: float
+    dof: int
+
+
+def fit_a11_tied(a1_value=None, kappa=None, path=JACOBSEN_FIG5A, scale=1e9):
+    """a11 with the field-fit intercept tied to the model gap at 2 K (control for the free-scale common fit, whose
+    intercept is a nuisance parameter; the free-scale fit fixes only a11/a1^3)."""
+    a1_value = a1(2.0) if a1_value is None else a1_value
+    kappa = KAPPA if kappa is None else kappa
+    d0 = sqrt(kappa * a1_value) * MEV_PER_CM1
+    table = pd.read_csv(path, comment="#")
+    f, d, s = (table[c].to_numpy(float) for c in ("field_kV_cm", "delta_meV", "delta_err_meV"))
+    sol = least_squares(lambda p: (_gap_model(f, d0, p[0] * scale, a1_value) - d) / s, [2.0], bounds=([1e-9], [np.inf]),
+                        xtol=1e-15, ftol=1e-15, gtol=1e-15)
+    err = float(np.sqrt(np.linalg.inv(sol.jac.T @ sol.jac)[0, 0])) * scale
+    return TiedA11(d0, float(sol.x[0]) * scale, err, float(sol.fun @ sol.fun), len(f) - 1)
 
 
 #: Cases for the perpendicular squared-frequency ratio (decision of 22 Dec 2026): central and two limits.
