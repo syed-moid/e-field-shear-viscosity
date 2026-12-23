@@ -7,6 +7,8 @@ parallel to the tetragonal axis c (Vogt frequencies, interpolated, not extrapola
 is a pair term in the quantum Gaussian pair statistics (src/efshear/kernels.py), including xy, so that xy and xz are
 compared in the same statistics. Field shift: the tetragonal model of src/efshear/tetragonal.py, with a11 re-fitted
 per geometry; perpendicular case "landau" (central), "zero" (null test), "parallel" (deliberately strong control).
+Variant columns *_a12_sheng: the transferred ratio a12/a11 = 4.85/2.10 of Sheng et al. (2010) in the central case
+(transferred ratio, sensitivity), each blanked if its own cutoff spread exceeds 5 % or its parent point fails.
 
 Geometries: c along E ("c_par_E", 4mm) and c perpendicular to E ("c_perp_E_x", "c_perp_E_y", mm2). Domain average:
 fraction f of c_par_E domains, (1 - f)/2 of each perpendicular orientation, coefficients averaged arithmetically;
@@ -67,6 +69,30 @@ def average(f, per_geometry):
     return out
 
 
+def mixture(T, v, gamma, k, dd, case, field, a11_of=None, a12_over_a11=q.A12_OVER_A11):
+    """Domain-averaged values over the cutoff factors: {f label: {quantity: [value per cutoff]}}, plus the zero-field
+    and field gaps per geometry. ``a11_of`` maps a geometry to its a11 (None: the per-geometry common-gap fit)."""
+    a11_of = a11_of or {}
+    zero = {g: tg.field_gaps(g, 0.0, T, a11=a11_of.get(g)) for g in tg.GEOMETRIES}
+    gaps = {g: tg.field_gaps(g, field, T, case, a11=a11_of.get(g), a12_over_a11=a12_over_a11) for g in tg.GEOMETRIES}
+    per_f = {lab: {X: [] for X in BASE + ("B_xy", "B_xz")} for lab in FRACTIONS}
+    e_ref = None
+    for factor in xy.CUTOFF_FACTORS:
+        e0 = {g: channels(zero[g], v, gamma, k, T, factor, dd) for g in tg.GEOMETRIES}
+        e1 = {g: channels(gaps[g], v, gamma, k, T, factor, dd) for g in tg.GEOMETRIES}
+        if e_ref is None:
+            e_ref = (e0, e1)
+        for lab, f in FRACTIONS.items():
+            a0, a1 = average(f, e0), average(f, e1)
+            dxy, dxz = a1["xy"] - a0["xy"], a1["xz"] - a0["xz"]
+            vals = per_f[lab]
+            for X, val in (("D_xy", dxy), ("D_xz", dxz), ("A", dxz - dxy), ("B_xy", a0["xy"]), ("B_xz", a0["xz"])):
+                vals[X].append(val)
+            for X in ("xy", "xz", "A"):
+                vals["R_" + X].append(vals[X if X == "A" else "D_" + X][-1] / a0["xy"])
+    return per_f, zero, gaps, e_ref
+
+
 def table():
     k, _ = xy.pair_L_cm2()
     rows, geo_rows = [], []
@@ -74,33 +100,20 @@ def table():
         gamma = xy.gamma_cm1(T)
         if gamma is None:
             continue
-        zero = {g: tg.field_gaps(g, 0.0, T) for g in tg.GEOMETRIES}
         for vname, (v, cd, _, c_mev, dd) in xy.dispersions().items():
             for case in xy.CASES:
                 for field in FIELDS:
-                    gaps = {g: tg.field_gaps(g, field, T, case) for g in tg.GEOMETRIES}
-                    per_f = {lab: {X: [] for X in BASE + ("B_xy", "B_xz")} for lab in FRACTIONS}
-                    for factor in xy.CUTOFF_FACTORS:
-                        e0 = {g: channels(zero[g], v, gamma, k, T, factor, dd) for g in tg.GEOMETRIES}
-                        e1 = {g: channels(gaps[g], v, gamma, k, T, factor, dd) for g in tg.GEOMETRIES}
-                        if factor == xy.CUTOFF_FACTORS[0]:
-                            for g in tg.GEOMETRIES:
-                                geo_rows.append({"T_K": T, "v_source": vname, "case": case, "field_kV_cm": field,
-                                                 "geometry": g, "a11_SI": tg.geometry_a11(g).a11,
-                                                 "P_z_C_m2": tg.polarisation_z(g, field, T),
-                                                 **{f"gap0_{a}_cm1": zero[g][i] for i, a in enumerate("xyz")},
-                                                 **{f"gap_{a}_cm1": gaps[g][i] for i, a in enumerate("xyz")},
-                                                 **{f"eta0_{ch}_Pas": e0[g][ch] for ch in e0[g]},
-                                                 **{f"delta_eta_{ch}_Pas": e1[g][ch] - e0[g][ch] for ch in e0[g]}})
-                        for lab, f in FRACTIONS.items():
-                            a0, a1 = average(f, e0), average(f, e1)
-                            dxy, dxz = a1["xy"] - a0["xy"], a1["xz"] - a0["xz"]
-                            vals = per_f[lab]
-                            for X, val in (("D_xy", dxy), ("D_xz", dxz), ("A", dxz - dxy), ("B_xy", a0["xy"]),
-                                           ("B_xz", a0["xz"])):
-                                vals[X].append(val)
-                            for X in ("xy", "xz", "A"):
-                                vals["R_" + X].append(vals[X if X == "A" else "D_" + X][-1] / a0["xy"])
+                    per_f, zero, gaps, (e0, e1) = mixture(T, v, gamma, k, dd, case, field)
+                    sheng = (mixture(T, v, gamma, k, dd, case, field, a12_over_a11=q.A12_OVER_A11_SHENG)[0]
+                             if case == "landau" else per_f)
+                    for g in tg.GEOMETRIES:
+                        geo_rows.append({"T_K": T, "v_source": vname, "case": case, "field_kV_cm": field,
+                                         "geometry": g, "a11_SI": tg.geometry_a11(g).a11,
+                                         "P_z_C_m2": tg.polarisation_z(g, field, T),
+                                         **{f"gap0_{a}_cm1": zero[g][i] for i, a in enumerate("xyz")},
+                                         **{f"gap_{a}_cm1": gaps[g][i] for i, a in enumerate("xyz")},
+                                         **{f"eta0_{ch}_Pas": e0[g][ch] for ch in e0[g]},
+                                         **{f"delta_eta_{ch}_Pas": e1[g][ch] - e0[g][ch] for ch in e0[g]}})
                     for lab, vals in per_f.items():
                         row = {"T_K": T, "v_source": vname, "C_D_meV_A": cd, "D_A": dd * 1e10, "case": case,
                                "field_kV_cm": field, "f_c_par_E": lab, "Gamma_hwhm_cm1": gamma, "k_cm2": k,
@@ -111,11 +124,17 @@ def table():
                                "delta_eta_xz_rel": vals["R_xz"][0], "anisotropy_rel": vals["R_A"][0],
                                "share_xy": -vals["D_xy"][0] / vals["A"][0] if vals["A"][0] else np.nan}
                         row.update({f"S_{X}": xy.spread(vals[X]) for X in BASE + ("B_xy",)})
+                        alt = sheng[lab]
+                        for X, col in (("R_xy", "delta_eta_xy_rel"), ("R_A", "anisotropy_rel")):
+                            s_alt = xy.spread(alt[X])
+                            row[f"{col}_a12_sheng"] = alt[X][0] if xy.passes(s_alt) else np.nan
+                            row[f"S_{X}_a12_sheng"] = s_alt
                         rows.append(row)
     frame = pd.DataFrame(rows)
     summary = xy.validity(frame, ["T_K", "v_source", "f_c_par_E"], BASE, ("case", "field_kV_cm"))
     blank = {"D_xy": ["delta_eta_xy_Pas"], "D_xz": ["delta_eta_xz_Pas"], "A": ["anisotropy_Pas", "share_xy"],
-             "R_xy": ["delta_eta_xy_rel"], "R_xz": ["delta_eta_xz_rel"], "R_A": ["anisotropy_rel"]}
+             "R_xy": ["delta_eta_xy_rel", "delta_eta_xy_rel_a12_sheng"], "R_xz": ["delta_eta_xz_rel"],
+             "R_A": ["anisotropy_rel", "anisotropy_rel_a12_sheng"]}
     for X, cols in blank.items():
         frame.loc[~frame[f"valid_{X}"], cols] = np.nan
     return frame, summary, pd.DataFrame(geo_rows)

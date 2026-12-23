@@ -28,12 +28,19 @@ own zero-field point are sensitivities to fixing the two inferred baselines, not
 The measured ratios appear only as ratio-derived scenario points (`field_sector_xy_ratio_points.csv`), never stitched
 into a curve.
 
+**Transverse coefficient.** The central perpendicular shift uses a12/a11 = 1.37/1.70 (Bai et al. 2015). The columns
+`*_a12_sheng` (xy, xz and tetragonal files) transfer the ratio 4.85/2.10 of Sheng et al. (2010) at the same fitted a11
+(`data/literature/transverse_coefficient.csv`): a transferred-ratio sensitivity, not a calibration. P_z and the
+parallel gap are unchanged; at equal reference gaps the ratio of squared-gap increments is a12/(6 a11) (0.134 central,
+0.385 sensitivity), a direct experimental test of the transverse extrapolation.
+
 **Cutoff test on every reported observable.** The near-Γ continuum sector holds only where the soft gap is small
 compared with the dispersion energy at the cutoff (Δ⊥ ≪ v·q_c). For each quantity quoted (the zero-field sector value
 B, the change D = η(E) − η(0), the fraction R = D/B, and for xz the anisotropy) the value is recomputed with q_c at 1,
 1.5 and 2 times the reference cutoff (1/11)(2π/a), and S[X] = (max − min)/|X(1)|. A (T, v) point is valid for a
 quantity if every row of that point passes S ≤ 5 %. An exactly vanishing change (zero field, zero-hardening case,
-equal gaps in the pair term) is zero by identity and passes. B is a diagnostic. The worst row and the number of
+equal gaps in the pair term) is zero by identity and passes; any other non-finite value is an error. B is a
+diagnostic. The worst row and the number of
 passing rows are in `field_sector_xy_validity.csv` and `field_sector_xz_validity.csv`. The test measures sensitivity
 to the integration domain only; it does not validate the dispersion, polarisation, linewidth or coupling. Values that
 fail are left empty ("not determined by the sector model").

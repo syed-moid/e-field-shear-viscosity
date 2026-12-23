@@ -133,9 +133,9 @@ def table():
                                     f"anisotropy{sfx}_rel": o["R_A" + sfx],
                                     f"abs_spread_anisotropy{sfx}_rel": o["abs_spread_R_A" + sfx]})
                     row.update({f"S_{X}": o[f"S_{X}"] for X in QUANTITIES})
-                    for name, (a11, cal, form) in var.items():
+                    for name, (a11, cal, form, a12) in var.items():
                         r2p, _ = xy.ratio_sq(field, T, "parallel", a11, measured, cal)
-                        r2q, _ = xy.ratio_sq(field, T, case, a11, measured, cal)
+                        r2q, _ = xy.ratio_sq(field, T, case, a11, measured, cal, a12)
                         ov = point(d0, r2p, r2q, v, gamma, k, T, {"gauss": ""}, form, dd)
                         for X, col in (("R_xz", "delta_eta_xz_rel"), ("R_A", "anisotropy_rel")):
                             row[f"{col}_{name}"] = ov[X] if xy.passes(ov[f"S_{X}"]) else np.nan

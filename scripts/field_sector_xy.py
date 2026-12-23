@@ -31,7 +31,9 @@ Variant columns (sensitivities, reported separately, never combined): a11 with t
 -1 and +1 sigma ends (a11_zero_minus, a11_zero_plus); a11 from each instrument with its own zero (a11_TASP,
 a11_EIGER; sensitivity to fixing the two inferred baselines); the isotropic dispersion omega^2 = Delta^2 + v^2 q^2
 with hbar v = C D (iso_slope, matching the intermediate slope) and hbar v = sqrt(2) C D (iso_curv, matching the
-small-q curvature).
+small-q curvature); the transferred transverse ratio a12/a11 = 4.85/2.10 of Sheng et al. (2010) at the fitted a11
+(a12_sheng; "transferred ratio, sensitivity"; it changes only the central perpendicular case, P_z and the parallel
+gap are unchanged).
 
 Cutoff test (applies to every reported observable): with c = q_c/q_ref at 1, 1.5, 2 (q_ref = (1/11)(2 pi/a)), the
 zero-field sector value B(c), the change D(c) = eta(E, c) - eta(0, c) and the fraction R(c) = D(c)/B(c) are computed,
@@ -180,9 +182,17 @@ def eta(delta_cm1, v, gamma, L, T, kernel, factor, form="sine", d=None):
 
 
 def spread(values):
-    """S[X] = (max - min)/|X(1)| over the cutoff factors; NaN for an identically vanishing X (zero by identity)."""
+    """S[X] = (max - min)/|X(1)| over the cutoff factors; NaN only for an identically vanishing X (zero by identity).
+
+    Any other non-finite value, or a vanishing reference with nonzero values at other cutoffs, is an error."""
     x = np.asarray(values, float)
-    return float((x.max() - x.min()) / abs(x[0])) if x[0] != 0 else np.nan
+    if not np.all(np.isfinite(x)):
+        raise ValueError(f"non-finite value in a cutoff series: {values}")
+    if x[0] == 0:
+        if np.any(x != 0):
+            raise ValueError(f"vanishing reference with nonzero values at other cutoffs: {values}")
+        return np.nan
+    return float((x.max() - x.min()) / abs(x[0]))
 
 
 def observables(eta_of, d0, r2):
@@ -228,12 +238,14 @@ def validity(frame, group, quantities, label_cols):
 
 @lru_cache(maxsize=None)
 def variants():
-    """name -> (a11, calibration, dispersion form) for the sensitivity columns (all pure model)."""
+    """name -> (a11, calibration, dispersion form, a12) for the sensitivity columns (all pure model); a12 None keeps
+    the central ratio a12/a11 = 1.37/1.70."""
     common = q.fit_a11_common()
-    return {"a11_zero_minus": (common.a11_zero_minus, CALIBRATION, "sine"),
-            "a11_zero_plus": (common.a11_zero_plus, CALIBRATION, "sine"),
-            "a11_TASP": (q.A11_TASP, CALIBRATION, "sine"), "a11_EIGER": (q.A11_EIGER, CALIBRATION, "sine"),
-            "iso_slope": (q.A11, CALIBRATION, "iso_slope"), "iso_curv": (q.A11, CALIBRATION, "iso_curv")}
+    return {"a11_zero_minus": (common.a11_zero_minus, CALIBRATION, "sine", None),
+            "a11_zero_plus": (common.a11_zero_plus, CALIBRATION, "sine", None),
+            "a11_TASP": (q.A11_TASP, CALIBRATION, "sine", None), "a11_EIGER": (q.A11_EIGER, CALIBRATION, "sine", None),
+            "iso_slope": (q.A11, CALIBRATION, "iso_slope", None), "iso_curv": (q.A11, CALIBRATION, "iso_curv", None),
+            "a12_sheng": (q.A11, CALIBRATION, "sine", q.A11 * q.A12_OVER_A11_SHENG)}
 
 
 def ratio_points(temperatures):
@@ -285,8 +297,8 @@ def table(temperatures, fields, gamma_of, delta0_of):
                                "calibration": CALIBRATION, "ratio_source": source, "eta_sector0_Pas": o["B"],
                                "delta_eta_Pas": o["D"], "delta_eta_rel": o["R"], "S_B": o["S_B"],
                                "S_D": o["S_D"], "S_R": o["S_R"]}
-                        for name, (a11, cal, form) in var.items():
-                            r2v, _ = ratio_sq(field, T, case, a11, measured, cal)
+                        for name, (a11, cal, form, a12) in var.items():
+                            r2v, _ = ratio_sq(field, T, case, a11, measured, cal, a12)
                             ov = observables(lambda d, f, fm=form: eta_of(d, f, fm=fm), d0, r2v)
                             row[f"delta_eta_rel_{name}"] = ov["R"] if passes(ov["S_R"]) else np.nan
                             row[f"S_R_{name}"] = ov["S_R"]

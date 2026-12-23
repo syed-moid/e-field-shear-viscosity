@@ -1,0 +1,16 @@
+# transverse_coefficient.csv - ratio a12/a11 of the quartic coefficients of the SrTiO3 Landau polynomial, used for the
+# perpendicular field shift Delta_perp(E)^2/Delta_perp(0)^2 = 1 + a12 P_z^2/a1 (src/efshear/landau_qpe.py).
+# Convention of this repository: F = a1 sum_i P_i^2 + a11 sum_i P_i^4 + a12 sum_{i<j} P_i^2 P_j^2 - E P_z (the same
+# quartic monomials and normalisation as both sources below). Only the dimensionless ratio is transferred; it is
+# applied at the a11 fitted here to the parallel neutron gaps (shape calibration), so P_z and the parallel gap are
+# unchanged. At equal reference gaps the model gives [Delta_perp^2(E) - Delta_perp^2(0)]/[Delta_par^2(E) -
+# Delta_par^2(0)] = a12/(6 a11): 0.1343 (central) and 0.3849 (sensitivity).
+# Central: G. Bai et al., J. Adv. Dielectr. 5, 1550031 (2015), Table 1 (src/efshear/landau.py), a stress-free
+# (unstarred) bulk set. Sensitivity: G. Sheng et al., Appl. Phys. Lett. 96, 232902 (2010), Eq. (1) and Table I: a
+# stress-free bulk potential that also contains the antiferrodistortive order parameter, with the coefficient choice
+# informed by strained-film data. Transferring the ratio is an assumption: it neither evaluates their full potential
+# nor gives a clamped coefficient for the neutron experiment. The Sheng numbers 4.85 and 2.10 are as quoted in the
+# project notes; only their ratio is used, and both values are to be checked against the article (status column).
+quantity,a12,a11,unit,ratio_a12_over_a11,free_or_clamped,reference,role,status
+quartic_ratio,1.37,1.70,10^9 J m^5 C^-4,0.805882,stress-free (unstarred) bulk,"G. Bai et al., J. Adv. Dielectr. 5, 1550031 (2015), Table 1",central,as used in src/efshear/landau.py
+quartic_ratio,4.85,2.10,ratio only,2.309524,stress-free bulk (film-informed coefficient choice),"G. Sheng et al., Appl. Phys. Lett. 96, 232902 (2010), Table I",transferred ratio sensitivity,to check against the article
