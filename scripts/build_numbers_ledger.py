@@ -357,6 +357,32 @@ def bound_and_polar():
         "300 K, landau, 9 kV/cm, reference (b)", prod)
     add("polar_gamma_300K", float(ra.Gamma_hwhm_cm1), "cm^-1", "f4", src, "300 K; Gamma_hwhm_cm1", prod)
     add("c44", float(p.c44_Pa.iloc[0]), "GPa", "f1", src, "c44_Pa", prod, scale=1e-9)
+    ap = read("anisotropy_polar.csv")
+    ap["f_c_par_E"] = ap.f_c_par_E.astype(str)
+    asrc, aprod = "data/processed/anisotropy_polar.csv", "scripts/anisotropy_polar.py"
+    sel = ap[(ap.T_K == 15) & (ap.v_source == VS["J"]) & (ap.case == "landau") & (ap.field_kV_cm == 9.0)]
+    for tr in ("free_scale", "shared_b", "tied_scale"):
+        part = sel[sel.treatment == tr]
+        for fk, f in (("third", "1/3"), ("0", "0"), ("1", "1")):
+            r = part[part.f_c_par_E == f].iloc[0]
+            add(f"apol_{tr}_{fk}_A", float(r.anisotropy_polar_rel), "%", "pct1", asrc,
+                f"15 K, Jacobsen, {tr}, landau, 9 kV/cm, f = {f}; anisotropy_polar_rel (blank if invalid)", aprod)
+            add(f"apol_{tr}_{fk}_eta", float(r.eta_polar_Pas), "10^-6 Pa s", "f1", asrc, "same row; eta_polar_Pas",
+                aprod, scale=1e6)
+        add(f"apol_{tr}_fstar", float(part.f_star_polar.iloc[0]), "1", "f3", asrc,
+            f"15 K, Jacobsen, {tr}, landau, 9 kV/cm; f_star_polar (blank if invalid)", aprod)
+    pv = read("polar_xz_variants.csv")
+    vsrc, vprod = "data/processed/polar_xz_variants.csv", "scripts/anisotropy_polar.py"
+    pv9 = pv[(pv.case == "landau") & (pv.field_kV_cm == 9.0)]
+    for var in pv9.variant.unique():
+        r = pv9[(pv9.variant == var) & (pv9.T_K == 15)].iloc[0]
+        add(f"polvar_{var}_15K_9", float(r.polar_over_abs_delta_eta_xy), "%", "pct0", vsrc,
+            f"{var}, 15 K, landau, 9 kV/cm; polar_over_abs_delta_eta_xy", vprod)
+    lo = pv[(pv.case == "landau") & (pv.field_kV_cm >= 3.4) & pv.polar_over_abs_delta_eta_xy.notna()]
+    add("polvar_min", float(lo.polar_over_abs_delta_eta_xy.min()), "%", "pct0", vsrc,
+        "landau, all variants, measured fields 3.4-9 kV/cm, T with a valid reference; min "
+        "polar_over_abs_delta_eta_xy", vprod)
+    add("polvar_max", float(lo.polar_over_abs_delta_eta_xy.max()), "%", "pct0", vsrc, "same; max", vprod)
     lit = read("electrostriction.csv", REPO / "data" / "literature")
     lsrc = "data/literature/electrostriction.csv"
     for key, qty, unit, rule in (("Q44_cgs", "Q44", "cm^4 esu^-2", "f3"), ("Q44_SI", "Q44", "m^4 C^-2", "f6"),

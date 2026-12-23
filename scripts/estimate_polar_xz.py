@@ -21,7 +21,7 @@ Rupprecht, Phys. Rev. 129, 90 (1963), 300 K), used at all T. Q (engineering shea
 given per Q^2 (eta_polar_per_Q44sq, Pa s per (m^4 C^-2)^2) with the break-even Q that would make eta_polar equal to a
 reference change, and as a literature scenario with Q_eng = 0.01914 m^4 C^-2 (Li et al., Phys. Rev. B 73, 184112
 (2006), Eq. (7) and Table II; data/literature/electrostriction.csv): eta_polar_Li_Pas and its ratio to the reference,
-polar_over_reference_Li (a ratio of magnitudes, never a fraction of the xz loss). The reference is the low-T xy sector change |Delta eta_xy| (field_sector_xy.csv, landau case, stress kernel, central
+polar_over_reference_Li (a ratio of magnitudes, never a fraction of the xz loss). The reference is the low-T xy sector change |Delta eta_xy| (field_sector_xy.csv, landau case, occupation kernel, central
 velocity, valid points; the xz pair-term change is not determined) and, at 300 K, the finite-mesh bounds (a) and (b)
 (field_bound_mesh.csv). The comparison is of magnitudes only.
 
@@ -63,6 +63,14 @@ def q_eng_li():
     lit = pd.read_csv(LIT, comment="#")
     row = lit[(lit.quantity == "Q_eng") & (lit.unit == "m^4 C^-2")].iloc[0]
     return float(row.value)
+
+
+def eta_polar_per_q44sq(p_z, omega_perp_cm1, gamma_cm1, c44):
+    """eta_polar / Q44^2 = (c44 P_z)^2 Gamma / (kappa a_perp^2), with a_perp = omega_perp^2 / kappa (Pa s per
+    (m^4 C^-2)^2); omega_perp is the gap of the polar mode that couples to the shear channel."""
+    kappa_si = q.KAPPA * CM1_TO_RAD_S**2  # (rad/s)^2 per SI unit of a
+    a_perp = omega_perp_cm1**2 / q.KAPPA
+    return (c44 * p_z) ** 2 * gamma_cm1 * CM1_TO_RAD_S / (kappa_si * a_perp**2)
 
 
 def eta_per_q44sq(field, T, case, gamma_cm1, c44):

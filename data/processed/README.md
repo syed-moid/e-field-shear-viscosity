@@ -120,6 +120,20 @@ illustrative model output, no measured domain fraction implied). Percentages use
 delta_eta_xz_own_rel gives the xz change relative to its own baseline. The geometry file is a diagnostic without
 validity screening.
 
+## Anisotropy with the direct polar term
+
+`anisotropy_polar.csv` and `anisotropy_polar_validity.csv` (`scripts/anisotropy_polar.py`) add the direct polar xz
+term of `polar_xz_estimate.csv` to the tetragonal field-induced anisotropy for each calibration treatment and domain
+fraction: 𝒜 without and 𝒜 + η_polar with it, both in Pa s and relative to η_xy(0), and f* for each. The polar term is
+a separate mechanism, excluded from every occupation coefficient, but under bias it adds to η_xz and so to any measured
+xz − xy difference; it has no xy counterpart at linear order. Within a domain xz couples to the x polar mode and yz to
+the y mode (field-dressed gaps, the domain's own P_z); domains are weighted as in the sector model. The term is a
+scale estimate (literature Q, clamped curvature, electrical boundary condition of the ac strain not derived), so the
+"with" column is a sensitivity to an additional mechanism, not a corrected anisotropy. Where 𝒜 + η_polar is close to
+zero its cutoff spread fails and the value is blank (not determined). `polar_xz_variants.csv` gives η_polar for the
+cubic-like reference under the zero-field gap variants (P_z depends on a1 and b/a³) and its ratio to the same variant's
+|Δη_xy|.
+
 ## Cancellation thresholds
 
 `cancellation.csv` and `cancellation_curve.csv` come from `scripts/cancellation.py`. For each frequency-only change
