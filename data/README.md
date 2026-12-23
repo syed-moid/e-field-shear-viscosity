@@ -85,5 +85,5 @@ of literature works are not distributed. Conventions and column notes are in `da
 | `data/processed/vogt_digitisation_comparison.csv` | `scripts/compare_vogt_digitisations.py` |  |
 | `data/processed/xz_coupling_consistency.csv` | `scripts/xz_coupling_consistency.py` | `scripts/build_numbers_ledger.py`, `tests/test_xz_coupling_consistency.py` |
 | `data/processed/ys_dispersion_4p5K.csv` | `scripts/fit_zero_field_dispersion.py` | `scripts/ys_marker_sensitivity.py`, `tests/test_ys_dispersion_inputs.py` |
-| `data/processed/ys_marker_sensitivity.csv` | `scripts/ys_marker_sensitivity.py` | `tests/test_ys_marker_sensitivity.py` |
+| `data/processed/ys_marker_sensitivity.csv` | `scripts/ys_marker_sensitivity.py` | `scripts/build_numbers_ledger.py`, `tests/test_ys_marker_sensitivity.py` |
 | `data/processed/zero_field_dispersion_fits.csv` | `scripts/fit_zero_field_dispersion.py` | `scripts/build_numbers_ledger.py`, `scripts/cutoff_vs_D.py`, `scripts/field_sector_xy.py`, `tests/test_ys_marker_sensitivity.py` |
