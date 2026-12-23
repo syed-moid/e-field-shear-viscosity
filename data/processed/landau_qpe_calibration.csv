@@ -63,3 +63,4 @@ a11_Bai,1.7e+09,,J m^5 C^-4,"Bai et al. (2015), comparison"
 a12_SI,1.45832e+09,1.33315e+09,J m^5 C^-4,a11 x 1.37/1.70 (Bai ratio)
 T1_K_quoted,84,,K,"dielectric comparison only, Yamada and Shirane (1969), p. 398, Eq. (5 prime), doi:10.1143/JPSJ.26.396"
 T0_K_quoted,38,,K,"dielectric comparison only, Yamada and Shirane (1969), p. 398, Eq. (5 prime), doi:10.1143/JPSJ.26.396"
+T_max_K_quoted,100,,K,"upper temperature of the quoted expression; dielectric comparison only, Yamada and Shirane (1969), p. 398, Eq. (5 prime), doi:10.1143/JPSJ.26.396"

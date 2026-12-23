@@ -52,8 +52,9 @@ of literature works are not distributed. Conventions and column notes are in `da
 | `data/processed/anisotropy_polar.csv` | `scripts/anisotropy_polar.py` | `scripts/build_numbers_ledger.py`, `tests/test_anisotropy_polar.py` |
 | `data/processed/anisotropy_polar_validity.csv` | `scripts/anisotropy_polar.py` |  |
 | `data/processed/cancellation.csv` | `scripts/cancellation.py` | `scripts/build_numbers_ledger.py`, `tests/test_cancellation.py` |
-| `data/processed/cancellation_curve.csv` | `scripts/cancellation.py` | `scripts/fig_manuscript.py` |
+| `data/processed/cancellation_curve.csv` | `scripts/cancellation.py` | `scripts/fig_manuscript.py`, `tests/test_figure_kernel_consistency.py` |
 | `data/processed/cutoff_vs_D.csv` | `scripts/cutoff_vs_D.py` | `scripts/build_numbers_ledger.py`, `tests/test_cutoff_vs_D.py` |
+| `data/processed/field_bound_baselines.csv` | `scripts/field_bound_mesh.py` | `scripts/build_numbers_ledger.py` |
 | `data/processed/field_bound_mesh.csv` | `scripts/field_bound_mesh.py` | `scripts/build_numbers_ledger.py`, `scripts/estimate_polar_xz.py`, `tests/test_field_sector.py`, `tests/test_figure_kernel_consistency.py`, `tests/test_landau_qpe.py` |
 | `data/processed/field_sector_tetragonal.csv` | `scripts/field_sector_tetragonal.py` | `scripts/build_numbers_ledger.py`, `tests/test_tetragonal.py` |
 | `data/processed/field_sector_tetragonal_geometry.csv` | `scripts/field_sector_tetragonal.py` |  |

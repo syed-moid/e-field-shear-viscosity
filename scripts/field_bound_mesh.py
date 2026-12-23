@@ -32,6 +32,7 @@ from latvisc.viscosity import bose_einstein
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "data" / "processed" / "field_bound_mesh.csv"
+BASELINES = REPO / "data" / "processed" / "field_bound_baselines.csv"
 T_K = 300.0
 FIELDS = (0.0, 3.4, 6.8, 9.0, 25.0, 50.0)
 MEASURED_MAX_KV_CM = 9.1
@@ -97,6 +98,17 @@ def main():
     with OUT.open("w", encoding="utf-8") as handle:
         handle.write("".join("# " + line + "\n" for block in head for line in block.split("\n")))
         frame.to_csv(handle, index=False, float_format="%.6g")
+    soft = table.frame.sector.isin(SOFT).to_numpy()
+    base = []
+    for kernel in ("occupation", "stress"):
+        e0 = eta(table.frame, 0.0, np.ones(len(table.frame), bool), kernel)
+        es = eta(table.frame[soft], 0.0, np.ones(int(soft.sum()), bool), kernel)
+        base.append({"kernel": kernel, "eta0_xy_300K_Pas": e0, "soft_manifold_Pas": es, "soft_share": es / e0})
+    with BASELINES.open("w", encoding="utf-8") as handle:
+        handle.write("# field_bound_baselines - produced by scripts/field_bound_mesh.py\n"
+                     "# Zero-field whole-mesh eta_xyxy(300 K) of the zero-field study's mode table and its soft-manifold part\n"
+                     "# (sectors imaginary and gamma_sector), for each kernel; the denominators of field_bound_mesh.csv.\n")
+        pd.DataFrame(base).to_csv(handle, index=False, float_format="%.10g")
     with pd.option_context("display.width", 250, "display.max_columns", 30):
         print(frame.to_string(index=False))
 

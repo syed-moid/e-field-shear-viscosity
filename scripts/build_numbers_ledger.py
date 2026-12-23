@@ -557,6 +557,28 @@ def inputs():
         "mesh row whose eta equals the 300 K anchor (4.749411e-04 Pa s)", "paper 1")
 
 
+def barrett_quoted():
+    """Dielectric comparison values of Yamada and Shirane (1969), Eq. (5 prime)."""
+    src, prod = "data/processed/landau_qpe_calibration.csv", "scripts/calibrate_landau_qpe.py"
+    c = read("landau_qpe_calibration.csv").set_index("parameter").value
+    for key, par in (("ys_eq5_T1", "T1_K_quoted"), ("ys_eq5_T0", "T0_K_quoted"), ("ys_eq5_Tmax", "T_max_K_quoted")):
+        add(key, float(c[par]), "K", "f0", src, par, prod)
+
+
+def baselines_300K():
+    """Per-kernel zero-field denominators of the 300 K imposed-shift scenarios."""
+    src, prod = "data/processed/field_bound_baselines.csv", "scripts/field_bound_mesh.py"
+    b = read("field_bound_baselines.csv").set_index("kernel")
+    add("eta300_occ", float(b.loc["occupation", "eta0_xy_300K_Pas"]), "10^-4 Pa s", "f5", src,
+        "occupation; eta0_xy_300K_Pas / 1e-4", prod, scale=1e4)
+    add("soft_share_occ", float(b.loc["occupation", "soft_share"]), "%", "pct2", src, "occupation; soft_share", prod)
+    add("soft_share_stress", float(b.loc["stress", "soft_share"]), "%", "pct2", src, "stress; soft_share", prod)
+    c = read("cutoff_vs_D.csv")
+    c = c[c.T_K == 30].set_index("D_label").R_central_9kV_occupation
+    add("cvd_R9_shift", abs(float(c["Jacobsen D - 1 sigma"]) - float(c["Jacobsen D (nominal)"])), "percentage points", "pct2", "data/processed/cutoff_vs_D.csv",
+        "|R9(D - 1 se) - R9(D nominal)|, central occupation, 30 K, 9 kV/cm", "scripts/cutoff_vs_D.py")
+
+
 def xz_coupling():
     """Electrostrictive versus lattice xz coupling (scripts/xz_coupling_consistency.py)."""
     src, prod = "data/processed/xz_coupling_consistency.csv", "scripts/xz_coupling_consistency.py"
@@ -568,7 +590,7 @@ def xz_coupling():
 
 
 def main():
-    for part in (anchors, shares, calibration, revision, inputs, xz_coupling, dispersion, xy_low_t, xz, tetragonal, cancellation, bound_and_polar,
+    for part in (anchors, shares, calibration, revision, inputs, xz_coupling, baselines_300K, barrett_quoted, dispersion, xy_low_t, xz, tetragonal, cancellation, bound_and_polar,
                  symmetry, grid):
         part()
     frame = pd.DataFrame(rows)

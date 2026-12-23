@@ -54,6 +54,7 @@ PRODUCERS = {
     "cancellation_curve.csv": "cancellation.py",
     "cutoff_vs_D.csv": "cutoff_vs_D.py",
     "field_bound_mesh.csv": "field_bound_mesh.py",
+    "field_bound_baselines.csv": "field_bound_mesh.py",
     "field_sector_tetragonal.csv": "field_sector_tetragonal.py",
     "field_sector_tetragonal_geometry.csv": "field_sector_tetragonal.py",
     "field_sector_tetragonal_validity.csv": "field_sector_tetragonal.py",

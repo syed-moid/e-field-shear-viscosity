@@ -1,0 +1,6 @@
+# field_bound_baselines - produced by scripts/field_bound_mesh.py
+# Zero-field whole-mesh eta_xyxy(300 K) of the zero-field study's mode table and its soft-manifold part
+# (sectors imaginary and gamma_sector), for each kernel; the denominators of field_bound_mesh.csv.
+kernel,eta0_xy_300K_Pas,soft_manifold_Pas,soft_share
+occupation,0.0004740809591,5.463428138e-05,0.1152425136
+stress,0.0004749411041,5.527752151e-05,0.1163881606

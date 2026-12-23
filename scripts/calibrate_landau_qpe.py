@@ -30,6 +30,8 @@ OUT_CHK = REPO / "data" / "processed" / "landau_qpe_checks.csv"
 F1U_MIN_K, EU_MAX_K, T_GAP_K = 110.0, 105.0, 2.0
 #: Dielectric comparison only. Eq. (5 prime), T < 100 K, uses 42 coth(42/T) - 38, with T1/2 = 42 K.
 BARRETT_QUOTED = {"T1_K": 84.0, "T0_K": 38.0}
+#: Upper temperature of the quoted dielectric expression (Yamada and Shirane 1969, Eq. (5 prime): "below 100 K").
+YS_EQ5_T_MAX_K = 100.0
 BARRETT_QUOTED_NOTE = "dielectric comparison only, Yamada and Shirane (1969), p. 398, Eq. (5 prime), doi:10.1143/JPSJ.26.396"
 
 HEADER = f"""# Calibrated quantum-paraelectric Landau model (scripts/calibrate_landau_qpe.py).
@@ -211,6 +213,7 @@ def main():
         ("a12_SI", a11 * q.A12_OVER_A11, a11_err * q.A12_OVER_A11, "J m^5 C^-4", "a11 x 1.37/1.70 (Bai ratio)"),
         ("T1_K_quoted", BARRETT_QUOTED["T1_K"], np.nan, "K", BARRETT_QUOTED_NOTE),
         ("T0_K_quoted", BARRETT_QUOTED["T0_K"], np.nan, "K", BARRETT_QUOTED_NOTE),
+        ("T_max_K_quoted", YS_EQ5_T_MAX_K, np.nan, "K", "upper temperature of the quoted expression; " + BARRETT_QUOTED_NOTE),
     ]
     par = pd.DataFrame(rows, columns=["parameter", "value", "error", "unit", "note"])
 
