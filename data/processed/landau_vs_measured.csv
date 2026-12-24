@@ -5,6 +5,12 @@
 # 300 K is by construction). Model NaN where a1 <= 0. Below about 105 K the measured A2u and Eu
 # are tetragonal-phase components that the cubic model does not describe. No coefficient tuned.
 source,mode,T_K,omega_measured_cm1,omega_err_cm1,E_kV_cm,omega_model_cm1,model_over_measured
+Jacobsen 2024 Fig. 5(a) EIGER,parallel gap,2,14.1956,3.82281,-3.82042e-05,,
+Jacobsen 2024 Fig. 5(a) EIGER,parallel gap,2,29.0018,0.952154,4.54545,,
+Jacobsen 2024 Fig. 5(a) EIGER,parallel gap,2,35.5732,1.01092,9.09095,,
+Jacobsen 2024 Fig. 5(a) TASP,parallel gap,2,11.1202,2.38187,-3.82042e-05,,
+Jacobsen 2024 Fig. 5(a) TASP,parallel gap,2,24.8473,0.863675,3.40912,,
+Jacobsen 2024 Fig. 5(a) TASP,parallel gap,2,33.5915,0.513878,6.81817,,
 Vogt 1995 (zero-field study reading),A2u,11.0559,17.3877,,0,,
 Vogt 1995 (zero-field study reading),A2u,17.2818,18.4264,,0,,
 Vogt 1995 (zero-field study reading),A2u,22.4613,19.6714,,0,,
