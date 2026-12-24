@@ -21,8 +21,8 @@ JACOBSEN = "https://arxiv.org/abs/2404.16334"
 LICENCE = {
     PAPER1: "MIT (zero-field study repository, tag v3.1)",
     TC: "CC BY 4.0 (transport study, `DATA_LICENSE.md`)",
-    JACOBSEN: "values read from the e-print figures (arXiv non-exclusive distribution licence; figures not "
-              "distributed); cite the original",
+    JACOBSEN: "numeric readings checked against the [CC BY 4.0 article](https://doi.org/10.1103/PhysRevB.110.054302), "
+              "[credit and method](literature/STO/jacobsen_2024/README.md)",
     "this repository": "MIT (this repository); cite the original source",
 }
 
@@ -129,6 +129,10 @@ def render():
         "Raw calculation files of the zero-field study are not copied (`data/raw/MANIFEST.md`). Source PDFs and figures",
         "of literature works are not distributed. Conventions and column notes are in `data/literature/README.md` and",
         "`data/processed/README.md`.",
+        "",
+        "Reader lists come from filenames in the code. The five Paper 1 CSVs without a named reader",
+        "are supporting checks only. See [provenance](../provenance/README.md) for upstream-only files.",
+        "A blank downstream reader for a processed table can indicate a final output.",
         "",
         "## Input files",
         "",
