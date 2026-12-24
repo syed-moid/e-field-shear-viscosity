@@ -21,7 +21,7 @@ study; the relative 300 K changes of the two kernels agree to the printed precis
 | 15–30 K (10 K: no measured damping, skipped) | near-Γ xy soft sector, valid points only (window per quantity and dispersion source in `field_sector_xy_validity.csv`) | `field_sector_xy.csv` |
 | 2 K | sector scenario with Γ = 0.2 meV HWHM (fixed in the source's fits, not measured) | `field_sector_xy_2K_scenario.csv` |
 | about 40–250 K | **not determined** | — |
-| 300 K | upper bound from the finite-mesh model, at fixed L and Γ | `field_bound_mesh.csv` |
+| 300 K | two imposed shifts on the finite mesh, at fixed L and Γ | `field_bound_mesh.csv` |
 
 **Dispersion.** The sector uses the measured dispersion form of Jacobsen et al. (2024), Eq. (2),
 ħω = Δ/2 + √(Δ²/4 + C² sin²(Dq)), with C and D from `zero_field_dispersion_fits.csv` (central: Jacobsen's D; sensitivity:
@@ -62,10 +62,10 @@ dispersion fits.
 **About 40–250 K: not determined.** No method in this repository covers this range:
 - The sector model fails its cutoff test. With the central dispersion (Jacobsen Eq. (2) form, Jacobsen's D) the change
   and the fraction pass up to 30 K and fail at 40 K; with the Yamada–Shirane D they already fail at 25 K.
-- The finite-mesh model of the zero-field study has no stable solution below 250 K.
-- Paper 1 committed per-mode data only at 300 K, so the mesh bound is available only at 300 K, not at 250 K.
+- The zero-field study gives converged strained and unstrained inputs only from 250 K upwards.
+- Paper 1 committed per-mode data only at 300 K, so the mesh calculation is available only at 300 K, not at 250 K.
 
-The table therefore has a gap between the low-temperature sector and the 300 K bound. No value there is
+The table therefore has a gap between the low-temperature sector and the 300 K scenarios. No value there is
 interpolated.
 
 ## Zero-field gap sensitivity
@@ -74,7 +74,7 @@ interpolated.
 Yamada–Shirane neutron peak energies in the same temperature window (1.35 vs 1.9 ± 0.3 meV at 15 K). Each variant
 states what it holds fixed: (i) the neutron peak substituted at fixed quartic coefficients (a diagnostic: it combines
 that gap with a coefficient fitted to a different sample's field data and so changes the fitted field-response shape
-b/a³); (ii) the same gap with b/a³ held at its fitted value; (iii) a full recalibration on the Yamada–Shirane temperature
+b/a³); (ii) the same gap with b/a³ held at the central value at each matched temperature; (iii) a full recalibration on the Yamada–Shirane temperature
 series, and the field-fit intercept tied to the model 2 K gap. Two auxiliary refits (no 2 K neutron anchor; the
 higher zero-field point as anchor) are included. The full group cutoff test is applied per variant before any value is
 used. Quote the range across variants, never one variant alone; a neutron peak, a hyper-Raman oscillator frequency
@@ -86,7 +86,7 @@ and a single-domain branch need not coincide.
 perpendicular pair, with a cubic (equal-gap) zero-field reference. Both channels use the same statistics. The primary
 model is the quantum Gaussian pair (`efshear.kernels.pair_quantum`: independent oscillators with Ohmic damping, thermal
 weight inside the frequency integral); for xy it is the doublet as one pair with identical spectra, which differs from
-the occupation coefficient by less than 0.5 % in the change (`gauss_over_stress` in `field_sector_xy.csv`). The
+the occupation result by a factor of 1.004–1.007 and from the stress interpolation by 1.0004–1.0008 in the absolute change (see `gauss_over_occupation` and `gauss_over_stress` at passing points in `field_sector_xy.csv`). The
 classical pair term is kept as a diagnostic (suffix `_cl`). At zero field xz equals xy in each model (tested). The
 field-induced anisotropy is A(E) = [η_xz(E) − η_xz(0)] − [η_xy(E) − η_xy(0)], with one common denominator η_xy(0).
 
@@ -95,7 +95,7 @@ The classical xz change fails the cutoff test at every (T, v) point: the field d
 Boltzmann cutoff. The quantum weight removes most of that tail; see `field_sector_xz_validity.csv` for the window of
 each quantity. The cubic reference is a consistency limit, not the low-temperature material reference.
 
-The direct polar xz term is excluded from all η values. Its scale estimate is in `polar_xz_estimate.csv`: per Q² with break-even values, and as a literature scenario with Q_eng = 0.01914 m⁴ C⁻² (engineering shear; Li et al., Phys. Rev. B 73, 184112 (2006), Eq. (7) and Table II, a model parameter; conversion in `data/literature/electrostriction.csv`). Its ratio to a reference change is a ratio of magnitudes, never a fraction of the xz loss.
+The direct polar xz term is excluded from the pair-only results. Its scale estimate is in `polar_xz_estimate.csv`: per Q² with break-even values, and as a literature scenario with Q_eng = 0.01914 m⁴ C⁻² (engineering shear; Li et al., Phys. Rev. B 73, 184112 (2006), Eq. (7) and Table II, a model parameter; conversion in `data/literature/electrostriction.csv`). Its ratio to a reference change is a ratio of magnitudes, never a fraction of the xz loss.
 
 ## Tetragonal zero-field reference with domains
 
@@ -125,7 +125,7 @@ validity screening.
 `anisotropy_polar.csv` and `anisotropy_polar_validity.csv` (`scripts/anisotropy_polar.py`) add the direct polar xz
 term of `polar_xz_estimate.csv` to the tetragonal field-induced anisotropy for each calibration treatment and domain
 fraction: 𝒜 without and 𝒜 + η_polar with it, both in Pa s and relative to η_xy(0), and f* for each. The polar term is
-a separate mechanism, excluded from every occupation coefficient, but under bias it adds to η_xz and so to any measured
+a separate mechanism, excluded from every occupation coefficient, and under the centred Gaussian assumption it adds to η_xz and can affect the measured
 xz − xy difference; it has no xy counterpart at linear order. Within a domain xz couples to the x polar mode and yz to
 the y mode (field-dressed gaps, the domain's own P_z); domains are weighted as in the sector model. The term is a
 scale estimate (literature Q, clamped curvature, electrical boundary condition of the ac strain not derived), so the
@@ -157,3 +157,10 @@ using the calibrated model's Omega^2 = kappa a1 (Zbar^2/V_c = kappa/2), and comp
 zero-field study that enters the pair term. The ratio is model internal; the polar-to-pair ratio scales as its square.
 The zero-field study's committed data contain no soft-mode effective charge, mass or Born charges, so the
 first-principles route is not evaluated.
+
+## Historical diagnostics
+
+`landau_shifts_vs_T.csv` and `landau_vs_measured.csv` test the initial, uncalibrated cubic polynomial.
+Blank model entries at 2 K follow from its negative quadratic coefficient. The nominal zero-field points
+have small nonzero digitisation residuals on the field axis. Use `landau_qpe_calibration.csv` and
+`landau_qpe_checks.csv` for the calibrated model underlying the paper.

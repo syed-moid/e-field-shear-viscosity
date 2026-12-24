@@ -1,47 +1,50 @@
-# e-field-shear-viscosity
+# Electric-field tuning of Akhiezer shear viscosity in SrTiO₃
 
-How does a static electric field along [001] change the Akhiezer shear viscosity of SrTiO₃? This repository
-starts from the soft-mode sector, measured spectra and a symmetry analysis of the shear derivative, and uses the four
-zero-field values of the earlier study as fixed anchors. The quantity throughout is the Akhiezer-type relaxational
-shear viscosity in the mode-diagonal occupation approximation, the dissipative response of phonon populations to a
-slowly varying shear. It is not the hydrodynamic phonon viscosity.
+This repository accompanies the study by S. Moid. The field is along [001]. The low-temperature calculation
+isolates the contribution of the soft modes near the zone centre. Occupation relaxation is the primary xy
+calculation. Comparisons of xy and xz shear use the quantum Gaussian pair in both channels. A direct polar
+relaxation term is estimated separately. The 300 K calculations impose two patterns of frequency shifts
+on the finite mesh of the zero-field study. These are sensitivities, not bounds on the experimental response.
 
-The zero-field reference, code and data come from
+## Reproduce the results
 
-> S. Moid, "Strain couplings and Akhiezer shear viscosity in cubic SrTiO₃", *Eur. Phys. J. B* **99**, 187 (2026),
-> https://doi.org/10.1140/epjb/s10051-026-01298-w
-
-with code at https://github.com/syed-moid/lattice-shear-viscosity (tag `v3.1`) and data at
-https://doi.org/10.5281/zenodo.23025569.
-
-**Status:** Work in progress; results are not final.
-
-## Layout
-
-| Path | Contents |
-|---|---|
-| `src/latvisc/` | Package from the zero-field study, vendored unchanged from `v3.1` (see `src/latvisc/VENDORED.md`) |
-| `src/efshear/` | Code for this study: Landau sensitivity screen (`landau.py`) and field-response kernels (`kernels.py`) |
-| `data/paper1/` | Unchanged copies of zero-field processed data from `v3.1` |
-| `data/literature/` | Tabulated and digitised literature inputs with citations and licence (see its `README.md`) |
-| `data/raw/` | Not distributed; `MANIFEST.md` says where the raw calculations are archived |
-| `data/processed/` | Outputs of the scripts in this repository |
-| `provenance/inputs.csv` | Source, commit and SHA-256 of every copied input file |
-| `scripts/` | Command-line scripts, one per table or check |
-| `figures/` | Generated figures (image files are not tracked) |
-| `tests/` | Tests, including the zero-field tests in `tests/paper1/` |
-
-## Quickstart
-
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.13.
+From the repository root with Python 3.13 and [uv](https://docs.astral.sh/uv/), run the following in a fresh
+checkout. The rebuild overwrites generated tables and figures. It requires no source PDFs.
 
 ```bash
-uv sync
-uv run pytest
-uv run python scripts/landau_screen_300K.py
-uv run python scripts/check_field_kernels.py
+uv sync --locked
+uv run --locked python scripts/rebuild_release.py
+uv run --locked python -m pytest -q
+git diff --exit-code -- data
 ```
 
-## Licence
+The study uses processed inputs and includes one optional test of raw isotope-mode files from Paper 1.
+That test is skipped when the files are absent. The numerical ledger is in
+`data/processed/numbers_ledger.csv`. The manuscript source is separate from the software archive.
+The figure scripts write PNG and PDF files to `figures/`. See [the data catalogue](data/README.md)
+for sources, checksums and table producers and [the interpretation guide](data/processed/README.md)
+for the cutoff test, normalisation and variant definitions.
 
-Code: MIT (`LICENSE`). Literature extractions in `data/literature/`: CC BY 4.0, see `data/literature/README.md`.
+| Result | Files under data/processed |
+|---|---|
+| Gap and dispersion calibration | landau_qpe_calibration.csv, landau_qpe_checks.csv, zero_field_dispersion_fits.csv |
+| Near-centre shear response | field_sector_xy.csv, field_sector_xz.csv and their validity tables |
+| Domain dependence | field_sector_tetragonal.csv, anisotropy_polar.csv and their validity tables |
+| Sensitivities | gap_sensitivity.csv, cutoff_vs_D.csv, ys_marker_sensitivity.csv |
+| Mesh and cancellation tests | field_bound_baselines.csv, field_bound_mesh.csv, cancellation.csv |
+
+The optional [Jacobsen extraction](data/literature/STO/jacobsen_2024/README.md) needs the original vector
+figures and the published PDF in the locations listed in `scripts/extract_jacobsen_vector.py`. To repeat it,
+run `uv run --locked --group extract python scripts/extract_jacobsen_vector.py` with those files in place.
+The three input CSVs and two extraction diagnostics are included for readers without those files.
+
+## Sources and reuse
+
+The software is licensed under [MIT](LICENSE). The data catalogue gives file-specific provenance.
+See [literature credits](data/literature/README.md) for the scope of CC BY 4.0 and the attribution
+of extracted measurements. Source articles and figure files are outside the archive.
+
+The zero-field study is S. Moid, “Strain couplings and Akhiezer shear viscosity in cubic SrTiO₃”,
+[Eur. Phys. J. B **99**, 187 (2026)](https://doi.org/10.1140/epjb/s10051-026-01298-w).
+See [code v3.1](https://github.com/syed-moid/lattice-shear-viscosity/tree/v3.1),
+[archive](https://doi.org/10.5281/zenodo.23025569) and [provenance](PROVENANCE.md).
