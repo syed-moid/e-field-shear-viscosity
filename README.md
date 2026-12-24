@@ -6,6 +6,8 @@ calculation. Comparisons of xy and xz shear use the quantum Gaussian pair in bot
 relaxation term is estimated separately. The 300 K calculations impose two patterns of frequency shifts
 on the finite mesh of the zero-field study. These are sensitivities, not bounds on the experimental response.
 
+Archived on Zenodo: [10.5281/zenodo.25586863](https://doi.org/10.5281/zenodo.25586863) (all versions).
+
 ## Reproduce the results
 
 From the repository root with Python 3.13 and [uv](https://docs.astral.sh/uv/), run the following in a fresh

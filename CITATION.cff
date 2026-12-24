@@ -4,6 +4,7 @@ title: "Electric-field tuning of Akhiezer shear viscosity in SrTiO3: code and da
 abstract: "Code and data for the electric-field dependence of the Akhiezer shear viscosity of SrTiO3: shear selection rules under a [001] field, a calibrated quantum-paraelectric soft-mode model, near-zone-centre sector calculations and imposed-shift scenarios on the finite-mesh model of the zero-field study."
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.25586863"
 authors:
   - family-names: Moid
     given-names: Syed
