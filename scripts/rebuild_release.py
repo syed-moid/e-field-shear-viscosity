@@ -29,6 +29,7 @@ STEPS = (
     "build_data_inventory",
     "fig_selection_rules",
     "fig_manuscript",
+    "fig_graphical_abstract",
 )
 
 
