@@ -5,7 +5,7 @@ when using it. Source PDFs are not distributed.
 
 ## Files copied from the transport study
 
-The files under `STO/` and the two `TC_*.md` files are unchanged copies from
+The Yamada–Shirane and Vogt files under `STO/` and the two `TC_*.md` files are unchanged copies from
 https://github.com/syed-moid/ferroelectric-soft-mode-transport at tag `v4.0.0` (commit `423e0ff`). Source paths and
 SHA-256 are listed in `provenance/inputs.csv`. Extraction details are in `TC_provenance_table.md` and
 `TC_extraction_log.md` (these two files describe the whole extraction set of that study, including materials and
@@ -15,9 +15,6 @@ files not copied here).
 |---|---|---|
 | `STO/yamada_shirane_1969/` | Y. Yamada and G. Shirane, J. Phys. Soc. Jpn. 26, 396 (1969) | Soft-mode Ω(T), dispersion at 4.5 K, Γ(T) |
 | `STO/vogt_1995/` | H. Vogt, Phys. Rev. B 51, 8046 (1995) | Hyper-Raman Ω(T) and γ(T) |
-| `STO/fauque_2022/` | B. Fauqué et al., Phys. Rev. B 106, L140301 (2022) | DHO fits at Γ, R, M; 300 K dispersion |
-| `STO/verdi_2023/` | C. Verdi et al., Phys. Rev. Materials 7, L030801 (2023) | 1/ε(T), SSCHA Ω(T), dispersion |
-| `STO/tadano_2015/` | T. Tadano and S. Tsuneyuki, Phys. Rev. B 92, 054301 (2015) | SCPH Ω(T), dispersion, convergence at 300 K (digitised from the published figures and table) |
 
 Conventions: the damping column of `STO/vogt_1995/gamma_T.csv` is the plotted γ, which the extraction log reads as a
 full width; `data/paper1/softmode_inputs_SrTiO3.csv` stores the halved value (HWHM). The two files are independent
@@ -46,16 +43,10 @@ transport study). Any reader in `efshear` must filter `material == "SrTiO3"` exp
 > Literature-derived numerical anchors included in this repository are provided as derived notes/extractions for
 > reproducibility and should be cited through their original sources.
 
-## Still to extract
+## Additional inputs for this study
 
-The field data of Jacobsen et al. (2024) are extracted in `STO/jacobsen_2024/` (see its README).
-
-Not extracted yet. Digitised data, when extracted, go here with a per-figure README.
-
-- J. M. Worlock and P. A. Fleury, Phys. Rev. Lett. 19, 1176 (1967)
-- P. A. Fleury and J. M. Worlock, Phys. Rev. 174, 613 (1968)
-- I. A. Akimov et al., Phys. Rev. Lett. 84, 4625 (2000) (thin films; different mechanical constraints)
-- H. Vogt, Phys. Rev. B 51, 8046 (1995) (field-relevant data beyond the Fig. 6 series above)
-- K. A. Müller and H. Burkard, Phys. Rev. B 19, 3593 (1979)
-- G. Bai et al., J. Adv. Dielectr. 5, 1550031 (2015), Table 1 (coefficients currently entered as constants in
-  `src/efshear/landau.py`)
+See [Jacobsen field data](STO/jacobsen_2024/README.md) for the extraction, cross-check and rights notice.
+The temperature correction to the inherited Yamada–Shirane dispersion appears in the processed table
+`ys_dispersion_4p5K.csv`. The independent symbol readings are in `STO/ys1969_marker_readings.csv`.
+The two coefficient files document electrostriction and the alternative transverse hardening.
+The upstream CC BY grant above covers the copied extraction materials only.
